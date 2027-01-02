@@ -32,6 +32,7 @@ Everything since 1.3.0-beta.4.
 - Listening Party: Bring Your Playlist now takes playlist and album links from Apple Music, YouTube Music, Tidal and Deezer as well as Spotify. A link that can't be read says which apps work.
 - Music: Home now starts with Quick Picks, and shows a different set each time you open it. Liked Songs and your playlists moved below Jump Back In; if you arranged Music's rows yourself, your order stays.
 - Music on phones: the first row on Home is now fully visible above the Now Playing bar and the menu bar, and the big picture scrolls with the page instead of vanishing.
+- Music: See All on an artist's popular songs now opens the rest in the same list, right after the fifth song. On phones Latest Release comes below the whole list, and on a TV it stays beside it.
 
 ## 1.3.0-beta.5
 

@@ -55,7 +55,7 @@ private const val POPULAR_SONGS = 5
 @Composable
 internal fun popularShown(latest: ShelfItem?): Int = if (latest == null && !rememberIsCompact()) POPULAR_SONGS * 2 else POPULAR_SONGS
 
-/** An artist's best known songs in one column, with their [latest] release beside it (under it on a phone). [track] draws one song. */
+/** An artist's best known songs in one column, with their [latest] release beside it. On a phone that comes under the whole list ([ArtistLatestBelow]). [track] draws one song. */
 @Composable
 internal fun ArtistPopular(count: Int, latest: ShelfItem?, onOpenLatest: () -> Unit, track: @Composable (Int) -> Unit) {
     val songs: @Composable (Modifier, IntRange, Boolean) -> Unit = { width, range, named ->
@@ -68,20 +68,22 @@ internal fun ArtistPopular(count: Int, latest: ShelfItem?, onOpenLatest: () -> U
             range.forEach { if (it < count) track(it) }
         }
     }
-    val release: @Composable (Modifier) -> Unit = { width ->
-        if (latest != null) Column(width) {
-            NuvioSectionHeading(stringResource(R.string.music_latest_release), Modifier.padding(bottom = 10.dp))
-            LatestReleaseCard(latest, onOpenLatest)
-        }
-    }
-    if (rememberIsCompact()) Column(ArtistPageRow, verticalArrangement = Arrangement.spacedBy(20.dp)) {
-        songs(Modifier.fillMaxWidth(), 0 until POPULAR_SONGS, true)
-        release(Modifier.padding(start = ARTIST_ROW_INSET))
-    } else Row(ArtistPageRow, horizontalArrangement = Arrangement.spacedBy(ARTIST_COLUMN_GAP)) {
+    if (rememberIsCompact()) songs(ArtistPageRow, 0 until POPULAR_SONGS, true)
+    else Row(ArtistPageRow, horizontalArrangement = Arrangement.spacedBy(ARTIST_COLUMN_GAP)) {
         songs(Modifier.weight(1f), 0 until POPULAR_SONGS, true)
-        if (latest != null) release(Modifier.weight(RELEASE_WIDTH)) else songs(Modifier.weight(1f), POPULAR_SONGS until POPULAR_SONGS * 2, false)
+        if (latest != null) ArtistLatest(latest, onOpenLatest, Modifier.weight(RELEASE_WIDTH)) else songs(Modifier.weight(1f), POPULAR_SONGS until POPULAR_SONGS * 2, false)
     }
 }
+
+@Composable
+private fun ArtistLatest(latest: ShelfItem, onOpen: () -> Unit, modifier: Modifier) = Column(modifier) {
+    NuvioSectionHeading(stringResource(R.string.music_latest_release), Modifier.padding(bottom = 10.dp))
+    LatestReleaseCard(latest, onOpen)
+}
+
+/** On a phone, the artist's [latest] release under all of their popular songs and See All. */
+@Composable
+internal fun ArtistLatestBelow(latest: ShelfItem, onOpen: () -> Unit) = ArtistLatest(latest, onOpen, ArtistPageRow.padding(start = ARTIST_ROW_INSET, top = 12.dp))
 
 /** The room inside a song's row before its cover, so the covers line up with the heading over them. */
 internal val ARTIST_ROW_INSET = 14.dp

@@ -41,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -104,6 +105,7 @@ internal fun MusicDetailScreen(
     val numbered = !rememberIsMobileView() || state.type == BrowseType.ALBUM
     val latest = remember(state.sections) { latestRelease(state.sections) }
     val popular = popularShown(latest)
+    val compact = rememberIsCompact()
     var allSongs by remember(state.browseId) { mutableStateOf(false) }
     // The button stays until the highlight has left it, or that would jump to the top of the page.
     var seeAll by remember(state.browseId) { mutableStateOf(true) }
@@ -188,20 +190,23 @@ internal fun MusicDetailScreen(
             }
             state.songs.isEmpty() -> Unit
             artist -> {
+                val openLatest: () -> Unit = {
+                    state.sections.firstOrNull { latest in it.items }?.let { onShelfItemClick(it, it.items.indexOf(latest)) }
+                }
                 item(key = "detail-popular") {
-                    ArtistPopular(state.songs.size, latest, onOpenLatest = {
-                        state.sections.forEach { shelf -> shelf.items.indexOf(latest).takeIf { it >= 0 }?.let { return@ArtistPopular onShelfItemClick(shelf, it) } }
-                    }) { index ->
+                    ArtistPopular(state.songs.size, latest, openLatest) { index ->
                         ArtistTrack(state.songs[index], index, onPlay, if (index == 0) Modifier.focusRequester(firstTrackFocus) else Modifier)
                     }
                 }
                 if (allSongs) {
-                    val lines = state.songs.withIndex().drop(popular).chunked(ARTIST_SONG_COLUMNS)
+                    // Beside a latest release they stay in the popular songs' column: under it they looked like its songs.
+                    val lines = state.songs.withIndex().drop(popular).chunked(if (latest == null) ARTIST_SONG_COLUMNS else 1)
                     itemsIndexed(lines, key = { line, _ -> "songs#$line" }) { _, line -> ArtistSongs(line, popular, moreFocus, second = if (latest == null) 1f else RELEASE_WIDTH, onPlay) }
                 }
                 if (seeAll && state.songs.size > popular) item(key = "detail-all") {
                     Box(Modifier.padding(horizontal = musicEdge(), vertical = 6.dp)) { MusicButton(stringResource(R.string.action_see_all), onClick = { allSongs = true }) }
                 }
+                if (latest != null && compact) item(key = "detail-latest") { ArtistLatestBelow(latest, openLatest) }
             }
             else -> {
                 if (columns != null) item(key = "detail-columns") { MusicTrackColumnNames(columns, Modifier.padding(horizontal = musicEdge())) }
@@ -253,19 +258,26 @@ internal fun MusicDetailScreen(
 private const val ARTIST_SONG_COLUMNS = 2
 
 /**
- * One line of the rest of an artist's songs, [from] on: two beside each other, the [second] as
- * wide against the first as what stands beside the popular ones, or one above the other on a phone.
+ * One line of the rest of an artist's songs, [from] on: one or two beside each other, the [second] place as
+ * wide against the first as what stands beside the popular ones; on a phone one above the other.
  */
 @Composable
 private fun ArtistSongs(line: List<IndexedValue<Song>>, from: Int, firstFocus: FocusRequester, second: Float, onPlay: (Int) -> Unit) {
     val track: @Composable (IndexedValue<Song>, Modifier) -> Unit = { (index, song), width ->
         ArtistTrack(song, index, onPlay, if (index == from) width.focusRequester(firstFocus) else width)
     }
-    if (rememberIsCompact()) Column(ArtistPageRow, verticalArrangement = Arrangement.spacedBy(2.dp)) { line.forEach { track(it, Modifier) } }
-    else Row(ArtistPageRow, horizontalArrangement = Arrangement.spacedBy(ARTIST_COLUMN_GAP)) {
+    if (rememberIsCompact()) Column(ArtistPageRow.continuesList(), verticalArrangement = Arrangement.spacedBy(2.dp)) { line.forEach { track(it, Modifier) } }
+    else Row(ArtistPageRow.continuesList(), horizontalArrangement = Arrangement.spacedBy(ARTIST_COLUMN_GAP)) {
         track(line.first(), Modifier.weight(1f))
         line.getOrNull(1)?.let { track(it, Modifier.weight(second)) } ?: Spacer(Modifier.weight(second))
     }
+}
+
+/** The page's 8 dp between its parts made the 2 dp between the popular songs, so the rest goes on as one list. */
+private fun Modifier.continuesList() = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints)
+    val up = 6.dp.roundToPx()
+    layout(placeable.width, (placeable.height - up).coerceAtLeast(0)) { placeable.place(0, -up) }
 }
 
 /** An artist's song: a larger cover first, without a number. */

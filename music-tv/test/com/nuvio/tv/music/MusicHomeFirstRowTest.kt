@@ -21,11 +21,13 @@ import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollToKeyAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
@@ -34,6 +36,7 @@ import coil3.ImageLoader
 import coil3.SingletonImageLoader
 import coil3.annotation.DelicateCoilApi
 import coil3.request.allowHardware
+import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
@@ -56,6 +59,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -66,7 +70,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 
-/** What Music's Home opens with is whole: the big picture, then all of Quick Picks above whatever stands at the bottom. */
+/** What Music's Home opens with is whole: the big picture, then all of Quick Picks above whatever stands at the bottom. And an artist's songs are one list. */
 @OptIn(DelicateCoilApi::class)
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -181,4 +185,44 @@ class MusicHomeFirstRowTest {
     }
 
     @Test @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi") fun `on a TV`() = television()
+
+    /** Not performScrollToNode, which never ends while the clock stands still. */
+    private fun down(by: Float) {
+        compose.onAllNodes(hasScrollToKeyAction()).onFirst().performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, by * 2) }
+        settle()
+    }
+
+    private fun artist(name: String, phone: Boolean) {
+        val albums = HomeShelf("Albums", listOf(ShelfItem("Peaches", "Album \u2022 2026", arts[2], null, "MPRE1"), ShelfItem("Older", "Album \u2022 2014", arts[1], null, "MPRE2")))
+        page(phone) { _, art ->
+            MusicDetailScreen(
+                MusicDetailState(open = true, browseId = "UC1", title = "The Night Ferries", type = BrowseType.ARTIST, thumbnailUrl = arts[0], songs = (0..11).map(::song), sections = listOf(albums)),
+                {}, {}, {}, {}, { _, _ -> }, {}, pageArt = art
+            )
+        }
+        down(if (phone) 420f else 260f)
+        touch.picture(compose, "$name closed")
+        compose.onNodeWithText("See All").performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        touch.picture(compose, "$name open")
+    }
+
+    @Test fun `on a phone the rest of an artist's songs follow the popular ones, above the latest release`() {
+        touch.touch()
+        artist("artist phone", phone = true)
+        fun top(i: Int) = compose.onAllNodes(hasText(song(i).title) and hasClickAction()).onFirst().getUnclippedBoundsInRoot().top.value
+        val apart = top(7) - top(6)
+        assertEquals("The sixth song comes right after the fifth", apart, top(5) - top(4), 1f)
+        assertEquals("All as far apart", apart, top(8) - top(7), 1f)
+        down(420f)
+        touch.picture(compose, "artist phone end")
+        assertTrue(compose.onAllNodesWithText("Latest Release").onFirst().getUnclippedBoundsInRoot().top.value > top(11))
+    }
+
+    @Test @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi") fun `on a TV the latest release stays beside an artist's popular songs`() {
+        asTelevision()
+        artist("artist tv", phone = false)
+        fun left(i: Int) = compose.onAllNodes(hasText(song(i).title) and hasClickAction()).onFirst().getUnclippedBoundsInRoot().left.value
+        (5..6).forEach { assertEquals("The rest goes on in the same column", left(4), left(it), 1f) }
+    }
 }
