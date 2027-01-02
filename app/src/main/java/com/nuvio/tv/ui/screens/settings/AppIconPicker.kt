@@ -64,7 +64,7 @@ internal fun AppIconPickerDialog(
     state: AppIconSettingsState,
     onSelected: (AppIconOption) -> Unit,
     onDismiss: () -> Unit,
-    /** The word LAUNCHER in the start-up animation: white (off) or in the icon's colours (on). */
+    /** The word ULTRA in the start-up animation: white (off) or in the icon's colours (on). */
     onToggleLauncherColour: (Boolean) -> Unit = {}
 ) {
     val selectedFocusRequester = remember { FocusRequester() }
@@ -83,7 +83,7 @@ internal fun AppIconPickerDialog(
                 R.string.appearance_app_icon_picker_subtitle
             }
         ),
-        width = 760.dp,
+        width = 624.dp, // Narrow enough that the second row keeps its names on a TV
         suppressFirstKeyUp = false,
         usePlatformDefaultWidth = false,
         contentPadding = 18.dp,

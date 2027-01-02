@@ -7,7 +7,7 @@
     <string name="setup_sync_on_note">Sparar inställningar, favoriter, spellistor och inloggningar.</string>
     <string name="setup_vault_needs_nuvio">Logga in på Nuvio först. Det är så din sparade konfiguration hittas.</string>
     <string name="setup_vault_join_title">Godkänn den här enheten</string>
-    <string name="setup_vault_join_body">Öppna senaste Nuvio Launcher på enheten du konfigurerade först, så kommer din sparade konfiguration hit av sig själv.</string>
+    <string name="setup_vault_join_body">Öppna senaste Nuvio Ultra på enheten du konfigurerade först, så kommer din sparade konfiguration hit av sig själv.</string>
     <string name="setup_vault_wait_title">Din sparade konfiguration kan inte öppnas än</string>
     <string name="setup_vault_use_drive">Använd Google Drive-kopian</string>
     <string name="setup_vault_use_drive_note">Kommer du inte åt den enheten? Logga in på Google för en äldre säkerhetskopia.</string>

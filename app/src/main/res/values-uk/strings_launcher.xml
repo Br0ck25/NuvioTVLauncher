@@ -138,11 +138,11 @@
     <string name="preflight_ready_title">"Готово до старту"</string>
     <string name="preflight_ready_body">"Відскануйте код телефоном, і він зробить решту."</string>
     <string name="preflight_ready_body_fire">"Відскануйте код телефоном. Коли телевізор покаже запит на підключення, а потім дозвіл на налагодження, щоразу натискайте Вниз, а потім OK."</string>
-    <string name="setup_home_note">"Виберіть Nuvio Launcher, а потім «Зробити стандартним»."</string>
+    <string name="setup_home_note">"Виберіть Nuvio Ultra, а потім «Зробити стандартним»."</string>
     <string name="setup_home_body">"Android запропонує вибрати головний застосунок."</string>
     <string name="setup_home_title">"Зробіть Nuvio головним застосунком"</string>
     <string name="setup_notifications_body">"Дозволяє Nuvio показувати сповіщення телевізора під дзвіночком на Головній."</string>
-    <string name="setup_notifications_hint">Увімкніть Nuvio Launcher і натисніть «Назад».</string>
+    <string name="setup_notifications_hint">Увімкніть Nuvio Ultra і натисніть «Назад».</string>
     <string name="setup_notifications_title">"Показувати сповіщення телевізора"</string>
     <string name="setup_override_blocked">"Android блокує цей перемикач для застосунків не з Play Store, а на цьому телевізорі немає меню, щоб дозволити."</string>
     <string name="setup_override_body">"Google TV спершу відкриває власний головний екран. Перехоплення кнопки «Додому» дає змогу Nuvio замінити його."</string>
@@ -523,7 +523,7 @@
     <string name="launcher_settings_ambient_info_weather">"Лише погода"</string>
     <string name="launcher_settings_ambient_info_none">"Приховати обидва"</string>
 <string name="setup_scan_heading">Відскануйте, щоб почати</string>
-<string name="setup_scan_body">Ми виконаємо вхід у Nuvio і зробимо Nuvio Launcher головним екраном пристрою.</string>
+<string name="setup_scan_body">Ми виконаємо вхід у Nuvio і зробимо Nuvio Ultra головним екраном пристрою.</string>
 <string name="setup_phone_late">Телефон не підключається? Виберіть ? для довідки.</string>
 <string name="setup_help_title">Потрібна допомога?</string>
 <string name="setup_help_open">Не вдається відсканувати? У тій самій мережі Wi-Fi відкрийте</string>
@@ -540,7 +540,7 @@
     <string name="ambient_mode_album_all">Усі фото</string>
     <string name="ambient_mode_album_missing">Не знайдено</string>
     <string name="side_menu_logo">Логотип</string>
-    <string name="side_menu_logo_desc">"Логотип Nuvio Launcher угорі бічного меню в кольорі, вибраному для значка застосунку."</string>
+    <string name="side_menu_logo_desc">"Логотип Nuvio Ultra угорі бічного меню в кольорі, вибраному для значка застосунку."</string>
     <string name="launcher_settings_interface_size">Розмір інтерфейсу</string>
     <string name="launcher_settings_interface_size_desc">Розмір усього на Головній. Менший вміщує більше на екрані. Розміри плиток застосунків і постерів усе одно враховуються.</string>
     <string name="launcher_settings_text_size">Розмір тексту</string>

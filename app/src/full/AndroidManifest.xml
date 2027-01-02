@@ -59,7 +59,7 @@
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
 
-        <!-- Live TV icons (one per icon color). The Nuvio Launcher icon (the
+        <!-- Live TV icons (one per icon color). The Nuvio Ultra icon (the
              AppIconDefault alias in the main manifest) is the one enabled by default; these are the optional
              "Live TV badge on the icon" versions (Settings > Themes and Look > App Icon). Don't disable the main
              alias with an <activity> element of the same name: the manifest merger cannot match it to an

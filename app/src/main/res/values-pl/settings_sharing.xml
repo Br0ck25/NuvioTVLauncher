@@ -686,7 +686,7 @@
     <string name="live_sync_shortcut_on">Synchronizacja jest włączona</string>
     <string name="live_sync_shortcut_off">Synchronizacja jest wyłączona</string>
     <string name="live_sync_shortcut_opens">Otwiera Ustawienia › Profile i synchronizacja</string>
-    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER w kolorze ikony"</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"ULTRA w kolorze ikony"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Uwzględnij ukryte grupy</string>
     <string name="sharing_err_dest_removed">Usunięto profil docelowy. Wybierz miejsca docelowe jeszcze raz.</string>
     <string name="sharing_err_profile_changed_review">Profil się zmienił. Przejrzyj kopię jeszcze raz.</string>

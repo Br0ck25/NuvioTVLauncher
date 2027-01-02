@@ -7,7 +7,7 @@
     <string name="setup_sync_on_note">يحفظ الإعدادات والمفضلات وقوائم التشغيل وبيانات الدخول.</string>
     <string name="setup_vault_needs_nuvio">سجّل الدخول إلى Nuvio أولاً. بهذا يُعثر على إعدادك المحفوظ.</string>
     <string name="setup_vault_join_title">الموافقة على هذا الجهاز</string>
-    <string name="setup_vault_join_body">افتح أحدث إصدار من Nuvio Launcher على أول جهاز أعددته، وسيصل إعدادك المحفوظ إلى هنا تلقائياً.</string>
+    <string name="setup_vault_join_body">افتح أحدث إصدار من Nuvio Ultra على أول جهاز أعددته، وسيصل إعدادك المحفوظ إلى هنا تلقائياً.</string>
     <string name="setup_vault_wait_title">لا يمكن فتح إعدادك المحفوظ بعد</string>
     <string name="setup_vault_use_drive">استخدام نسخة Google Drive الاحتياطية</string>
     <string name="setup_vault_use_drive_note">لا يمكنك الوصول إلى ذلك الجهاز؟ سجّل الدخول إلى Google لاستخدام نسخة أقدم.</string>

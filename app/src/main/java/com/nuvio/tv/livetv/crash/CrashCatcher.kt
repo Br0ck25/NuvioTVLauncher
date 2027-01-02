@@ -203,7 +203,7 @@ object CrashCatcher {
 
     private fun saveStartupIncident(app: Context, name: String, heading: String, snapshot: String) {
         val text = "$heading (observed: ${reportTime(System.currentTimeMillis())})\n" + // theme-check: ok (a crash report)
-            "Nuvio Launcher ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}\n" +
+            "Nuvio Ultra ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}\n" +
             "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}\n$snapshot"
         synchronized(startupFileLock) {
             val file = AtomicFile(File(app.filesDir, name))
@@ -325,7 +325,7 @@ object CrashCatcher {
             Triple(if (tid == pid) "main" else a.first, used, tid)
         }.filter { it.second >= 3.0 }.sortedByDescending { it.second }.take(8)
         return buildString {
-            appendLine("Nuvio Launcher ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
+            appendLine("Nuvio Ultra ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
             appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine(situation(app))
             appendLine("When: ${reportTime(System.currentTimeMillis())}")
@@ -396,7 +396,7 @@ object CrashCatcher {
             else -> return null
         }
         return buildString {
-            appendLine("Nuvio Launcher ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
+            appendLine("Nuvio Ultra ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
             appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine()
             appendLine("APP $reason")
@@ -458,7 +458,7 @@ object CrashCatcher {
         if (prefs.getString(KEY_NATIVE_SEEN, null) == crashLine) return null
         prefs.edit().putString(KEY_NATIVE_SEEN, crashLine).apply()
         return buildString {
-            appendLine("Nuvio Launcher ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
+            appendLine("Nuvio Ultra ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
             appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine()
             appendLine("APP CRASHED IN NATIVE CODE (video decoder, graphics or a library)")
@@ -580,7 +580,7 @@ object CrashCatcher {
                         written = true
                         lastWriteAt = now
                         val report = buildString {
-                            appendLine("Nuvio Launcher ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
+                            appendLine("Nuvio Ultra ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
                             appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}")
                             appendLine(situation(app))
                             appendLine()
@@ -652,14 +652,14 @@ object CrashCatcher {
 
     /** What fits when there is hardly any memory left. */
     private fun shortReport(thread: Thread, error: Throwable): String =
-        "Nuvio Launcher ${BuildConfig.VERSION_NAME}\nThread: ${thread.name}\nROOT CAUSE: ${error.javaClass.name}\n" + error.stackTrace.take(8).joinToString("\n") { "    at $it" }
+        "Nuvio Ultra ${BuildConfig.VERSION_NAME}\nThread: ${thread.name}\nROOT CAUSE: ${error.javaClass.name}\n" + error.stackTrace.take(8).joinToString("\n") { "    at $it" }
 
     private fun buildReport(thread: Thread, error: Throwable): String {
         // Put the root cause first: it's the most useful line when reading from a TV screen.
         var root = error
         while (root.cause != null && root.cause !== root) root = root.cause!!
         return buildString {
-            appendLine("Nuvio Launcher ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
+            appendLine("Nuvio Ultra ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
             appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine(situation(null))
             appendLine("Thread: ${thread.name}")

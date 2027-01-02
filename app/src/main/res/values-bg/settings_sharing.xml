@@ -684,7 +684,7 @@
     <string name="live_sync_shortcut_on">Синхронизирането е включено</string>
     <string name="live_sync_shortcut_off">Синхронизирането е изключено</string>
     <string name="live_sync_shortcut_opens">Отваря Настройки › Профили и синхронизация</string>
-    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER следва цвета на иконата"</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"ULTRA следва цвета на иконата"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Включване на скритите групи</string>
     <string name="sharing_err_dest_removed">Профил за дестинация беше премахнат. Изберете отново дестинациите.</string>
     <string name="sharing_err_profile_changed_review">Профил беше променен. Прегледайте отново копието.</string>

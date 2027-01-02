@@ -319,7 +319,7 @@
 	<string name="about_licenses_attributions">Licence in avtorstvo</string>
     <string name="about_licenses_attributions_subtitle">Viri podatkov, zahvale in licence za Android</string>
     <string name="licenses_attributions_title">Licence in avtorstvo</string>
-    <string name="licenses_attributions_subtitle">Ponudniki podatkov, zasluge za storitve in licence za predvajanje v sistemu Android, ki jih uporablja Nuvio Launcher.</string>
+    <string name="licenses_attributions_subtitle">Ponudniki podatkov, zasluge za storitve in licence za predvajanje v sistemu Android, ki jih uporablja Nuvio Ultra.</string>
     <string name="licenses_attributions_section_app">LICENCA APLIKACIJE</string>
     <string name="licenses_attributions_section_data">PODATKI IN STORITVE</string>
     <string name="licenses_attributions_section_playback">LICENCE ZA PREDVAJANJE V ANDROIDU</string>
@@ -1419,7 +1419,7 @@
     <string name="cd_remove">Odstrani</string>
     <string name="cd_preview">Predogled</string>
     <string name="cd_test">Preizkus</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Logotip Trakt</string>
     <string name="cd_trakt_qr">QR za aktivacijo Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -1742,7 +1742,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">Brez REMUX/HDR</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Uporabi vgrajeni predvajalnik Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Uporabi vgrajeni predvajalnik Nuvio Ultra</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d sejalcev · %2$d vrstnikov</string>
@@ -2022,9 +2022,9 @@
     <string name="appearance_app_icon_and_banner">"Ikona in pasica aplikacije"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"Spremenite ikono in pasico aplikacije"</string>
     <string name="appearance_app_icon_picker_title">"Izberite ikono in pasico"</string>
-    <string name="appearance_app_icon_launcher_colour">"»LAUNCHER« sledi barvi ikone"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Vklopljeno: beseda LAUNCHER v zagonski animaciji prevzame barve ikone"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Izklopljeno: beseda LAUNCHER v zagonski animaciji je bela"</string>
+    <string name="appearance_app_icon_launcher_colour">"»ULTRA« sledi barvi ikone"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Vklopljeno: beseda ULTRA v zagonski animaciji prevzame barve ikone"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Izklopljeno: beseda ULTRA v zagonski animaciji je bela"</string>
     <string name="appearance_app_icon_picker_subtitle">"Vsak slog vsebuje ujemajočo se kvadratno ikono in TV-pasico"</string>
     <string name="appearance_app_icon_confirmation_title">"Spremenim ikono aplikacije?"</string>
     <string name="appearance_app_icon_confirmation_message">"Sprememba na %1$s bo zaprla Nuvio. Za posodobitev TV-pasice bo morda potreben ponovni zagon naprave. Za nadaljevanje izberite OK."</string>

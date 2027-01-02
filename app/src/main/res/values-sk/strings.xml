@@ -358,7 +358,7 @@
     <string name="about_licenses_attributions">Licencie a atribúcie</string>
     <string name="about_licenses_attributions_subtitle">Zdroje dát, poďakovania a Android licencie</string>
     <string name="licenses_attributions_title">Licencie a atribúcie</string>
-    <string name="licenses_attributions_subtitle">Poskytovatelia dát, servisné kredity a Android licencie prehrávania používané Nuvio Launcher.</string>
+    <string name="licenses_attributions_subtitle">Poskytovatelia dát, servisné kredity a Android licencie prehrávania používané Nuvio Ultra.</string>
     <string name="licenses_attributions_section_app">LICENCIA APLIKÁCIE</string>
     <string name="licenses_attributions_section_data">DÁT A SLUŽBY</string>
     <string name="licenses_attributions_section_playback">ANDROID LICENCIE PREHRÁVANIA</string>
@@ -1658,7 +1658,7 @@
     <string name="cd_remove">Odstrániť</string>
     <string name="cd_preview">Náhľad</string>
     <string name="cd_test">Testovať</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">Trakt aktivačné QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -1979,7 +1979,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">Bez REMUX/HDR</string>
 
     
-    <string name="playback_player_internal_desc">Použiť vstavaný prehrávač Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Použiť vstavaný prehrávač Nuvio Ultra</string>
 
     
     <string name="player_torrent_peer_info">%1$d seedov · %2$d peerov</string>
@@ -3340,9 +3340,9 @@
         <item quantity="many">%d klipov</item>
         <item quantity="other">%d klipov</item>
     </plurals>
-    <string name="appearance_app_icon_launcher_colour">"LAUNCHER preberá farbu ikony"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Zapnuté: slovo LAUNCHER v úvodnej animácii prevezme farby ikony"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Vypnuté: slovo LAUNCHER v úvodnej animácii je biele"</string>
+    <string name="appearance_app_icon_launcher_colour">"ULTRA preberá farbu ikony"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Zapnuté: slovo ULTRA v úvodnej animácii prevezme farby ikony"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Vypnuté: slovo ULTRA v úvodnej animácii je biele"</string>
     <string name="search_placeholder_live">"Hľadať kanály a relácie"</string>
     <string name="search_placeholder_on_demand">"Hľadať v On Demand"</string>
     <string name="search_placeholder_live_on_demand">"Hľadať kanály, relácie a On Demand"</string>

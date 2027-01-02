@@ -27,7 +27,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlin.math.roundToInt
 
 /**
- * Draws the whole launch splash (background, Lottie wordmark, loading spinner and fade-out)
+ * Draws the whole launch splash (background, Lottie wordmark, loading spinner and the zoom out)
  * on its own thread and surface, so it stays smooth while the main thread composes Home.
  * The surface sits above the window, so Compose shows nothing under it once [onFirstFrame] fires.
  */
@@ -65,6 +65,7 @@ internal class LaunchAnimationPlayer(
 
     // Everything below is only touched on the render thread.
     private val renderNode = RenderNode(TAG)
+    private val backdrop = LaunchBackdrop()
     private var drawable: LottieDrawable? = null
     private var durationNanos = 0L
     private var onFinished: (() -> Unit)? = null
@@ -144,7 +145,7 @@ internal class LaunchAnimationPlayer(
         }
     }
 
-    /** Fades the whole surface out, so whatever is behind it shows through. */
+    /** Zooms the logo through and fades the whole surface out, so whatever is behind it shows through. */
     fun fadeOut() {
         handler.post {
             fadeRequested = true
@@ -168,17 +169,13 @@ internal class LaunchAnimationPlayer(
             onFinished?.let { callback -> mainHandler.post { callback() } }
         }
         if (fadeRequested && fadeStartNanos < 0) fadeStartNanos = frameTimeNanos
-        val opacity = if (fadeStartNanos < 0) {
-            1f
-        } else {
-            1f - ((frameTimeNanos - fadeStartNanos) / 1_000_000f / FADE_OUT_MS).coerceIn(0f, 1f)
-        }
-        val drawn = drawFrame(lottie, progress, frameTimeNanos, opacity)
+        val exit = if (fadeStartNanos < 0) 0f else ((frameTimeNanos - fadeStartNanos) / 1_000_000f / LaunchMotion.EXIT_MS).coerceIn(0f, 1f)
+        val drawn = drawFrame(lottie, progress, frameTimeNanos, exit)
         if (drawn && !firstFramePosted) {
             firstFramePosted = true
             mainHandler.post(onFirstFrame)
         }
-        if (opacity <= 0f) {
+        if (exit >= 1f) {
             done = true
             return
         }
@@ -187,20 +184,21 @@ internal class LaunchAnimationPlayer(
         if (drawn || finishedAtNanos < 0) scheduleFrame()
     }
 
-    private fun drawFrame(lottie: LottieDrawable, progress: Float, frameTimeNanos: Long, opacity: Float): Boolean {
+    private fun drawFrame(lottie: LottieDrawable, progress: Float, frameTimeNanos: Long, exit: Float): Boolean {
         synchronized(surfaceLock) {
             val target = renderer ?: return false
             if (width <= 0 || height <= 0) return false
             renderNode.setPosition(0, 0, width, height)
             val canvas = renderNode.beginRecording()
             try {
-                val alpha = (opacity * 255).roundToInt()
+                val alpha = (LaunchMotion.exitAlpha(exit) * 255).roundToInt()
                 if (alpha <= 0) {
                     canvas.drawColor(0, PorterDuff.Mode.CLEAR)
                 } else {
                     canvas.drawColor(background)
-                    drawWordmark(canvas, lottie, progress)
-                    if (finishedAtNanos >= 0) drawSpinner(canvas, (frameTimeNanos - finishedAtNanos) / 1_000_000f)
+                    backdrop.draw(canvas, width, height, LaunchMotion.backdropAlpha((frameTimeNanos - startNanos) / 1_000_000f))
+                    drawWordmark(canvas, lottie, progress, exit)
+                    if (finishedAtNanos >= 0) drawSpinner(canvas, (frameTimeNanos - finishedAtNanos) / 1_000_000f, LaunchMotion.exitLogoAlpha(exit))
                     // Scales every finished pixel by the fade, like a layer alpha but without an offscreen buffer.
                     if (alpha < 255) canvas.drawColor(android.graphics.Color.argb(alpha, 0, 0, 0), PorterDuff.Mode.DST_IN)
                 }
@@ -212,11 +210,14 @@ internal class LaunchAnimationPlayer(
         }
     }
 
-    private fun drawWordmark(canvas: Canvas, lottie: LottieDrawable, progress: Float) {
+    private fun drawWordmark(canvas: Canvas, lottie: LottieDrawable, progress: Float, exit: Float) {
         val reveal = RevealEasing.getInterpolation((progress / revealFraction).coerceIn(0f, 1f))
-        val scale = openingScale + (1f - openingScale) * reveal
+        val scale = (openingScale + (1f - openingScale) * reveal) * LaunchMotion.exitScale(exit)
         val center = sizePx / 2f
-        canvas.save()
+        val visible = LaunchMotion.exitLogoAlpha(exit)
+        if (visible <= 0f) return
+        // One layer while it fades, or the logo's overlapping pieces would show through each other.
+        if (visible < 1f) canvas.saveLayerAlpha(null, (visible * 255).roundToInt()) else canvas.save()
         canvas.translate((canvas.width - sizePx) / 2f, (canvas.height - sizePx) / 2f)
         canvas.scale(scale, scale, center, center)
         lottie.progress = progress
@@ -225,10 +226,10 @@ internal class LaunchAnimationPlayer(
     }
 
     /** Same timing as the Compose spinner: fades in after [SPINNER_DELAY_MS], one 2 s loop of 60 frames. */
-    private fun drawSpinner(canvas: Canvas, sinceFinishedMs: Float) {
+    private fun drawSpinner(canvas: Canvas, sinceFinishedMs: Float, opacity: Float) {
         val visibility = SpinnerFadeEasing.getInterpolation(
             ((sinceFinishedMs - SPINNER_DELAY_MS) / SPINNER_FADE_IN_MS).coerceIn(0f, 1f)
-        )
+        ) * opacity
         if (visibility <= 0f) return
         val frame = (sinceFinishedMs % SPINNER_LOOP_MS) / SPINNER_LOOP_MS * 60f
         val start = 99f * SpinnerEasing.getInterpolation(((frame - 10f) / 50f).coerceIn(0f, 1f))
@@ -290,7 +291,6 @@ internal class LaunchAnimationPlayer(
 
     private companion object {
         const val TAG = "LaunchAnimation"
-        const val FADE_OUT_MS = 300f
         const val SPINNER_DELAY_MS = 400f
         const val SPINNER_FADE_IN_MS = 300f
         const val SPINNER_LOOP_MS = 2000f

@@ -138,11 +138,11 @@
     <string name="preflight_ready_title">"Spremno za poletanje"</string>
     <string name="preflight_ready_body">"Skeniraj kod telefonom i on će uraditi ostalo."</string>
     <string name="preflight_ready_body_fire">"Skeniraj kod telefonom. Kad TV prikaže zahtev za povezivanje, pa dozvolu za otklanjanje grešaka, svaki put pritisni dole, pa OK."</string>
-    <string name="setup_home_note">"Izaberi Nuvio Launcher, pa Postavi kao podrazumevano."</string>
+    <string name="setup_home_note">"Izaberi Nuvio Ultra, pa Postavi kao podrazumevano."</string>
     <string name="setup_home_body">"Android će tražiti da odabereš aplikaciju za početni ekran."</string>
     <string name="setup_home_title">"Neka Nuvio bude aplikacija za početni ekran"</string>
     <string name="setup_notifications_body">"Omogućava da Nuvio prikaže obaveštenja TV-a ispod zvona na Početnoj."</string>
-    <string name="setup_notifications_hint">Uključi Nuvio Launcher, pa pritisni Nazad.</string>
+    <string name="setup_notifications_hint">Uključi Nuvio Ultra, pa pritisni Nazad.</string>
     <string name="setup_notifications_title">"Prikaži obaveštenja TV-a"</string>
     <string name="setup_override_blocked">"Android blokira ovaj prekidač za aplikacije koje nisu instalirane iz Play Storea, a ovaj TV nema meni da to dozvoli."</string>
     <string name="setup_override_body">"Google TV prvo otvara svoj početni ekran. Preuzimanje tastera Početna omogućava da ga Nuvio zameni."</string>
@@ -520,7 +520,7 @@
     <string name="launcher_settings_ambient_info_weather">"Prikaži samo vremensku prognozu"</string>
     <string name="launcher_settings_ambient_info_none">"Sakrij oboje"</string>
 <string name="setup_scan_heading">Skeniraj za početak</string>
-<string name="setup_scan_body">Prijavićemo te na Nuvio i postaviti Nuvio Launcher kao početni ekran uređaja.</string>
+<string name="setup_scan_body">Prijavićemo te na Nuvio i postaviti Nuvio Ultra kao početni ekran uređaja.</string>
 <string name="setup_phone_late">Telefon se ne povezuje? Izaberi ? za pomoć.</string>
 <string name="setup_help_title">Treba ti pomoć?</string>
 <string name="setup_help_open">Ne možeš da skeniraš? Na istoj Wi-Fi mreži otvori</string>
@@ -537,7 +537,7 @@
     <string name="ambient_mode_album_all">Sve fotografije</string>
     <string name="ambient_mode_album_missing">Nije pronađeno</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">"Logo Nuvio Launcher na vrhu bočnog menija, u boji izabranoj za ikonu aplikacije."</string>
+    <string name="side_menu_logo_desc">"Logo Nuvio Ultra na vrhu bočnog menija, u boji izabranoj za ikonu aplikacije."</string>
     <string name="launcher_settings_interface_size">Veličina interfejsa</string>
     <string name="launcher_settings_interface_size_desc">Koliko je sve na Početnoj veliko. Manje znači više sadržaja na ekranu. Tvoje veličine pločica aplikacija i postera i dalje važe.</string>
     <string name="launcher_settings_text_size">Veličina teksta</string>

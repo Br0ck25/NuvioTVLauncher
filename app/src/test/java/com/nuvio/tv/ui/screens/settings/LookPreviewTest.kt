@@ -391,7 +391,7 @@ class LookPreviewTest {
         assertFalse(coloured.contentEquals(pixels()))
     }
 
-    @Test fun `the logo's LAUNCHER follows its setting at once`() {
+    @Test fun `the logo's ULTRA follows its setting at once`() {
         asTelevision()
         var shown: Boolean? = null
         compose.setContent { AppIconSplash.changes.let { shown = AppIconSplash.launcherFollowsColour(LocalContext.current) } }

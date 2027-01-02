@@ -228,7 +228,7 @@ internal fun BackupPhoneDialog(
     }
 }
 
-/** The backups saved on this TV (Downloads › Nuvio Launcher), newest first: pick one to restore. */
+/** The backups saved on this TV (Downloads › Nuvio Ultra), newest first: pick one to restore. */
 @Composable
 internal fun BackupsOnTvDialog(
     viewModel: LiveTvSettingsViewModel,

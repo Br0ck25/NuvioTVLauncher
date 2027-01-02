@@ -270,11 +270,11 @@ jobs:
         with:
           tag_name: ${{ inputs.version }}
           target_commitish: ${{ github.sha }}
-          name: Nuvio Launcher ${{ inputs.version }}
+          name: Nuvio Ultra ${{ inputs.version }}
           prerelease: ${{ inputs.prerelease }}
           files: |
             out/*.apk
           body: |
-            Nuvio Launcher ${{ inputs.version }}.
+            Nuvio Ultra ${{ inputs.version }}.
 
             ${{ inputs.notes }}

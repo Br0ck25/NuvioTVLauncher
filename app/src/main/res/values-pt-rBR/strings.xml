@@ -448,7 +448,7 @@
     <string name="about_licenses_attributions">Licenças e Atribuições</string>
     <string name="about_licenses_attributions_subtitle">Fontes de dados, agradecimentos e licenças Android</string>
     <string name="licenses_attributions_title">Licenças e Atribuições</string>
-    <string name="licenses_attributions_subtitle">Provedores de dados, créditos de serviços e licenças de reprodução Android usadas pelo Nuvio Launcher.</string>
+    <string name="licenses_attributions_subtitle">Provedores de dados, créditos de serviços e licenças de reprodução Android usadas pelo Nuvio Ultra.</string>
     <string name="licenses_attributions_section_app">LICENÇA DO APP</string>
     <string name="licenses_attributions_section_data">DADOS e SERVIÇOS</string>
     <string name="licenses_attributions_section_playback">LICENÇAS DE REPRODUÇÃO ANDROID</string>
@@ -2474,7 +2474,7 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Controles do trailer</string>
     <string name="cd_seek_bar">Barra de reprodução</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">QR de ativação Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2816,7 +2816,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">Sem REMUX/HDR</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Usar player interno do Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Usar player interno do Nuvio Ultra</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seeds · %2$d peers</string>
@@ -3356,9 +3356,9 @@
     <string name="main_settings_search_title">"Pesquisar Configurações"</string>
     <string name="main_settings_search_hint">"Digite o nome de uma configuração ou palavra-chave"</string>
     <string name="main_settings_search_empty">"Nenhuma configuração encontrada."</string>
-    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" segue a cor do ícone"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Ativado: a palavra LAUNCHER na animação de abertura assume as cores do ícone"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Desativado: a palavra LAUNCHER na animação de abertura fica branca"</string>
+    <string name="appearance_app_icon_launcher_colour">"\"ULTRA\" segue a cor do ícone"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Ativado: a palavra ULTRA na animação de abertura assume as cores do ícone"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Desativado: a palavra ULTRA na animação de abertura fica branca"</string>
     <string name="search_placeholder_live">"Buscar canais e programas"</string>
     <string name="search_placeholder_on_demand">"Buscar no On Demand"</string>
     <string name="search_placeholder_live_on_demand">"Buscar canais, programas e On Demand"</string>

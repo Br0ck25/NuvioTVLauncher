@@ -18,7 +18,7 @@ object StreamBadgeWebPage {
                 base.localizedContext(config)
             } else base
         }
-        val appName = context?.getString(R.string.app_name) ?: "Nuvio Launcher"
+        val appName = context?.getString(R.string.app_name) ?: "Nuvio Ultra"
         val title = context?.getString(R.string.settings_stream_badges_section) ?: "Fusion Style"
         val urlsTitle = context?.getString(R.string.settings_stream_badge_urls_title) ?: "Fusion badge URLs"
         val badgePositionTitle = context?.getString(R.string.settings_stream_badge_position_title) ?: "Badge position"

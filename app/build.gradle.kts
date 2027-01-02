@@ -447,7 +447,7 @@ android.defaultConfig.versionCode = (findProperty("livetvVersionCode") as String
 val launcherVersion = "1.3.0-beta.4"
 android.defaultConfig.versionName = (findProperty("livetvVersionName") as String?)?.takeIf { it.isNotBlank() } ?: launcherVersion
 
-// Test builds (-PlivetvTestBuild=true) are their own app ("Nuvio Launcher Test") on their own update track.
+// Test builds (-PlivetvTestBuild=true) are their own app ("Nuvio Ultra Test") on their own update track.
 // Version code: 200000000 + minutes since 2026, so every new test build is newer than the last.
 // Version name: "1.3.0-test.<minutes>+beta.1" (the launcher's own beta after the "+"), which the updater compares
 // by the version and then the build number.

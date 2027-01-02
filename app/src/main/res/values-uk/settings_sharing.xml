@@ -686,7 +686,7 @@
     <string name="live_sync_shortcut_on">Синхронізацію ввімкнено</string>
     <string name="live_sync_shortcut_off">Синхронізацію вимкнено</string>
     <string name="live_sync_shortcut_opens">Відкриває Налаштування › Профілі та синхронізація</string>
-    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER за кольором значка"</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"ULTRA за кольором значка"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Включати приховані групи</string>
     <string name="sharing_err_dest_removed">Профіль призначення видалено. Виберіть призначення ще раз.</string>
     <string name="sharing_err_profile_changed_review">Профіль змінено. Перегляньте копію ще раз.</string>

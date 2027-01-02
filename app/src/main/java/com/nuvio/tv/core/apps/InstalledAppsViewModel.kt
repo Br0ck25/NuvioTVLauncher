@@ -73,7 +73,7 @@ class InstalledAppsViewModel @Inject constructor(
 class AppIconChooser(
     /** This app's own choice ([IconChoice]), or null when it follows the icon pack. */
     val currentChoice: String?,
-    /** Nuvio Launcher Icons is offered first: its icons when installed, else its download (null where that can't be done). */
+    /** Nuvio Ultra Icons is offered first: its icons when installed, else its download (null where that can't be done). */
     val ownPackInstalled: StateFlow<Boolean>,
     val ownPackDownload: StateFlow<OwnPackDownload.Status>?,
     val downloadOwnPack: () -> Unit,

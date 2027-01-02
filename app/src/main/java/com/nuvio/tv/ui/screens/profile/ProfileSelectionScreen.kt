@@ -57,6 +57,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.sync.SetProfilePinResult
 import com.nuvio.tv.data.remote.supabase.ProfileBackgroundCatalogItem
 import com.nuvio.tv.domain.model.UserProfile
+import com.nuvio.tv.ui.components.arrivesAfterLaunch
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.membership.Membership
 import com.nuvio.tv.domain.model.ProfileBackgroundSelection
@@ -66,7 +67,7 @@ import kotlinx.coroutines.delay
 internal object ProfileSelectionSpacing {
     val ScreenPaddingHorizontal = NuvioTheme.spacing.huge
     val ScreenPaddingVertical = NuvioTheme.spacing.xxxl
-    val LogoHeight = 72.dp // The launcher logo has two lines (Nuvio, LAUNCHER)
+    val LogoHeight = 72.dp // The logo has two lines (NUVIO, ULTRA)
     val LogoToHeading = 28.dp
     val HeadingToSubheading = NuvioTheme.spacing.md
     val GridItemGap = 28.dp
@@ -142,6 +143,8 @@ fun ProfileSelectionScreen(
     onProfileFocusChanged: ((colorHex: String?, backgroundUrl: String?, memoryCacheKey: String?) -> Unit)? = null,
     screenMode: ProfileSelectionMode = ProfileSelectionMode.Selection,
     onBackPress: (() -> Unit)? = null,
+    /** The launch animation is over this page: its content waits, then floats in as the logo zooms away. */
+    covered: Boolean = false,
     viewModel: ProfileSelectionViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
@@ -323,7 +326,7 @@ fun ProfileSelectionScreen(
                 )
                 entering togetherWith exiting
             },
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().arrivesAfterLaunch(covered),
             label = "profilePinTransition"
         ) { activePinOverlay ->
             if (activePinOverlay == null) {

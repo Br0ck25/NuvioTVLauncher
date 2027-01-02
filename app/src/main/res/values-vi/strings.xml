@@ -435,7 +435,7 @@
     <string name="about_licenses_attributions">Giấy phép &amp; Ghi công</string>
     <string name="about_licenses_attributions_subtitle">Nguồn dữ liệu, lời cảm ơn và giấy phép Android</string>
     <string name="licenses_attributions_title">Giấy phép &amp; Ghi công</string>
-    <string name="licenses_attributions_subtitle">Nhà cung cấp dữ liệu, ghi nhận dịch vụ và giấy phép phát lại Android được Nuvio Launcher sử dụng.</string>
+    <string name="licenses_attributions_subtitle">Nhà cung cấp dữ liệu, ghi nhận dịch vụ và giấy phép phát lại Android được Nuvio Ultra sử dụng.</string>
     <string name="licenses_attributions_section_app">GIẤY PHÉP ỨNG DỤNG</string>
     <string name="licenses_attributions_section_data">DỮ LIỆU &amp; DỊCH VỤ</string>
     <string name="licenses_attributions_section_playback">GIẤY PHÉP PHÁT LẠI TRÊN ANDROID</string>
@@ -2362,7 +2362,7 @@
     <string name="cd_emoji_option">Biểu tượng cảm xúc %1$s</string>
     <string name="cd_trailer_controls">Nút điều khiển trailer</string>
     <string name="cd_seek_bar">Thanh tua</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">Mã QR kích hoạt Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2698,7 +2698,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">Loại bỏ CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Loại bỏ REMUX/HDR</string>
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Sử dụng trình phát tích hợp của Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Sử dụng trình phát tích hợp của Nuvio Ultra</string>
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seed · %2$d peer</string>
     <string name="player_torrent_buffered_status">Đã đệm %1$s · %2$s · %3$s</string>
@@ -3172,9 +3172,9 @@
         <item quantity="one">%d clip</item>
         <item quantity="other">%d clip</item>
     </plurals>
-    <string name="appearance_app_icon_launcher_colour">"LAUNCHER đổi màu theo biểu tượng"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Bật: chữ LAUNCHER trong hoạt ảnh khởi động lấy màu của biểu tượng"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Tắt: chữ LAUNCHER trong hoạt ảnh khởi động có màu trắng"</string>
+    <string name="appearance_app_icon_launcher_colour">"ULTRA đổi màu theo biểu tượng"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Bật: chữ ULTRA trong hoạt ảnh khởi động lấy màu của biểu tượng"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Tắt: chữ ULTRA trong hoạt ảnh khởi động có màu trắng"</string>
     <string name="search_placeholder_live">"Tìm kênh và chương trình"</string>
     <string name="search_placeholder_on_demand">"Tìm trong On Demand"</string>
     <string name="search_placeholder_live_on_demand">"Tìm kênh, chương trình và On Demand"</string>

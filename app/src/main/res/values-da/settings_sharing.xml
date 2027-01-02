@@ -684,7 +684,7 @@
     <string name="live_sync_shortcut_on">Synkronisering er slået til</string>
     <string name="live_sync_shortcut_off">Synkronisering er slået fra</string>
     <string name="live_sync_shortcut_opens">Åbner Indstillinger › Profiler og synkronisering</string>
-    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER følger ikonfarven"</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"ULTRA følger ikonfarven"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Medtag skjulte grupper</string>
     <string name="sharing_err_dest_removed">En destinationsprofil blev fjernet. Vælg destinationerne igen.</string>
     <string name="sharing_err_profile_changed_review">En profil er ændret. Gennemgå kopien igen.</string>

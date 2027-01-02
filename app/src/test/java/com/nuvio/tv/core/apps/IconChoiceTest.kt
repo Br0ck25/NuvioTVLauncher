@@ -30,7 +30,7 @@ class IconChoiceTest {
     }
 
     @Test
-    fun `Nuvio Launcher Icons is used until something else is chosen`() {
+    fun `Nuvio Ultra Icons is used until something else is chosen`() {
         val own = IconPackManager.DEFAULT_PACK
         assertEquals(own, IconChoice.pack(null) { it == own })
         assertNull("not installed", IconChoice.pack(null) { false })

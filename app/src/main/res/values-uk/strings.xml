@@ -338,7 +338,7 @@
     <string name="about_licenses_attributions">Ліцензії та зазначення авторства</string>
     <string name="about_licenses_attributions_subtitle">Джерела даних, подяки та ліцензії Android</string>
     <string name="licenses_attributions_title">Ліцензії та зазначення авторства</string>
-    <string name="licenses_attributions_subtitle">Постачальники даних, кредити сервісів та ліцензії відтворення Android, що використовуються Nuvio Launcher.</string>
+    <string name="licenses_attributions_subtitle">Постачальники даних, кредити сервісів та ліцензії відтворення Android, що використовуються Nuvio Ultra.</string>
     <string name="licenses_attributions_section_app">ЛІЦЕНЗІЯ ЗАСТОСУНКУ</string>
     <string name="licenses_attributions_section_data">ДАНІ ТА СЕРВІСИ</string>
     <string name="licenses_attributions_section_playback">ЛІЦЕНЗІЇ ВІДТВОРЕННЯ ANDROID</string>
@@ -1684,7 +1684,7 @@
     <string name="cd_remove">Видалити</string>
     <string name="cd_preview">Попередній перегляд</string>
     <string name="cd_test">Тест</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Логотип Trakt</string>
     <string name="cd_trakt_qr">QR-код активації Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2004,7 +2004,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">Без REMUX/HDR</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Використовувати вбудований плеєр Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Використовувати вбудований плеєр Nuvio Ultra</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d сідів · %2$d пірів</string>
@@ -2487,9 +2487,9 @@
     <string name="appearance_app_icon_and_banner">"Значок і банер застосунку"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"Змінити значок і банер застосунку"</string>
     <string name="appearance_app_icon_picker_title">"Виберіть значок і банер"</string>
-    <string name="appearance_app_icon_launcher_colour">"«LAUNCHER» у кольорі значка"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Увімкнено: слово LAUNCHER в анімації запуску має кольори значка"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Вимкнено: слово LAUNCHER в анімації запуску біле"</string>
+    <string name="appearance_app_icon_launcher_colour">"«ULTRA» у кольорі значка"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Увімкнено: слово ULTRA в анімації запуску має кольори значка"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Вимкнено: слово ULTRA в анімації запуску біле"</string>
     <string name="appearance_app_icon_picker_subtitle">"Кожен стиль містить відповідний квадратний значок і банер TV"</string>
     <string name="appearance_app_icon_confirmation_title">"Змінити значок застосунку?"</string>
     <string name="appearance_app_icon_confirmation_message">"Зміна на %1$s закриє Nuvio. Для оновлення банера TV може знадобитися перезапуск пристрою. Виберіть OK, щоб продовжити."</string>

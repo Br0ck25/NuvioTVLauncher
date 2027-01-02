@@ -842,6 +842,7 @@ open class MainActivity : ComponentActivity() {
                     if (shouldShowProfileSelection) {
                         startupDestination = if (splashTriggered) StartupDestination.Loading else StartupDestination.ProfileSelection
                         ProfileSelectionScreen(
+                            covered = splashCovering,
                             onProfileClicked = {
                                 splashTriggered = true
                             },

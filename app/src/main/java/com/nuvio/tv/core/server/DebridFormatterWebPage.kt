@@ -18,7 +18,7 @@ object DebridFormatterWebPage {
             } else base
         }
         fun s(id: Int, fallback: String): String = context?.getString(id) ?: fallback
-        val appName = context?.getString(R.string.app_name) ?: "Nuvio Launcher"
+        val appName = context?.getString(R.string.app_name) ?: "Nuvio Ultra"
         return """
 <!DOCTYPE html>
 <html ${WebPageDirection.htmlAttributes(rawContext)}>
@@ -276,7 +276,7 @@ object DebridFormatterWebPage {
 <body>
 <div class="page">
   <div class="header">
-    <img src="/logo.png" alt="Nuvio Launcher" class="header-logo">
+    <img src="/logo.png" alt="Nuvio Ultra" class="header-logo">
     <p>${s(R.string.web_debrid_title, "Direct Debrid Settings").html()}</p>
   </div>
 

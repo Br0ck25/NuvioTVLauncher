@@ -7,7 +7,7 @@
     <string name="setup_sync_on_note">Uloží nastavenia, obľúbené, zoznamy a prihlásenia.</string>
     <string name="setup_vault_needs_nuvio">Najprv sa prihláste do Nuvio. Podľa toho sa nájde vaše uložené nastavenie.</string>
     <string name="setup_vault_join_title">Schváliť toto zariadenie</string>
-    <string name="setup_vault_join_body">Otvorte najnovší Nuvio Launcher na zariadení, ktoré ste nastavili ako prvé, a uložené nastavenie sem príde samo.</string>
+    <string name="setup_vault_join_body">Otvorte najnovší Nuvio Ultra na zariadení, ktoré ste nastavili ako prvé, a uložené nastavenie sem príde samo.</string>
     <string name="setup_vault_wait_title">Uložené nastavenie sa zatiaľ nedá otvoriť</string>
     <string name="setup_vault_use_drive">Použiť zálohu z Google Drive</string>
     <string name="setup_vault_use_drive_note">Nemáte to zariadenie po ruke? Prihláste sa do Googlu a použite staršiu zálohu.</string>

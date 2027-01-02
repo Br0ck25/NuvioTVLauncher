@@ -124,7 +124,7 @@ class NuvioSkin(
     val outlinedTabs: Boolean = false,
     /** Live TV and Sports light their page with what is highlighted: the show's blurred picture, the teams' colours. */
     val litPages: Boolean = false,
-    /** What is behind the logos of Nuvio Launcher Icons. */
+    /** What is behind the logos of Nuvio Ultra Icons. */
     val appTiles: AppTileLook = AppTileLook.DARK,
     /** Light in the page's background; null: one colour. */
     val pageLight: SkinPageLight? = null,

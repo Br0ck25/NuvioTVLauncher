@@ -9,7 +9,7 @@
     <string name="tv_link_connect_to">%1$s உடன் இணை</string>
     <string name="tv_link_connected_to">%1$s உடன் இணைக்கப்பட்டது</string>
     <string name="tv_link_denied">%1$s இந்த ஃபோனை அனுமதிக்கவில்லை.</string>
-    <string name="tv_link_not_open">%1$s-இல் Nuvio Launcher-ஐத் திறந்து மீண்டும் முயலுங்கள்.</string>
+    <string name="tv_link_not_open">%1$s-இல் Nuvio Ultra-ஐத் திறந்து மீண்டும் முயலுங்கள்.</string>
     <string name="tv_link_no_answer">%1$s பதிலளிக்கவில்லை.</string>
     <string name="tv_link_other_app">டிவியில் வேறு செயலி திறந்துள்ளது. முகப்பு Nuvio-ஐ மீண்டும் கொண்டுவரும்.</string>
     <string name="tv_link_up">மேல்</string>

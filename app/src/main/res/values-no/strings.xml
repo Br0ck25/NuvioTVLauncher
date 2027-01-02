@@ -1167,9 +1167,9 @@
     <string name="appearance_app_icon_and_banner">"Appikon og banner"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"Endre appikon og banner"</string>
     <string name="appearance_app_icon_picker_title">"Velg appikon og banner"</string>
-    <string name="appearance_app_icon_launcher_colour">"«LAUNCHER» følger ikonfargen"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"På: ordet LAUNCHER i oppstartsanimasjonen får fargene til ikonet"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Av: ordet LAUNCHER i oppstartsanimasjonen er hvitt"</string>
+    <string name="appearance_app_icon_launcher_colour">"«ULTRA» følger ikonfargen"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"På: ordet ULTRA i oppstartsanimasjonen får fargene til ikonet"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Av: ordet ULTRA i oppstartsanimasjonen er hvitt"</string>
     <string name="appearance_app_icon_picker_subtitle">"Hver stil har et matchende kvadratisk ikon og TV-banner"</string>
     <string name="appearance_app_icon_confirmation_title">"Bytte appikon?"</string>
     <string name="appearance_app_icon_confirmation_message">"Bytte til %1$s lukker Nuvio. Det kan hende TV-en må startes på nytt før banneret oppdateres. Velg OK for å fortsette."</string>
@@ -1205,7 +1205,7 @@
     <string name="about_licenses_attributions">"Lisenser og kreditering"</string>
     <string name="licenses_attributions_title">"Lisenser og kreditering"</string>
     <string name="about_licenses_attributions_subtitle">"Datakilder, anerkjennelser og Android-lisenser"</string>
-    <string name="licenses_attributions_subtitle">"Dataleverandører, kreditering av tjenester og lisenser for Android-avspilling som Nuvio Launcher bruker."</string>
+    <string name="licenses_attributions_subtitle">"Dataleverandører, kreditering av tjenester og lisenser for Android-avspilling som Nuvio Ultra bruker."</string>
     <string name="licenses_attributions_section_app">"APPLISENS"</string>
     <string name="licenses_attributions_section_data">"DATA OG TJENESTER"</string>
     <string name="licenses_attributions_section_playback">"LISENSER FOR ANDROID-AVSPILLING"</string>
@@ -2479,7 +2479,7 @@
     <string name="cd_emoji_option">"Emoji %1$s"</string>
     <string name="cd_trailer_controls">"Trailerkontroller"</string>
     <string name="cd_seek_bar">"Søkelinje"</string>
-    <string name="cd_nuvio_logo">"Nuvio Launcher"</string>
+    <string name="cd_nuvio_logo">"Nuvio Ultra"</string>
     <string name="cd_trakt_logo">"Trakt-logo"</string>
     <string name="cd_trakt_qr">"QR for Trakt-aktivering"</string>
     <string name="cd_imdb">"IMDb"</string>
@@ -2775,7 +2775,7 @@
     <string name="autoplay_regex_preset_dolby_atmos_dts">"Dolby Atmos / DTS"</string>
     <string name="autoplay_regex_preset_no_cam_ts">"Uten CAM/TS"</string>
     <string name="autoplay_regex_preset_no_remux_hdr">"Uten REMUX/HDR"</string>
-    <string name="playback_player_internal_desc">"Bruk Nuvio Launchers innebygde spiller"</string>
+    <string name="playback_player_internal_desc">"Bruk Nuvio Ultras innebygde spiller"</string>
     <string name="player_torrent_peer_info">"%1$d delere · %2$d noder"</string>
     <string name="player_torrent_buffered_status">"%1$s bufret · %2$s · %3$s"</string>
     <string name="player_torrent_status">"%1$s · %2$s"</string>

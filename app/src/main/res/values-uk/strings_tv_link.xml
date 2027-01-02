@@ -9,7 +9,7 @@
     <string name="tv_link_connect_to">Підключити до %1$s</string>
     <string name="tv_link_connected_to">Підключено до %1$s</string>
     <string name="tv_link_denied">%1$s: цьому телефону відмовлено.</string>
-    <string name="tv_link_not_open">Відкрийте Nuvio Launcher на %1$s і спробуйте знову.</string>
+    <string name="tv_link_not_open">Відкрийте Nuvio Ultra на %1$s і спробуйте знову.</string>
     <string name="tv_link_no_answer">%1$s не відповідає.</string>
     <string name="tv_link_other_app">На телевізорі відкрито інший застосунок. Кнопка «Додому» поверне Nuvio.</string>
     <string name="tv_link_up">Вгору</string>

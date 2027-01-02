@@ -399,7 +399,7 @@
     <string name="about_licenses_attributions">许可与出处</string>
     <string name="about_licenses_attributions_subtitle">数据来源、致谢与 Android 许可</string>
     <string name="licenses_attributions_title">许可与出处</string>
-    <string name="licenses_attributions_subtitle">Nuvio Launcher 使用的数据提供者、服务致谢与 Android 播放许可。</string>
+    <string name="licenses_attributions_subtitle">Nuvio Ultra 使用的数据提供者、服务致谢与 Android 播放许可。</string>
     <string name="licenses_attributions_section_app">应用许可</string>
     <string name="licenses_attributions_section_data">数据与服务</string>
     <string name="licenses_attributions_section_playback">Android 播放许可</string>
@@ -2098,7 +2098,7 @@
     <string name="cd_remove">移除</string>
     <string name="cd_preview">预览</string>
     <string name="cd_test">测试</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Trakt 标志</string>
     <string name="cd_trakt_qr">Trakt 启用 QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -2428,7 +2428,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">无 REMUX/HDR</string>
 
     <!-- 播放设置区段 -->
-    <string name="playback_player_internal_desc">使用 Nuvio Launcher 的内置播放器</string>
+    <string name="playback_player_internal_desc">使用 Nuvio Ultra 的内置播放器</string>
 
     <!-- 播放器运行时：torrent 覆盖层 + 音轨 -->
     <string name="player_torrent_peer_info">%1$d 个种子 · %2$d 个对等节点</string>
@@ -2907,9 +2907,9 @@
     <string name="ambient_watchlist">观看列表图片</string>
     <string name="ambient_tmdb_movies">TMDB 热门电影</string>
     <string name="ambient_tmdb_tv">TMDB 热门电视剧</string>
-    <string name="appearance_app_icon_launcher_colour">"“LAUNCHER”随图标颜色"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"开启：启动动画中的 LAUNCHER 字样采用图标颜色"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"关闭：启动动画中的 LAUNCHER 字样为白色"</string>
+    <string name="appearance_app_icon_launcher_colour">"“ULTRA”随图标颜色"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"开启：启动动画中的 ULTRA 字样采用图标颜色"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"关闭：启动动画中的 ULTRA 字样为白色"</string>
     <string name="about_update_auto_install_title">"自动安装更新"</string>
     <string name="about_update_auto_install_subtitle">"在后台下载新版本，并在设备闲置时安装"</string>
     <string name="about_update_auto_install_notice_title">"自动更新后通知"</string>

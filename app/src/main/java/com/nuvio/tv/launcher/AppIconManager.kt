@@ -16,7 +16,7 @@ data class AppIconSettingsState(
     val selected: AppIconOption = AppIconOption.ORIGINAL,
     val pending: AppIconOption? = null,
     val changeFailed: Boolean = false,
-    /** The word LAUNCHER in the start-up animation takes the icon's colours (off, the default: white). */
+    /** The word ULTRA in the start-up animation takes the icon's colours (off, the default: white). */
     val launcherFollowsColour: Boolean = true
 )
 
@@ -60,7 +60,7 @@ class AppIconManager @Inject constructor(
         )
     }
 
-    /** The word LAUNCHER in the start-up animation: white (off) or in the icon's colours (on). */
+    /** The word ULTRA in the start-up animation: white (off) or in the icon's colours (on). */
     fun setLauncherFollowsColour(enabled: Boolean) {
         brandingPrefs.edit().putBoolean(AppIconSplash.KEY_LAUNCHER_FOLLOWS_COLOUR, enabled).apply()
         AppIconSplash.changes++

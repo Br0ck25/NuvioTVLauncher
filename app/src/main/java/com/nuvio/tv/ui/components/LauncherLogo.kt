@@ -27,7 +27,7 @@ import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-// The start-up animation's canvas, and the box its last frame (the logo with LAUNCHER under it) fills, centred.
+// The start-up animation's canvas, and the box its last frame (the logo with ULTRA under it) fills, centred.
 private const val CANVAS = 1536f
 private const val LOGO_W = 1096f
 private const val LOGO_H = 352f
@@ -35,7 +35,7 @@ private const val LOGO_H = 352f
 /** Width of the logo as a share of the start-up animation's width (for a box cropped like the animation). */
 const val LAUNCHER_LOGO_WIDTH_FRACTION = LOGO_W / CANVAS
 
-/** The Nuvio Launcher logo: the start-up animation's last frame, in [option]'s colours, sized by its height or width. */
+/** The Nuvio Ultra logo: the start-up animation's last frame, in [option]'s colours, sized by its height or width. */
 @Composable
 fun LauncherLogo(
     modifier: Modifier = Modifier,

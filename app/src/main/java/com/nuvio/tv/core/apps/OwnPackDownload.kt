@@ -22,7 +22,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 
 /**
- * Fetches Nuvio Launcher Icons ([IconPackManager.DEFAULT_PACK]) and hands it to the system's installer, which asks the
+ * Fetches Nuvio Ultra Icons ([IconPackManager.DEFAULT_PACK]) and hands it to the system's installer, which asks the
  * user to confirm. It carries on when the menu it was started from closes. Only a file signed with our own key is used.
  */
 @Singleton
@@ -43,7 +43,7 @@ class OwnPackDownload @Inject constructor(
     val available: Boolean get() = BuildConfig.FEATURE_IN_APP_UPDATES_ENABLED
 
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-    private val file get() = File(context.cacheDir, "icon_pack/nuvio-launcher-icons.apk")
+    private val file get() = File(context.cacheDir, "icon_pack/nuvio-ultra-icons.apk")
 
     /** Starts the download; does nothing while one is running. */
     fun start() {
@@ -110,7 +110,7 @@ class OwnPackDownload @Inject constructor(
 
     private companion object {
         /** A release of its own on the launcher's GitHub, with a fixed tag. Mark it a pre-release: the updater asks for the latest. */
-        const val URL = "https://github.com/${BuildConfig.GITHUB_OWNER}/${BuildConfig.GITHUB_REPO}/releases/download/launcher-icons/nuvio-launcher-icons.apk"
+        const val URL = "https://github.com/${BuildConfig.GITHUB_OWNER}/${BuildConfig.GITHUB_REPO}/releases/download/launcher-icons/nuvio-ultra-icons.apk"
         const val SIGNER_SHA256 = "e80391f8ca7ab7113bb1d7ff18c4faa91533968ae83b9cb8e1a28682cf545b6a"
     }
 }

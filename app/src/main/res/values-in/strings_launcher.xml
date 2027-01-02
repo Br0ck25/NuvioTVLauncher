@@ -136,11 +136,11 @@
     <string name="preflight_ready_title">"Siap Diluncurkan"</string>
     <string name="preflight_ready_body">"Pindai kode dengan ponsel, sisanya ditangani ponsel."</string>
     <string name="preflight_ready_body_fire">"Pindai kode dengan ponsel. Saat TV menampilkan permintaan koneksi lalu Izinkan proses debug, tekan Bawah, lalu OK pada masing-masing."</string>
-    <string name="setup_home_note">"Pilih Nuvio Launcher, lalu Setel sebagai default."</string>
+    <string name="setup_home_note">"Pilih Nuvio Ultra, lalu Setel sebagai default."</string>
     <string name="setup_home_body">"Android akan meminta Anda memilih aplikasi Beranda."</string>
     <string name="setup_home_title">"Jadikan Nuvio aplikasi Beranda Anda"</string>
     <string name="setup_notifications_body">"Memungkinkan Nuvio menampilkan notifikasi TV di bawah lonceng pada layar Beranda."</string>
-    <string name="setup_notifications_hint">Aktifkan Nuvio Launcher, lalu tekan Kembali.</string>
+    <string name="setup_notifications_hint">Aktifkan Nuvio Ultra, lalu tekan Kembali.</string>
     <string name="setup_notifications_title">"Tampilkan notifikasi TV Anda"</string>
     <string name="setup_override_blocked">"Android memblokir tombol ini untuk aplikasi yang tidak dipasang dari Play Store, dan TV ini tidak punya menu untuk mengizinkannya."</string>
     <string name="setup_override_body">"Google TV membuka layar utamanya sendiri lebih dulu. Pengambilalihan tombol Beranda membuat Nuvio menggantikannya."</string>
@@ -514,7 +514,7 @@
     <string name="launcher_settings_ambient_info_weather">"Tampilkan Cuaca Saja"</string>
     <string name="launcher_settings_ambient_info_none">"Sembunyikan Keduanya"</string>
 <string name="setup_scan_heading">Pindai untuk Memulai</string>
-<string name="setup_scan_body">Kami akan memasukkan Anda ke Nuvio dan menjadikan Nuvio Launcher layar utama perangkat Anda.</string>
+<string name="setup_scan_body">Kami akan memasukkan Anda ke Nuvio dan menjadikan Nuvio Ultra layar utama perangkat Anda.</string>
 <string name="setup_phone_late">Ponsel tidak tersambung? Pilih ? untuk bantuan.</string>
 <string name="setup_help_title">Butuh Bantuan?</string>
 <string name="setup_help_open">Tidak bisa memindai? Di Wi-Fi yang sama, buka</string>
@@ -531,7 +531,7 @@
     <string name="ambient_mode_album_all">Semua Foto</string>
     <string name="ambient_mode_album_missing">Tidak Ditemukan</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">"Logo Nuvio Launcher di bagian atas menu samping, dengan warna yang dipilih untuk ikon aplikasi."</string>
+    <string name="side_menu_logo_desc">"Logo Nuvio Ultra di bagian atas menu samping, dengan warna yang dipilih untuk ikon aplikasi."</string>
     <string name="launcher_settings_interface_size">Ukuran Antarmuka</string>
     <string name="launcher_settings_interface_size_desc">Seberapa besar semua elemen di Beranda. Lebih kecil memuat lebih banyak di layar. Ukuran ubin aplikasi dan poster tetap berlaku.</string>
     <string name="launcher_settings_text_size">Ukuran Teks</string>

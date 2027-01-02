@@ -218,7 +218,7 @@ class MusicEmbyStore internal constructor(private val library: MusicRuntime) {
         val request = Request.Builder()
             .url(url)
             .header(AUTH_HEADER, authHeaderValue(config.token))
-            .header("User-Agent", "NuvioLauncher/1.0")
+            .header("User-Agent", "NuvioUltra/1.0")
             .build()
         client.newCall(request).execute().use { response ->
             val body = response.body?.string().orEmpty()
@@ -266,7 +266,7 @@ class MusicEmbyStore internal constructor(private val library: MusicRuntime) {
 
     private fun authHeaderValue(token: String = ""): String {
         return buildString {
-            append("MediaBrowser Client=\"Nuvio Launcher\", Device=\"Android TV\", ")
+            append("MediaBrowser Client=\"Nuvio Ultra\", Device=\"Android TV\", ")
             append("DeviceId=\"$DEVICE_ID\", Version=\"1.0\"")
             if (token.isNotBlank()) append(", Token=\"$token\"")
         }

@@ -155,7 +155,7 @@ With `followsArtwork` (Material) the shared parts take their hue from the highli
 
 ## App tiles
 
-A theme also picks what is behind the logos of Nuvio Launcher Icons (`appTiles`, `core/apps/AppTileLook.kt`): Classic the
+A theme also picks what is behind the logos of Nuvio Ultra Icons (`appTiles`, `core/apps/AppTileLook.kt`): Classic the
 pack's own very dark tile, Glass see-through dark glass with a faint edge, Material a pastel of each app's own colour. The
 pack's pictures are a logo on a tile, as two layers. Pictures from the app itself or another pack stay as they are.
 

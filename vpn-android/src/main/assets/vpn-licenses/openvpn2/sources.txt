@@ -14,7 +14,7 @@ https://github.com/schwabe/platform_external_openssl/tree/b280e0c0c81ce6f8d5291c
 LZ4, BSD-2-Clause:
 https://github.com/lz4/lz4/tree/5ff839680134437dbf4678f3d0c7b371d84f4964
 
-Nuvio launcher and engine security/validation overlays, GPL-2.0-only:
+Nuvio Ultra and engine security/validation overlays, GPL-2.0-only:
 vpn-android/openvpn2/launcher.c
 vpn-android/openvpn2/CMakeLists.txt
 vpn-android/openvpn2/patch-engine.cmake

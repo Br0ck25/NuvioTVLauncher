@@ -119,9 +119,9 @@ class InstalledAppsRepository @Inject constructor(
     // The icon pack used for every app (a package name), and icons picked for single apps.
     private val savedPack = MutableStateFlow(packIn(prefs))
     private val _ownPackInstalled = MutableStateFlow(iconPackManager.isIconPackInstalled(IconPackManager.DEFAULT_PACK))
-    /** Whether Nuvio Launcher Icons is on this device. */
+    /** Whether Nuvio Ultra Icons is on this device. */
     val ownPackInstalled: StateFlow<Boolean> = _ownPackInstalled.asStateFlow()
-    // Nuvio Launcher Icons was asked for in Settings, so it replaces the chosen pack once it is installed.
+    // Nuvio Ultra Icons was asked for in Settings, so it replaces the chosen pack once it is installed.
     @Volatile private var useOwnPackNext = false
     private val savedIcons = MutableStateFlow(AppLabels.decode(prefs.getString(KEY_ICONS, null)))
     // Apps the user hid from the Home row (package names).
@@ -157,11 +157,11 @@ class InstalledAppsRepository @Inject constructor(
     private fun pinnedIn(saved: android.content.SharedPreferences) = AppOrder.decode(
         com.nuvio.tv.mobile.PhoneOwnMenu.of(profileManager.activeProfileId.value)?.pinned ?: saved.getString(KEY_PINNED, null))
 
-    /** The icon pack in use: the one chosen, or Nuvio Launcher Icons when it is installed and nothing was chosen. */
+    /** The icon pack in use: the one chosen, or Nuvio Ultra Icons when it is installed and nothing was chosen. */
     private fun packIn(saved: android.content.SharedPreferences): String? =
         IconChoice.pack(saved.getString(KEY_ICON_PACK, null)) { iconPackManager.isIconPackInstalled(it) }
 
-    /** Nuvio Launcher Icons can have been installed or removed: uses it, or stops using it. */
+    /** Nuvio Ultra Icons can have been installed or removed: uses it, or stops using it. */
     private fun checkOwnPack() {
         val installed = iconPackManager.isIconPackInstalled(IconPackManager.DEFAULT_PACK)
         _ownPackInstalled.value = installed
@@ -173,7 +173,7 @@ class InstalledAppsRepository @Inject constructor(
         savedPack.value = packIn(prefs)
     }
 
-    /** Downloads Nuvio Launcher Icons; [useForAll] also makes it the pack in use when another one was chosen. */
+    /** Downloads Nuvio Ultra Icons; [useForAll] also makes it the pack in use when another one was chosen. */
     fun downloadOwnPack(useForAll: Boolean) {
         if (useForAll) useOwnPackNext = true
         ownPackDownload.start()
@@ -533,7 +533,7 @@ object IconChoice {
         return if (parts.size == 2 && parts[0].isNotBlank() && parts[1].isNotBlank()) parts[0] to parts[1] else null
     }
 
-    /** The pack in use for a [saved] choice: none saved yet is Nuvio Launcher Icons if it's [installed], empty is no pack. */
+    /** The pack in use for a [saved] choice: none saved yet is Nuvio Ultra Icons if it's [installed], empty is no pack. */
     fun pack(saved: String?, installed: (String) -> Boolean): String? =
         if (saved == null) IconPackManager.DEFAULT_PACK.takeIf(installed) else saved.takeIf { it.isNotBlank() }
 

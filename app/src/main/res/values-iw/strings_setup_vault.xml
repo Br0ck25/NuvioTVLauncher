@@ -7,7 +7,7 @@
     <string name="setup_sync_on_note">שומר הגדרות, מועדפים, רשימות השמעה ופרטי כניסה.</string>
     <string name="setup_vault_needs_nuvio">קודם יש להתחבר ל-Nuvio. כך נמצאת ההגדרה השמורה שלך.</string>
     <string name="setup_vault_join_title">אישור המכשיר הזה</string>
-    <string name="setup_vault_join_body">פתיחת הגרסה העדכנית של Nuvio Launcher במכשיר שהוגדר ראשון תביא לכאן את ההגדרה השמורה מעצמה.</string>
+    <string name="setup_vault_join_body">פתיחת הגרסה העדכנית של Nuvio Ultra במכשיר שהוגדר ראשון תביא לכאן את ההגדרה השמורה מעצמה.</string>
     <string name="setup_vault_wait_title">ההגדרה השמורה עדיין לא נפתחת</string>
     <string name="setup_vault_use_drive">שימוש בגיבוי מ-Google Drive</string>
     <string name="setup_vault_use_drive_note">המכשיר הזה לא זמין? אפשר להתחבר ל-Google ולהביא גיבוי ישן יותר.</string>

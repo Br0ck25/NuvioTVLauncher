@@ -17,16 +17,16 @@ import java.util.Locale
  * (playlists with their logins, guides, favorites, groups, settings), for people who don't use
  * either, or to keep a copy of their own. Plain JSON inside, so it opens anywhere.
  *
- * Saved on this TV in Downloads › Nuvio Launcher, or sent to a phone ([BackupPhoneServer]).
+ * Saved on this TV in Downloads › Nuvio Ultra, or sent to a phone ([BackupPhoneServer]).
  */
 object LiveTvBackupFile {
     const val EXTENSION = "nptv"
     const val MIME = "application/octet-stream"
     private const val FORMAT = "nuvio-plus-iptv-backup"
     private const val VERSION = 1
-    private const val FOLDER = "Nuvio Launcher"
+    private const val FOLDER = "Nuvio Ultra"
     /** Where backups went under the app's earlier names; still listed and tidied up. */
-    private val OLD_FOLDERS = listOf("Nuvio TV Launcher", "Nuvio + IPTV")
+    private val OLD_FOLDERS = listOf("Nuvio Launcher", "Nuvio TV Launcher", "Nuvio + IPTV")
     /** Bigger than any real setup; a file this big isn't one of ours. */
     const val MAX_BYTES = 8 * 1024 * 1024
 

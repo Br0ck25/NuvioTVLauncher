@@ -137,11 +137,11 @@
     <string name="preflight_ready_title">"準備完了"</string>
     <string name="preflight_ready_body">"スマホでコードをスキャンすれば、残りはスマホが行います。"</string>
     <string name="preflight_ready_body_fire">"スマホでコードをスキャンしてください。テレビに接続の要求、続いてデバッグの許可が表示されたら、それぞれ下、OKの順に押します。"</string>
-    <string name="setup_home_note">"Nuvio Launcherを選び、「デフォルトに設定」を選んでください。"</string>
+    <string name="setup_home_note">"Nuvio Ultraを選び、「デフォルトに設定」を選んでください。"</string>
     <string name="setup_home_body">"Androidがホームアプリの選択を求めます。"</string>
     <string name="setup_home_title">"Nuvioをホームアプリにする"</string>
     <string name="setup_notifications_body">"テレビの通知を、ホーム画面のベルの下に表示できるようにします。"</string>
-    <string name="setup_notifications_hint">Nuvio Launcherをオンにして、戻るを押してください。</string>
+    <string name="setup_notifications_hint">Nuvio Ultraをオンにして、戻るを押してください。</string>
     <string name="setup_notifications_title">"テレビの通知を表示"</string>
     <string name="setup_override_blocked">"AndroidはPlay ストア以外のアプリにこのスイッチを許可せず、このテレビには許可するメニューがありません。"</string>
     <string name="setup_override_body">"Google TVは自分のホーム画面を先に開きます。Homeボタンを引き継ぐと、Nuvioが代わりに開きます。"</string>
@@ -514,7 +514,7 @@
     <string name="launcher_settings_ambient_info_weather">"天気のみ表示"</string>
     <string name="launcher_settings_ambient_info_none">"両方を非表示"</string>
 <string name="setup_scan_heading">スキャンして開始</string>
-<string name="setup_scan_body">Nuvio にサインインし、Nuvio Launcher をデバイスのホーム画面に設定します。</string>
+<string name="setup_scan_body">Nuvio にサインインし、Nuvio Ultra をデバイスのホーム画面に設定します。</string>
 <string name="setup_phone_late">スマートフォンがつながりませんか？ ? を選ぶとヘルプが表示されます。</string>
 <string name="setup_help_title">お困りですか？</string>
 <string name="setup_help_open">スキャンできない場合は、同じ Wi-Fi で次を開いてください</string>
@@ -531,7 +531,7 @@
     <string name="ambient_mode_album_all">すべての写真</string>
     <string name="ambient_mode_album_missing">見つかりません</string>
     <string name="side_menu_logo">ロゴ</string>
-    <string name="side_menu_logo_desc">"サイドメニュー上部のNuvio Launcherロゴです。"</string>
+    <string name="side_menu_logo_desc">"サイドメニュー上部のNuvio Ultraロゴです。"</string>
     <string name="launcher_settings_interface_size">表示サイズ</string>
     <string name="launcher_settings_interface_size_desc">ホーム画面全体の大きさです。小さくするほど多く表示できます。アプリタイルとポスターのサイズ設定も引き続き反映されます。</string>
     <string name="launcher_settings_text_size">文字サイズ</string>

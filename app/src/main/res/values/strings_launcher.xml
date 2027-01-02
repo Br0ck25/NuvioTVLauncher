@@ -48,7 +48,7 @@
 <string name="app_menu_icon_custom">Custom Image</string>
 <string name="app_menu_icon_custom_failed">That file could not be used as an icon. Pick a PNG, JPG or WebP image.</string>
     
-<string name="own_icon_pack_name" translatable="false">Nuvio Launcher Icons</string>
+<string name="own_icon_pack_name" translatable="false">Nuvio Ultra Icons</string>
     
 <string name="app_menu_no_icon_packs">No icon packs installed on this device.</string>
     
@@ -233,7 +233,7 @@
 <string name="setup_slogan_first" translatable="false">Everything Nuvio.</string>
 <string name="setup_slogan_second" translatable="false">Right at Home.</string>
 <string name="setup_scan_heading">Scan to Get Started</string>
-<string name="setup_scan_body">We\'ll get you signed in to Nuvio and make Nuvio Launcher your device\'s home screen.</string>
+<string name="setup_scan_body">We\'ll get you signed in to Nuvio and make Nuvio Ultra your device\'s home screen.</string>
 <string name="mobile_welcome_title">Sign In to Nuvio</string>
 <string name="mobile_welcome_body">Bring your add-ons, library and watch progress to this device.</string>
 <string name="mobile_link_private">You sign in on Nuvio\'s own page. This app never sees your password.</string>
@@ -245,14 +245,14 @@
 <string name="setup_help_remote">Just use your remote</string>
 <string name="setup_check_tv">Check TV Settings</string>
     
-    <string name="setup_home_note">Pick Nuvio Launcher, then Set as default.</string>
+    <string name="setup_home_note">Pick Nuvio Ultra, then Set as default.</string>
 <string name="setup_home_body">Android will ask you to choose a Home app.</string>
     
 <string name="setup_home_title">Make Nuvio Your Home App</string>
     
 <string name="setup_notifications_body">Lets Nuvio show your TV\'s notifications under the bell on the Home screen.</string>
     
-<string name="setup_notifications_hint">Switch on Nuvio Launcher, then press Back.</string>
+<string name="setup_notifications_hint">Switch on Nuvio Ultra, then press Back.</string>
     
 <string name="setup_notifications_title">Show Your TV\'s Notifications</string>
     
@@ -696,7 +696,7 @@
     <string name="ambient_mode_album_all">All Photos</string>
     <string name="ambient_mode_album_missing">Not Found</string>
     <string name="side_menu_logo">Show Logo</string>
-    <string name="side_menu_logo_desc">The Nuvio Launcher logo at the top of the sidebar</string>
+    <string name="side_menu_logo_desc">The Nuvio Ultra logo at the top of the sidebar</string>
     <string name="launcher_settings_interface_size">Interface Size</string>
     <string name="launcher_settings_interface_size_desc">How big everything on Home is. Smaller fits more on screen. Your app tile and poster sizes still count.</string>
     <string name="launcher_settings_text_size">Text Size</string>

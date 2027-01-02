@@ -9,7 +9,7 @@
     <string name="tv_link_connect_to">Prisijungti prie: %1$s</string>
     <string name="tv_link_connected_to">Prisijungta prie: %1$s</string>
     <string name="tv_link_denied">%1$s neleido šio telefono.</string>
-    <string name="tv_link_not_open">Atidarykite „Nuvio Launcher“ įrenginyje %1$s ir bandykite dar kartą.</string>
+    <string name="tv_link_not_open">Atidarykite „Nuvio Ultra“ įrenginyje %1$s ir bandykite dar kartą.</string>
     <string name="tv_link_no_answer">%1$s neatsako.</string>
     <string name="tv_link_other_app">Televizoriuje atidaryta kita programa. Pradžia grąžina „Nuvio“.</string>
     <string name="tv_link_up">Aukštyn</string>

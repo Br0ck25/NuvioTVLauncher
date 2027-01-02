@@ -333,7 +333,7 @@
     <string name="about_licenses_attributions">Licenser &amp; attributioner</string>
     <string name="about_licenses_attributions_subtitle">Datakilder, anerkendelser og Android-licenser</string>
     <string name="licenses_attributions_title">Licenser &amp; attributioner</string>
-    <string name="licenses_attributions_subtitle">Dataleverandører, servicekreditter og Android-afspilningslicenser brugt af Nuvio Launcher.</string>
+    <string name="licenses_attributions_subtitle">Dataleverandører, servicekreditter og Android-afspilningslicenser brugt af Nuvio Ultra.</string>
     <string name="licenses_attributions_section_app">APP-LICENS</string>
     <string name="licenses_attributions_section_data">DATA &amp; TJENESTER</string>
     <string name="licenses_attributions_section_playback">ANDROID-AFSPILNINGSLICENSER</string>
@@ -1689,7 +1689,7 @@
     <string name="cd_remove">Fjern</string>
     <string name="cd_preview">Forhåndsvisning</string>
     <string name="cd_test">Test</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Trakt-logo</string>
     <string name="cd_trakt_qr">Trakt-aktiverings-QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -2009,7 +2009,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">No REMUX/HDR</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Brug Nuvio Launcher\'s indbyggede afspiller</string>
+    <string name="playback_player_internal_desc">Brug Nuvio Ultra\'s indbyggede afspiller</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seeders · %2$d peers</string>
@@ -2469,9 +2469,9 @@
     <string name="appearance_app_icon_and_banner">"Appikon og banner"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"Skift appens ikon og banner"</string>
     <string name="appearance_app_icon_picker_title">"Vælg appikon og banner"</string>
-    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" følger ikonets farve"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Til: ordet LAUNCHER i opstartsanimationen får ikonets farver"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Fra: ordet LAUNCHER i opstartsanimationen er hvidt"</string>
+    <string name="appearance_app_icon_launcher_colour">"\"ULTRA\" følger ikonets farve"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Til: ordet ULTRA i opstartsanimationen får ikonets farver"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Fra: ordet ULTRA i opstartsanimationen er hvidt"</string>
     <string name="appearance_app_icon_picker_subtitle">"Hver stil har et matchende firkantet ikon og tv-banner"</string>
     <string name="appearance_app_icon_confirmation_title">"Skift appikon?"</string>
     <string name="appearance_app_icon_confirmation_message">"Skift til %1$s lukker Nuvio. Tv-banneret opdateres måske først efter genstart af enheden. Vælg OK for at fortsætte."</string>

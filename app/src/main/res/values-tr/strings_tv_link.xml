@@ -9,7 +9,7 @@
     <string name="tv_link_connect_to">%1$s cihazına bağlan</string>
     <string name="tv_link_connected_to">%1$s cihazına bağlı</string>
     <string name="tv_link_denied">%1$s bu telefona izin vermedi.</string>
-    <string name="tv_link_not_open">%1$s üzerinde Nuvio Launcher\'ı açıp yeniden deneyin.</string>
+    <string name="tv_link_not_open">%1$s üzerinde Nuvio Ultra\'yı açıp yeniden deneyin.</string>
     <string name="tv_link_no_answer">%1$s yanıt vermiyor.</string>
     <string name="tv_link_other_app">TV\'de başka bir uygulama açık. Ana Sayfa, Nuvio\'yu geri getirir.</string>
     <string name="tv_link_up">Yukarı</string>

@@ -137,11 +137,11 @@
     <string name="preflight_ready_title">"Gata de lansare"</string>
     <string name="preflight_ready_body">"Scanează codul cu telefonul și el face restul."</string>
     <string name="preflight_ready_body_fire">"Scanează codul cu telefonul. Când TV-ul arată o cerere de conectare și apoi permiterea depanării, apasă Jos, apoi OK la fiecare."</string>
-    <string name="setup_home_note">"Alege Nuvio Launcher, apoi Setează ca implicit."</string>
+    <string name="setup_home_note">"Alege Nuvio Ultra, apoi Setează ca implicit."</string>
     <string name="setup_home_body">"Android îți va cere să alegi o aplicație pentru ecranul principal."</string>
     <string name="setup_home_title">"Fă din Nuvio aplicația principală"</string>
     <string name="setup_notifications_body">"Permite Nuvio să arate notificările TV-ului sub clopoțelul din ecranul principal."</string>
-    <string name="setup_notifications_hint">Activează Nuvio Launcher, apoi apasă Înapoi.</string>
+    <string name="setup_notifications_hint">Activează Nuvio Ultra, apoi apasă Înapoi.</string>
     <string name="setup_notifications_title">"Afișează notificările TV-ului"</string>
     <string name="setup_override_blocked">"Android blochează acest comutator pentru aplicațiile care nu vin din Magazin Play, iar acest TV nu are un meniu ca să-l permită."</string>
     <string name="setup_override_body">"Google TV își deschide mai întâi propriul ecran principal. Preluarea butonului Home îi permite lui Nuvio să-i ia locul."</string>
@@ -520,7 +520,7 @@
     <string name="launcher_settings_ambient_info_weather">"Afișează doar vremea"</string>
     <string name="launcher_settings_ambient_info_none">"Ascunde ambele"</string>
 <string name="setup_scan_heading">Scanează pentru a începe</string>
-<string name="setup_scan_body">Te conectăm la Nuvio și facem din Nuvio Launcher ecranul de pornire al dispozitivului.</string>
+<string name="setup_scan_body">Te conectăm la Nuvio și facem din Nuvio Ultra ecranul de pornire al dispozitivului.</string>
 <string name="setup_phone_late">Telefonul nu se conectează? Alege ? pentru ajutor.</string>
 <string name="setup_help_title">Ai nevoie de ajutor?</string>
 <string name="setup_help_open">Nu poți scana? În aceeași rețea Wi-Fi, deschide</string>
@@ -537,7 +537,7 @@
     <string name="ambient_mode_album_all">Toate fotografiile</string>
     <string name="ambient_mode_album_missing">Negăsit</string>
     <string name="side_menu_logo">Siglă</string>
-    <string name="side_menu_logo_desc">"Sigla Nuvio Launcher din partea de sus a meniului lateral, în culoarea aleasă pentru pictograma aplicației."</string>
+    <string name="side_menu_logo_desc">"Sigla Nuvio Ultra din partea de sus a meniului lateral, în culoarea aleasă pentru pictograma aplicației."</string>
     <string name="launcher_settings_interface_size">Dimensiunea interfeței</string>
     <string name="launcher_settings_interface_size_desc">Cât de mare este totul în Acasă. Mai mic înseamnă mai mult pe ecran. Dimensiunile pentru pictogramele aplicațiilor și postere rămân valabile.</string>
     <string name="launcher_settings_text_size">Dimensiunea textului</string>

@@ -58,7 +58,7 @@ internal fun AppIconSplashPreview(option: AppIconOption, colouredLauncher: Boole
     )
 }
 
-/** The switch at the top of the App icon picker: the word LAUNCHER white (off) or in the icon's colours (on). */
+/** The switch at the top of the App icon picker: the word ULTRA white (off) or in the icon's colours (on). */
 @Composable
 internal fun LauncherColourToggle(enabled: Boolean, onToggle: (Boolean) -> Unit) {
     NuvioRowCard(

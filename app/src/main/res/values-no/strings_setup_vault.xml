@@ -7,7 +7,7 @@
     <string name="setup_sync_on_note">Lagrer innstillinger, favoritter, spillelister og innlogginger.</string>
     <string name="setup_vault_needs_nuvio">Logg inn på Nuvio først. Det er slik det lagrede oppsettet ditt blir funnet.</string>
     <string name="setup_vault_join_title">Godkjenn denne enheten</string>
-    <string name="setup_vault_join_body">Åpne nyeste Nuvio Launcher på enheten du satte opp først, så kommer det lagrede oppsettet hit av seg selv.</string>
+    <string name="setup_vault_join_body">Åpne nyeste Nuvio Ultra på enheten du satte opp først, så kommer det lagrede oppsettet hit av seg selv.</string>
     <string name="setup_vault_wait_title">Det lagrede oppsettet kan ikke åpnes ennå</string>
     <string name="setup_vault_use_drive">Bruk Google Drive-sikkerhetskopi</string>
     <string name="setup_vault_use_drive_note">Får du ikke tak i den enheten? Logg på Google for en eldre sikkerhetskopi.</string>

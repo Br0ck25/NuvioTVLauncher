@@ -1037,9 +1037,9 @@
     <string name="appearance_app_icon_and_banner">"ऐप आइकन और बैनर"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"ऐप आइकन और बैनर बदलें"</string>
     <string name="appearance_app_icon_picker_title">"ऐप आइकन और बैनर चुनें"</string>
-    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" आइकन के रंग में"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"चालू: स्टार्टअप ऐनिमेशन में LAUNCHER शब्द आइकन के रंग लेता है"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"बंद: स्टार्टअप ऐनिमेशन में LAUNCHER शब्द सफ़ेद रहता है"</string>
+    <string name="appearance_app_icon_launcher_colour">"\"ULTRA\" आइकन के रंग में"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"चालू: स्टार्टअप ऐनिमेशन में ULTRA शब्द आइकन के रंग लेता है"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"बंद: स्टार्टअप ऐनिमेशन में ULTRA शब्द सफ़ेद रहता है"</string>
     <string name="appearance_app_icon_picker_subtitle">"हर शैली में मेल खाता चौकोर आइकन और टीवी बैनर शामिल है"</string>
     <string name="appearance_app_icon_confirmation_title">"ऐप आइकन बदलें?"</string>
     <string name="appearance_app_icon_confirmation_message">"%1$s पर बदलने से Nuvio बंद हो जाएगा। टीवी बैनर अपडेट होने से पहले डिवाइस रीस्टार्ट करना पड़ सकता है। जारी रखने के लिए OK चुनें।"</string>
@@ -1075,7 +1075,7 @@
     <string name="about_licenses_attributions">"लाइसेंस और श्रेय"</string>
     <string name="licenses_attributions_title">"लाइसेंस और श्रेय"</string>
     <string name="about_licenses_attributions_subtitle">"डेटा स्रोत, आभार और Android लाइसेंस"</string>
-    <string name="licenses_attributions_subtitle">"Nuvio Launcher में इस्तेमाल होने वाले डेटा प्रदाता, सेवा श्रेय और Android प्लेबैक लाइसेंस।"</string>
+    <string name="licenses_attributions_subtitle">"Nuvio Ultra में इस्तेमाल होने वाले डेटा प्रदाता, सेवा श्रेय और Android प्लेबैक लाइसेंस।"</string>
     <string name="licenses_attributions_section_app">"ऐप लाइसेंस"</string>
     <string name="licenses_attributions_section_data">"डेटा और सेवाएँ"</string>
     <string name="licenses_attributions_section_playback">"ANDROID प्लेबैक लाइसेंस"</string>
@@ -2417,7 +2417,7 @@
     <string name="cd_emoji_option">"इमोजी %1$s"</string>
     <string name="cd_trailer_controls">"ट्रेलर कंट्रोल"</string>
     <string name="cd_seek_bar">"सीक बार"</string>
-    <string name="cd_nuvio_logo">"Nuvio Launcher"</string>
+    <string name="cd_nuvio_logo">"Nuvio Ultra"</string>
     <string name="cd_trakt_logo">"Trakt लोगो"</string>
     <string name="cd_trakt_qr">"Trakt सक्रियण QR"</string>
     <string name="cd_imdb">"IMDb"</string>
@@ -2712,7 +2712,7 @@
     <string name="autoplay_regex_preset_dolby_atmos_dts">"Dolby Atmos / DTS"</string>
     <string name="autoplay_regex_preset_no_cam_ts">"CAM/TS नहीं"</string>
     <string name="autoplay_regex_preset_no_remux_hdr">"REMUX/HDR नहीं"</string>
-    <string name="playback_player_internal_desc">"Nuvio Launcher का अपना प्लेयर इस्तेमाल करें"</string>
+    <string name="playback_player_internal_desc">"Nuvio Ultra का अपना प्लेयर इस्तेमाल करें"</string>
     <string name="player_torrent_peer_info">"%1$d सीड · %2$d पीयर"</string>
     <string name="player_torrent_buffered_status">"%1$s बफ़र · %2$s · %3$s"</string>
     <string name="player_torrent_status">"%1$s · %2$s"</string>

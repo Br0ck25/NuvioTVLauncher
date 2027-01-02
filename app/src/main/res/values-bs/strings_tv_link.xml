@@ -9,7 +9,7 @@
     <string name="tv_link_connect_to">Poveži s: %1$s</string>
     <string name="tv_link_connected_to">Povezano s: %1$s</string>
     <string name="tv_link_denied">%1$s nije dozvolio ovaj telefon.</string>
-    <string name="tv_link_not_open">Otvorite Nuvio Launcher na uređaju %1$s, pa pokušajte ponovo.</string>
+    <string name="tv_link_not_open">Otvorite Nuvio Ultra na uređaju %1$s, pa pokušajte ponovo.</string>
     <string name="tv_link_no_answer">%1$s ne odgovara.</string>
     <string name="tv_link_other_app">Na TV-u je otvorena druga aplikacija. Početna vraća Nuvio.</string>
     <string name="tv_link_up">Gore</string>

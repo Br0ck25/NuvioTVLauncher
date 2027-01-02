@@ -9,8 +9,8 @@ to change a line, change the KDoc.
 - `AppBackgroundDialog.kt`
   - `AppBackgroundDialog()`: "Change background" for one app (long-press menu): pick a picture from the picture browser that fills Home while this app is highlighted on the Apps row, or...
 - `AppIconChoiceDialog.kt`
-  - `AppIconChoiceDialog()`: "Change icon" for one app: pick from Nuvio Launcher Icons, follow the icon pack, use the app's own icon, pick an image from the in-app picture browser, or pi...
-  - `ownPackDownloadText()`: What the button of Nuvio Launcher Icons says while the pack isn't installed: Download, how far it is, or that it failed.
+  - `AppIconChoiceDialog()`: "Change icon" for one app: pick from Nuvio Ultra Icons, follow the icon pack, use the app's own icon, pick an image from the in-app picture browser, or pi...
+  - `ownPackDownloadText()`: What the button of Nuvio Ultra Icons says while the pack isn't installed: Download, how far it is, or that it failed.
 - `AppMoveFollow.kt`
   - `FollowCarried()`: Keeps what [move] carries whole on screen after each step, [index] being its place in the list, then lets a held button take the next step.
   - `focusSoon()`: Asks for the focus until the tile is there to take it (one that was off screen needs a moment).
@@ -140,7 +140,7 @@ to change a line, change the KDoc.
   - `LaunchAnimationPlayer`: Draws the whole launch splash (background, Lottie wordmark, loading spinner and fade-out) on its own thread and surface, so it stays smooth while the main th...
 - `LauncherLogo.kt`
   - `LAUNCHER_LOGO_WIDTH_FRACTION`: Width of the logo as a share of the start-up animation's width (for a box cropped like the animation).
-  - `LauncherLogo()`: The Nuvio Launcher logo: the start-up animation's last frame, in [option]'s colours, sized by its height or width.
+  - `LauncherLogo()`: The Nuvio Ultra logo: the start-up animation's last frame, in [option]'s colours, sized by its height or width.
   - `launcherLogoPng()`: [LauncherLogo] in the chosen icon colour as a PNG, for the pages a phone opens.
 - `LauncherSetupState.kt`
   - `LauncherSetupState`

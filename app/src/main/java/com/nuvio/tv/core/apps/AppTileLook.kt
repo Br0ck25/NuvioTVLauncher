@@ -13,7 +13,7 @@ import androidx.compose.ui.graphics.toArgb
 import com.nuvio.tv.ui.theme.pastelOf
 
 /**
- * What a theme puts behind the logos of Nuvio Launcher Icons. Every picture of that pack is a logo on a tile of one
+ * What a theme puts behind the logos of Nuvio Ultra Icons. Every picture of that pack is a logo on a tile of one
  * colour, as two layers, so the tile can be drawn another way. Pictures from elsewhere stay as they are.
  */
 enum class AppTileLook {

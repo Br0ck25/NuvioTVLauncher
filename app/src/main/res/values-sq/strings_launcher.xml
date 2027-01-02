@@ -136,11 +136,11 @@
     <string name="preflight_ready_title">"Gati për nisje"</string>
     <string name="preflight_ready_body">"Skano kodin me telefon dhe ai bën pjesën tjetër."</string>
     <string name="preflight_ready_body_fire">"Skano kodin me telefon. Kur televizori të tregojë një kërkesë lidhjeje dhe pastaj lejimin e korrigjimit, shtyp Poshtë, pastaj OK për secilën."</string>
-    <string name="setup_home_note">"Zgjidh Nuvio Launcher, pastaj Cakto si parazgjedhje."</string>
+    <string name="setup_home_note">"Zgjidh Nuvio Ultra, pastaj Cakto si parazgjedhje."</string>
     <string name="setup_home_body">"Android do të të kërkojë të zgjedhësh aplikacionin e ekranit kryesor."</string>
     <string name="setup_home_title">"Bëje Nuvio aplikacionin e ekranit kryesor"</string>
     <string name="setup_notifications_body">"Lejon që Nuvio të shfaqë njoftimet e televizorit nën zilen te Faqja kryesore."</string>
-    <string name="setup_notifications_hint">Aktivizo Nuvio Launcher, pastaj shtyp Kthehu.</string>
+    <string name="setup_notifications_hint">Aktivizo Nuvio Ultra, pastaj shtyp Kthehu.</string>
     <string name="setup_notifications_title">"Shfaq njoftimet e televizorit"</string>
     <string name="setup_override_blocked">"Android e bllokon këtë çelës për aplikacionet që nuk janë instaluar nga Play Store dhe ky televizor nuk ka menu për ta lejuar."</string>
     <string name="setup_override_body">"Google TV hap së pari ekranin e vet kryesor. Marrja e butonit Home e lejon Nuvio ta zëvendësojë."</string>
@@ -517,7 +517,7 @@
     <string name="launcher_settings_ambient_info_weather">"Shfaq vetëm motin"</string>
     <string name="launcher_settings_ambient_info_none">"Fshihi të dyja"</string>
 <string name="setup_scan_heading">Skano për të filluar</string>
-<string name="setup_scan_body">Do të të identifikojmë në Nuvio dhe do ta bëjmë Nuvio Launcher ekranin bazë të pajisjes.</string>
+<string name="setup_scan_body">Do të të identifikojmë në Nuvio dhe do ta bëjmë Nuvio Ultra ekranin bazë të pajisjes.</string>
 <string name="setup_phone_late">Telefoni nuk lidhet? Zgjidh ? për ndihmë.</string>
 <string name="setup_help_title">Të duhet ndihmë?</string>
 <string name="setup_help_open">Nuk skanon dot? Në të njëjtin Wi-Fi, hap</string>
@@ -534,7 +534,7 @@
     <string name="ambient_mode_album_all">Të gjitha fotot</string>
     <string name="ambient_mode_album_missing">Nuk u gjet</string>
     <string name="side_menu_logo">Logoja</string>
-    <string name="side_menu_logo_desc">"Logoja e Nuvio Launcher në krye të menusë anësore, me ngjyrën e zgjedhur për ikonën e aplikacionit."</string>
+    <string name="side_menu_logo_desc">"Logoja e Nuvio Ultra në krye të menusë anësore, me ngjyrën e zgjedhur për ikonën e aplikacionit."</string>
     <string name="launcher_settings_interface_size">Madhësia e ndërfaqes</string>
     <string name="launcher_settings_interface_size_desc">Sa e madhe është gjithçka në Faqen kryesore. Më e vogël nxë më shumë në ekran. Madhësitë e pllakave të aplikacioneve dhe posterave vazhdojnë të vlejnë.</string>
     <string name="launcher_settings_text_size">Madhësia e tekstit</string>

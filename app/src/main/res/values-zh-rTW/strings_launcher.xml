@@ -138,11 +138,11 @@
     <string name="preflight_ready_title">"準備就緒"</string>
     <string name="preflight_ready_body">"用手機掃描代碼，剩下的由手機完成。"</string>
     <string name="preflight_ready_body_fire">"用手機掃描代碼。當電視先後顯示連線要求和「允許偵錯」時，每次都按下鍵，再按 OK。"</string>
-    <string name="setup_home_note">"選擇 Nuvio Launcher，然後設為預設。"</string>
+    <string name="setup_home_note">"選擇 Nuvio Ultra，然後設為預設。"</string>
     <string name="setup_home_body">"Android 會請你選擇主畫面應用程式。"</string>
     <string name="setup_home_title">"將 Nuvio 設為主畫面應用程式"</string>
     <string name="setup_notifications_body">"讓 Nuvio 在首頁的鈴鐺下顯示電視的通知。"</string>
-    <string name="setup_notifications_hint">開啟 Nuvio Launcher，然後按返回鍵。</string>
+    <string name="setup_notifications_hint">開啟 Nuvio Ultra，然後按返回鍵。</string>
     <string name="setup_notifications_title">"顯示電視的通知"</string>
     <string name="setup_override_blocked">"Android 會對非 Play 商店安裝的應用程式封鎖此開關，而此電視沒有允許它的選單。"</string>
     <string name="setup_override_body">"Google TV 會先開啟自己的主畫面。主畫面鍵接管可讓 Nuvio 取而代之。"</string>
@@ -514,7 +514,7 @@
     <string name="launcher_settings_ambient_info_weather">"僅顯示天氣"</string>
     <string name="launcher_settings_ambient_info_none">"兩者都隱藏"</string>
 <string name="setup_scan_heading">掃描即可開始</string>
-<string name="setup_scan_body">我們會協助你登入 Nuvio，並將 Nuvio Launcher 設為裝置的主畫面。</string>
+<string name="setup_scan_body">我們會協助你登入 Nuvio，並將 Nuvio Ultra 設為裝置的主畫面。</string>
 <string name="setup_phone_late">手機無法連線？選擇 ? 取得協助。</string>
 <string name="setup_help_title">需要協助嗎？</string>
 <string name="setup_help_open">無法掃描？在同一個 Wi-Fi 下開啟</string>
@@ -531,7 +531,7 @@
     <string name="ambient_mode_album_all">所有相片</string>
     <string name="ambient_mode_album_missing">找不到</string>
     <string name="side_menu_logo">標誌</string>
-    <string name="side_menu_logo_desc">"側邊選單頂端的 Nuvio Launcher 標誌，顏色與所選應用程式圖示相同。"</string>
+    <string name="side_menu_logo_desc">"側邊選單頂端的 Nuvio Ultra 標誌，顏色與所選應用程式圖示相同。"</string>
     <string name="launcher_settings_interface_size">介面大小</string>
     <string name="launcher_settings_interface_size_desc">首頁上所有內容的大小。越小，畫面能顯示的越多。您設定的應用程式圖塊和海報大小仍然有效。</string>
     <string name="launcher_settings_text_size">文字大小</string>

@@ -142,11 +142,11 @@
     <string name="preflight_ready_title">"Başlamaya Hazır"</string>
     <string name="preflight_ready_body">"Kodu telefonunla tara, gerisini o yapar."</string>
     <string name="preflight_ready_body_fire">"Kodu telefonunla tara. TV bir bağlantı isteği, sonra Hata ayıklamaya izin ver gösterince her birinde Aşağı, sonra OK\'e bas."</string>
-    <string name="setup_home_note">"Nuvio Launcher\'ı, sonra Varsayılan olarak ayarla\'yı seç."</string>
+    <string name="setup_home_note">"Nuvio Ultra\'yı, sonra Varsayılan olarak ayarla\'yı seç."</string>
     <string name="setup_home_body">"Android bir ana ekran uygulaması seçmeni isteyecek."</string>
     <string name="setup_home_title">"Nuvio\'yu ana ekran uygulaman yap"</string>
     <string name="setup_notifications_body">"Nuvio\'nun TV bildirimlerini Ana sayfadaki zilin altında göstermesini sağlar."</string>
-    <string name="setup_notifications_hint">Nuvio Launcher\'ı aç, sonra Geri tuşuna bas.</string>
+    <string name="setup_notifications_hint">Nuvio Ultra\'yı aç, sonra Geri tuşuna bas.</string>
     <string name="setup_notifications_title">"TV bildirimlerini göster"</string>
     <string name="setup_override_blocked">"Android bu anahtarı Play Store\'dan yüklenmeyen uygulamalar için engelliyor ve bu TV\'de izin verecek bir menü yok."</string>
     <string name="setup_override_body">"Google TV önce kendi ana ekranını açar. Home tuşunu devralma, Nuvio\'nun yerine geçmesini sağlar."</string>
@@ -517,7 +517,7 @@
     <string name="launcher_settings_ambient_info_weather">"Yalnızca Hava Durumunu Göster"</string>
     <string name="launcher_settings_ambient_info_none">"İkisini de Gizle"</string>
 <string name="setup_scan_heading">Başlamak için tarayın</string>
-<string name="setup_scan_body">Nuvio oturumunuzu açacağız ve Nuvio Launcher\'ı cihazınızın ana ekranı yapacağız.</string>
+<string name="setup_scan_body">Nuvio oturumunuzu açacağız ve Nuvio Ultra\'yı cihazınızın ana ekranı yapacağız.</string>
 <string name="setup_phone_late">Telefon bağlanmıyor mu? Yardım için ? seçin.</string>
 <string name="setup_help_title">Yardım mı gerekiyor?</string>
 <string name="setup_help_open">Tarayamıyor musunuz? Aynı Wi-Fi ağında şunu açın</string>
@@ -534,7 +534,7 @@
     <string name="ambient_mode_album_all">Tüm fotoğraflar</string>
     <string name="ambient_mode_album_missing">Bulunamadı</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">"Yan menünün üstündeki Nuvio Launcher logosu, uygulama simgesi için seçilen renkte."</string>
+    <string name="side_menu_logo_desc">"Yan menünün üstündeki Nuvio Ultra logosu, uygulama simgesi için seçilen renkte."</string>
     <string name="launcher_settings_interface_size">Arayüz boyutu</string>
     <string name="launcher_settings_interface_size_desc">Ana Sayfadaki her şeyin büyüklüğü. Küçük boyut ekrana daha çok şey sığdırır. Uygulama kutusu ve poster boyutlarınız yine geçerlidir.</string>
     <string name="launcher_settings_text_size">Metin boyutu</string>

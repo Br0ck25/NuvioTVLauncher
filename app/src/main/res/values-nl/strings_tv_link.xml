@@ -9,7 +9,7 @@
     <string name="tv_link_connect_to">Verbinden met %1$s</string>
     <string name="tv_link_connected_to">Verbonden met %1$s</string>
     <string name="tv_link_denied">%1$s heeft deze telefoon niet toegestaan.</string>
-    <string name="tv_link_not_open">Open Nuvio Launcher op %1$s en probeer het opnieuw.</string>
+    <string name="tv_link_not_open">Open Nuvio Ultra op %1$s en probeer het opnieuw.</string>
     <string name="tv_link_no_answer">%1$s antwoordt niet.</string>
     <string name="tv_link_other_app">Er is een andere app open op de tv. Home brengt Nuvio terug.</string>
     <string name="tv_link_up">Omhoog</string>

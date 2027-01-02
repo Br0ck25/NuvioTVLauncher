@@ -683,7 +683,7 @@
     <string name="live_sync_shortcut_on">同步已开启</string>
     <string name="live_sync_shortcut_off">同步已关闭</string>
     <string name="live_sync_shortcut_opens">打开 设置 › 个人资料与同步</string>
-    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER 跟随图标颜色"</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"ULTRA 跟随图标颜色"</string>
     <string name="sharing_f_live_sports_includehiddengroups">包含隐藏的分组</string>
     <string name="sharing_err_dest_removed">目标资料已被删除。请重新选择目标。</string>
     <string name="sharing_err_profile_changed_review">资料已更改。请重新检查副本。</string>

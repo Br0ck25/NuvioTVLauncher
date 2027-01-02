@@ -138,11 +138,11 @@
     <string name="preflight_ready_title">"准备就绪"</string>
     <string name="preflight_ready_body">"用手机扫描二维码，剩下的由手机完成。"</string>
     <string name="preflight_ready_body_fire">"用手机扫描二维码。当电视先后显示连接请求和“允许调试”时，每次都按下键，再按 OK。"</string>
-    <string name="setup_home_note">"选择 Nuvio Launcher，然后设为默认。"</string>
+    <string name="setup_home_note">"选择 Nuvio Ultra，然后设为默认。"</string>
     <string name="setup_home_body">"Android 会让你选择主屏幕应用。"</string>
     <string name="setup_home_title">"将 Nuvio 设为主屏幕应用"</string>
     <string name="setup_notifications_body">"让 Nuvio 在首页的铃铛下显示电视的通知。"</string>
-    <string name="setup_notifications_hint">打开 Nuvio Launcher，然后按返回键。</string>
+    <string name="setup_notifications_hint">打开 Nuvio Ultra，然后按返回键。</string>
     <string name="setup_notifications_title">"显示电视的通知"</string>
     <string name="setup_override_blocked">"Android 会对非 Play 商店安装的应用禁用此开关，而此电视没有允许它的菜单。"</string>
     <string name="setup_override_body">"Google TV 会先打开自己的主屏幕。主页键接管可让 Nuvio 取而代之。"</string>
@@ -514,7 +514,7 @@
     <string name="launcher_settings_ambient_info_weather">"仅显示天气"</string>
     <string name="launcher_settings_ambient_info_none">"两者都隐藏"</string>
 <string name="setup_scan_heading">扫码开始使用</string>
-<string name="setup_scan_body">我们会帮你登录 Nuvio，并将 Nuvio Launcher 设为设备的主屏幕。</string>
+<string name="setup_scan_body">我们会帮你登录 Nuvio，并将 Nuvio Ultra 设为设备的主屏幕。</string>
 <string name="setup_phone_late">手机连不上？选择 ? 获取帮助。</string>
 <string name="setup_help_title">需要帮助？</string>
 <string name="setup_help_open">无法扫码？在同一 Wi-Fi 下打开</string>
@@ -531,7 +531,7 @@
     <string name="ambient_mode_album_all">所有照片</string>
     <string name="ambient_mode_album_missing">未找到</string>
     <string name="side_menu_logo">徽标</string>
-    <string name="side_menu_logo_desc">"侧边菜单顶部的 Nuvio Launcher 徽标，颜色与所选应用图标一致。"</string>
+    <string name="side_menu_logo_desc">"侧边菜单顶部的 Nuvio Ultra 徽标，颜色与所选应用图标一致。"</string>
     <string name="launcher_settings_interface_size">界面大小</string>
     <string name="launcher_settings_interface_size_desc">首页上所有内容的大小。越小，屏幕能显示的越多。您设置的应用磁贴和海报大小仍然有效。</string>
     <string name="launcher_settings_text_size">文字大小</string>

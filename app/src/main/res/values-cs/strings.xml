@@ -347,7 +347,7 @@
     <string name="about_licenses_attributions">Licence a atribuce</string>
     <string name="about_licenses_attributions_subtitle">Zdroje dat, poděkování a licence Android</string>
     <string name="licenses_attributions_title">Licence a atribuce</string>
-    <string name="licenses_attributions_subtitle">Poskytovatelé dat, servisní kredity a licence pro přehrávání Android používané Nuvio Launcher.</string>
+    <string name="licenses_attributions_subtitle">Poskytovatelé dat, servisní kredity a licence pro přehrávání Android používané Nuvio Ultra.</string>
     <string name="licenses_attributions_section_app">LICENCE APLIKACE</string>
     <string name="licenses_attributions_section_data">DATA A SLUŽBY</string>
     <string name="licenses_attributions_section_playback">LICENCE PRO PŘEHRÁVÁNÍ ANDROID</string>
@@ -1769,7 +1769,7 @@
     <string name="cd_remove">Odebrat</string>
     <string name="cd_preview">Náhled</string>
     <string name="cd_test">Test</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">QR kód aktivace Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2089,7 +2089,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">Bez REMUX/HDR</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Použít vestavěný přehrávač Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Použít vestavěný přehrávač Nuvio Ultra</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seedů · %2$d peerů</string>
@@ -2570,9 +2570,9 @@
     <string name="appearance_app_icon_and_banner">"Ikona a banner aplikace"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"Změnit ikonu a banner aplikace"</string>
     <string name="appearance_app_icon_picker_title">"Vyberte ikonu a banner aplikace"</string>
-    <string name="appearance_app_icon_launcher_colour">"„LAUNCHER“ podle barvy ikony"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Zapnuto: slovo LAUNCHER v úvodní animaci má barvy ikony"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Vypnuto: slovo LAUNCHER v úvodní animaci je bílé"</string>
+    <string name="appearance_app_icon_launcher_colour">"„ULTRA“ podle barvy ikony"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Zapnuto: slovo ULTRA v úvodní animaci má barvy ikony"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Vypnuto: slovo ULTRA v úvodní animaci je bílé"</string>
     <string name="appearance_app_icon_picker_subtitle">"Každý styl obsahuje odpovídající čtvercovou ikonu a TV banner"</string>
     <string name="appearance_app_icon_confirmation_title">"Změnit ikonu aplikace?"</string>
     <string name="appearance_app_icon_confirmation_message">"Změnou na %1$s se Nuvio zavře. TV banner se může aktualizovat až po restartu zařízení. Pokračujte výběrem OK."</string>

@@ -140,11 +140,11 @@
     <string name="preflight_ready_title">"Prêt au lancement"</string>
     <string name="preflight_ready_body">"Scannez le code avec votre téléphone, il fait le reste."</string>
     <string name="preflight_ready_body_fire">"Scannez le code avec votre téléphone. Quand la TV affiche une demande de connexion puis Autoriser le débogage, appuyez sur Bas, puis OK à chaque fois."</string>
-    <string name="setup_home_note">"Choisissez Nuvio Launcher, puis Définir par défaut."</string>
+    <string name="setup_home_note">"Choisissez Nuvio Ultra, puis Définir par défaut."</string>
     <string name="setup_home_body">"Android vous demandera de choisir une appli d\'accueil."</string>
     <string name="setup_home_title">"Faites de Nuvio votre appli d\'accueil"</string>
     <string name="setup_notifications_body">"Permet à Nuvio d\'afficher les notifications de votre TV sous la cloche de l\'accueil."</string>
-    <string name="setup_notifications_hint">Activez Nuvio Launcher, puis appuyez sur Retour.</string>
+    <string name="setup_notifications_hint">Activez Nuvio Ultra, puis appuyez sur Retour.</string>
     <string name="setup_notifications_title">"Afficher les notifications de votre TV"</string>
     <string name="setup_override_blocked">"Android bloque cette option pour les applis qui ne viennent pas du Play Store, et cette TV n\'a pas de menu pour l\'autoriser."</string>
     <string name="setup_override_body">"Google TV ouvre d\'abord son propre écran d\'accueil. Le remplacement du bouton Accueil permet à Nuvio de prendre le relais."</string>
@@ -520,7 +520,7 @@
     <string name="launcher_settings_ambient_info_weather">"Afficher seulement la météo"</string>
     <string name="launcher_settings_ambient_info_none">"Masquer les deux"</string>
 <string name="setup_scan_heading">Scannez pour commencer</string>
-<string name="setup_scan_body">Nous allons vous connecter à Nuvio et faire de Nuvio Launcher l’écran d’accueil de votre appareil.</string>
+<string name="setup_scan_body">Nous allons vous connecter à Nuvio et faire de Nuvio Ultra l’écran d’accueil de votre appareil.</string>
 <string name="setup_phone_late">Le téléphone ne se connecte pas ? Choisissez ? pour obtenir de l’aide.</string>
 <string name="setup_help_title">Besoin d’aide ?</string>
 <string name="setup_help_open">Impossible de scanner ? Sur le même Wi-Fi, ouvrez</string>
@@ -537,7 +537,7 @@
     <string name="ambient_mode_album_all">Toutes les photos</string>
     <string name="ambient_mode_album_missing">Introuvable</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">"Le logo Nuvio Launcher en haut du menu latéral, dans la couleur choisie pour l\'icône de l\'appli."</string>
+    <string name="side_menu_logo_desc">"Le logo Nuvio Ultra en haut du menu latéral, dans la couleur choisie pour l\'icône de l\'appli."</string>
     <string name="launcher_settings_interface_size">Taille de l\'interface</string>
     <string name="launcher_settings_interface_size_desc">La taille de tout ce qui est sur l\'accueil. Plus petit, l\'écran en affiche davantage. Vos tailles de tuiles d\'applis et d\'affiches comptent toujours.</string>
     <string name="launcher_settings_text_size">Taille du texte</string>

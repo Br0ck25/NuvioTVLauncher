@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Nuvio Launcher</string>
+    <string name="app_name" translatable="false">Nuvio Ultra</string>
     <string name="tv_channel_continue_watching">Continue Watching</string>
     <string name="type_movie">Movie</string>
     <string name="type_movies">Movies</string>
@@ -395,9 +395,9 @@
     <string name="appearance_app_icon_and_banner">App Icon &amp; Banner</string>
     <string name="appearance_app_icon_and_banner_subtitle">Change app icon and banner</string>
     <string name="appearance_app_icon_picker_title">Choose App Icon &amp; Banner</string>
-    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" Follows Icon Color"</string>
-    <string name="appearance_app_icon_launcher_colour_on">On: the word LAUNCHER in the start-up animation takes the icon\'s colors</string>
-    <string name="appearance_app_icon_launcher_colour_off">Off: the word LAUNCHER in the start-up animation is white</string>
+    <string name="appearance_app_icon_launcher_colour">"\"ULTRA\" Follows Icon Color"</string>
+    <string name="appearance_app_icon_launcher_colour_on">On: the word ULTRA in the start-up animation takes the icon\'s colors</string>
+    <string name="appearance_app_icon_launcher_colour_off">Off: the word ULTRA in the start-up animation is white</string>
     <string name="appearance_app_icon_picker_subtitle">Each style includes a matching square icon and TV banner</string>
     <string name="appearance_app_icon_confirmation_title">Change App Icon?</string>
     <string name="appearance_app_icon_confirmation_message">Changing to %1$s will close Nuvio. The TV banner may require a device restart before it updates. Select OK to continue.</string>
@@ -443,7 +443,7 @@
     <string name="about_licenses_attributions">Licenses &amp; Attribution</string>
     <string name="about_licenses_attributions_subtitle">Data sources, acknowledgements, and Android licenses</string>
     <string name="licenses_attributions_title">Licenses &amp; Attribution</string>
-    <string name="licenses_attributions_subtitle">Data providers, service credits, and Android playback licenses used by Nuvio Launcher.</string>
+    <string name="licenses_attributions_subtitle">Data providers, service credits, and Android playback licenses used by Nuvio Ultra.</string>
     <string name="licenses_attributions_section_app">APP LICENSE</string>
     <string name="licenses_attributions_section_data">DATA &amp; SERVICES</string>
     <string name="licenses_attributions_section_playback">ANDROID PLAYBACK LICENSES</string>
@@ -2412,7 +2412,7 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Trailer controls</string>
     <string name="cd_seek_bar">Seek bar</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Trakt Logo</string>
     <string name="cd_trakt_qr">Trakt activation QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -2748,7 +2748,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">No CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">No REMUX/HDR</string>
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Use Nuvio Launcher\'s Built-in Player</string>
+    <string name="playback_player_internal_desc">Use Nuvio Ultra\'s Built-in Player</string>
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seeds · %2$d peers</string>
     <string name="player_torrent_buffered_status">%1$s buffered · %2$s · %3$s</string>

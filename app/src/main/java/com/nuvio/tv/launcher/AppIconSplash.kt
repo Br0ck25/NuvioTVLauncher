@@ -1,10 +1,15 @@
 package com.nuvio.tv.launcher
 
 import android.content.Context
+import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.graphics.ColorFilter
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffColorFilter
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
+import android.util.Base64
 import com.airbnb.lottie.LottieAnimationView
 import com.airbnb.lottie.LottieDrawable
 import com.airbnb.lottie.LottieProperty
@@ -19,10 +24,11 @@ import org.json.JSONObject
 /**
  * The start-up animation in each app icon colour. There is one animation (raw/splash), drawn in the
  * Original colours; the other icon colours only change its logo gradients, listed in
- * raw/splash_palettes.json and swapped in while it plays. The word LAUNCHER is in it twice: white
- * (layer "LAUNCHER") and in the icon's colours (layer "LAUNCHER_COLOR", the default).
+ * raw/splash_palettes.json and swapped in while it plays. The word ULTRA (layer "ULTRA") is in the
+ * icon's colours, or white.
  */
 object AppIconSplash {
+    private const val ULTRA_STOPS = 5 // Colours in the word's gradient
     const val PREFS = "livetv_app_icon"
     const val KEY_LAUNCHER_FOLLOWS_COLOUR = "launcher_follows_icon_color"
 
@@ -39,7 +45,7 @@ object AppIconSplash {
             ?.let { name -> AppIconOption.entries.firstOrNull { it.name == name } }
             ?: AppIconOption.ORIGINAL
 
-    /** The start-up animation for the chosen icon colour and LAUNCHER setting. */
+    /** The start-up animation for the chosen icon colour and ULTRA setting. */
     internal fun launchAnimation(context: Context) = LaunchAnimationState(
         R.raw.splash,
         R.drawable.ic_splash_logo,
@@ -47,32 +53,39 @@ object AppIconSplash {
         colouredLauncher = launcherFollowsColour(context)
     )
 
-    /** Recolours the loaded splash for [option], with LAUNCHER white or in the icon's colours. */
-    fun apply(context: Context, lottie: LottieDrawable, option: AppIconOption, colouredLauncher: Boolean) =
+    /** Recolours the loaded splash for [option], with ULTRA white or in the icon's colours. */
+    fun apply(context: Context, lottie: LottieDrawable, option: AppIconOption, colouredLauncher: Boolean) {
+        // Lottie only reads a picture inside the file itself when it draws in a LottieAnimationView.
+        lottie.composition?.images?.values?.filter { it.bitmap == null }?.forEach { glow ->
+            val data = Base64.decode(glow.fileName.substringAfter("base64,"), Base64.DEFAULT)
+            glow.bitmap = BitmapFactory.decodeByteArray(data, 0, data.size)
+        }
         recolour(context, option, colouredLauncher,
-            { k, v -> lottie.addValueCallback(k, LottieProperty.TRANSFORM_OPACITY, LottieValueCallback(v)) },
+            { k, v -> lottie.addValueCallback(k, LottieProperty.COLOR_FILTER, LottieValueCallback(v)) },
             { k, v -> lottie.addValueCallback(k, LottieProperty.GRADIENT_COLOR, LottieValueCallback(v)) })
+    }
 
     /** As above, for a preview view. */
     fun apply(context: Context, view: LottieAnimationView, option: AppIconOption, colouredLauncher: Boolean) =
         recolour(context, option, colouredLauncher,
-            { k, v -> view.addValueCallback(k, LottieProperty.TRANSFORM_OPACITY, LottieValueCallback(v)) },
+            { k, v -> view.addValueCallback(k, LottieProperty.COLOR_FILTER, LottieValueCallback(v)) },
             { k, v -> view.addValueCallback(k, LottieProperty.GRADIENT_COLOR, LottieValueCallback(v)) })
 
     private inline fun recolour(
         context: Context,
         option: AppIconOption,
         colouredLauncher: Boolean,
-        opacity: (KeyPath, Int) -> Unit,
+        tint: (KeyPath, ColorFilter) -> Unit,
         gradient: (KeyPath, Array<Int>) -> Unit
     ) {
-        opacity(KeyPath("LAUNCHER"), if (colouredLauncher) 0 else 100)
-        opacity(KeyPath("LAUNCHER_COLOR"), if (colouredLauncher) 100 else 0)
+        val ultra = KeyPath("ULTRA", "**")
+        if (!colouredLauncher) gradient(ultra, Array(ULTRA_STOPS) { Color.WHITE })
         if (option == AppIconOption.ORIGINAL) return // The animation is already in these colours.
         val palette = palettes(context).optJSONObject(option.name) ?: return
         val logo = palette.getJSONObject("logo")
         logo.keys().forEach { layer -> gradient(KeyPath(layer, "**"), colours(logo.getJSONArray(layer))) }
-        gradient(KeyPath("LAUNCHER_COLOR", "**"), colours(palette.getJSONArray("launcher")))
+        if (colouredLauncher) gradient(ultra, colours(palette.getJSONArray("ultra")))
+        tint(KeyPath("Glow"), PorterDuffColorFilter(Color.parseColor(palette.getString("glow")), PorterDuff.Mode.SRC_IN))
     }
 
     private fun colours(array: JSONArray): Array<Int> = Array(array.length()) { Color.parseColor(array.getString(it)) }

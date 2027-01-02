@@ -686,7 +686,7 @@
     <string name="live_sync_shortcut_on">Synchronizácia je zapnutá</string>
     <string name="live_sync_shortcut_off">Synchronizácia je vypnutá</string>
     <string name="live_sync_shortcut_opens">Otvorí Nastavenia › Profily a synchronizácia</string>
-    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER má farbu ikony"</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"ULTRA má farbu ikony"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Zahrnúť skryté skupiny</string>
     <string name="sharing_err_dest_removed">Odstránil sa cieľový profil. Znova vyberte cieľové profily.</string>
     <string name="sharing_err_profile_changed_review">Profil sa zmenil. Znova skontrolujte kópiu.</string>

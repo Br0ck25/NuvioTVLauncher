@@ -7,7 +7,7 @@
     <string name="setup_sync_on_note">Запазва настройки, любими, плейлисти и данни за вход.</string>
     <string name="setup_vault_needs_nuvio">Първо влезте в Nuvio. Така се намира запазената ви настройка.</string>
     <string name="setup_vault_join_title">Одобряване на това устройство</string>
-    <string name="setup_vault_join_body">Отворете най-новия Nuvio Launcher на устройството, което настроихте първо, и запазената настройка ще дойде тук сама.</string>
+    <string name="setup_vault_join_body">Отворете най-новия Nuvio Ultra на устройството, което настроихте първо, и запазената настройка ще дойде тук сама.</string>
     <string name="setup_vault_wait_title">Запазената настройка още не се отваря</string>
     <string name="setup_vault_use_drive">Използване на копието от Google Drive</string>
     <string name="setup_vault_use_drive_note">Нямате достъп до него? Влезте в Google за по-старо резервно копие.</string>

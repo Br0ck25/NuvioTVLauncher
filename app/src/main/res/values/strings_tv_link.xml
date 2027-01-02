@@ -10,7 +10,7 @@
     <string name="tv_link_connect_to">Connect to %1$s</string>
     <string name="tv_link_connected_to">Connected to %1$s</string>
     <string name="tv_link_denied">%1$s didn\'t allow this phone.</string>
-    <string name="tv_link_not_open">Open Nuvio Launcher on %1$s, then try again.</string>
+    <string name="tv_link_not_open">Open Nuvio Ultra on %1$s, then try again.</string>
     <string name="tv_link_no_answer">%1$s isn\'t answering.</string>
     <string name="tv_link_other_app">Another app is open on the TV. Home brings Nuvio back.</string>
     <string name="tv_link_up">Up</string>

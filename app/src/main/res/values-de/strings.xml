@@ -346,7 +346,7 @@
     <string name="about_licenses_attributions">Lizenzen &amp; Quellen</string>
     <string name="about_licenses_attributions_subtitle">Datenquellen, Danksagungen und Android-Lizenzen</string>
     <string name="licenses_attributions_title">Lizenzen &amp; Quellen</string>
-    <string name="licenses_attributions_subtitle">Datenanbieter, Dienste und Android-Wiedergabelizenzen, die Nuvio Launcher verwendet.</string>
+    <string name="licenses_attributions_subtitle">Datenanbieter, Dienste und Android-Wiedergabelizenzen, die Nuvio Ultra verwendet.</string>
     <string name="licenses_attributions_section_app">APP LIZENZ</string>
     <string name="licenses_attributions_section_data">DATEN &amp; DIENSTE</string>
     <string name="licenses_attributions_section_playback">ANDROID PLAYBACK LICENSES</string>
@@ -1549,7 +1549,7 @@
     <string name="cd_remove">Entfernen</string>
     <string name="cd_preview">Vorschau</string>
     <string name="cd_test">Prüfen</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Trakt-Logo</string>
     <string name="cd_trakt_qr">Trakt Aktivierungs-QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -1868,7 +1868,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">No REMUX/HDR</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Use Nuvio Launcher\'s built-in player</string>
+    <string name="playback_player_internal_desc">Use Nuvio Ultra\'s built-in player</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d Seeds · %2$d Peers</string>
@@ -2132,9 +2132,9 @@
     <string name="appearance_app_icon_and_banner">"App-Symbol &amp; Banner"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"App-Symbol und Banner ändern"</string>
     <string name="appearance_app_icon_picker_title">"Symbol &amp; Banner wählen"</string>
-    <string name="appearance_app_icon_launcher_colour">"„LAUNCHER“ in Symbolfarbe"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"An: Das Wort LAUNCHER in der Startanimation übernimmt die Farben des Symbols"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Aus: Das Wort LAUNCHER in der Startanimation ist weiß"</string>
+    <string name="appearance_app_icon_launcher_colour">"„ULTRA“ in Symbolfarbe"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"An: Das Wort ULTRA in der Startanimation übernimmt die Farben des Symbols"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Aus: Das Wort ULTRA in der Startanimation ist weiß"</string>
     <string name="appearance_app_icon_picker_subtitle">"Jeder Stil enthält ein passendes Symbol und TV-Banner"</string>
     <string name="appearance_app_icon_confirmation_title">"App-Symbol ändern?"</string>
     <string name="appearance_app_icon_confirmation_message">"Beim Wechsel zu %1$s wird Nuvio geschlossen. Das TV-Banner wird eventuell erst nach einem Geräteneustart aktualisiert. Zum Fortfahren OK wählen."</string>

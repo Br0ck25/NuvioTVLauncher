@@ -435,7 +435,7 @@
     <string name="about_licenses_attributions">Licenties &amp; naamsvermelding</string>
     <string name="about_licenses_attributions_subtitle">Gegevensbronnen, dankbetuigingen en Android-licenties</string>
     <string name="licenses_attributions_title">Licenties &amp; naamsvermelding</string>
-    <string name="licenses_attributions_subtitle">Gegevensleveranciers, service-credits en Android-afspeellicenties die door Nuvio Launcher worden gebruikt.</string>
+    <string name="licenses_attributions_subtitle">Gegevensleveranciers, service-credits en Android-afspeellicenties die door Nuvio Ultra worden gebruikt.</string>
     <string name="licenses_attributions_section_app">APP-LICENTIE</string>
     <string name="licenses_attributions_section_data">GEGEVENS &amp; SERVICES</string>
     <string name="licenses_attributions_section_playback">ANDROID-AFSPEELLICENTIES</string>
@@ -2344,7 +2344,7 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Trailerbediening</string>
     <string name="cd_seek_bar">Voortgangsbalk</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Trakt-logo</string>
     <string name="cd_trakt_qr">QR-code voor Trakt-activering</string>
     <string name="cd_imdb">IMDb</string>
@@ -2680,7 +2680,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">Geen CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Geen REMUX/HDR</string>
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Gebruik de ingebouwde speler van Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Gebruik de ingebouwde speler van Nuvio Ultra</string>
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seeds · %2$d peers</string>
     <string name="player_torrent_buffered_status">%1$s gebufferd · %2$s · %3$s</string>
@@ -3156,9 +3156,9 @@
     <string name="settings_home_screen_rows_subtitle">Kies de volgorde van de rijen op je startscherm</string>
     <string name="music_downloads_channel_name">"Muziek downloaden"</string>
     <string name="music_party_channel_name">"Muziek feest"</string>
-    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" volgt pictogramkleur"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Aan: het woord LAUNCHER in de opstartanimatie krijgt de kleuren van het pictogram"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Uit: het woord LAUNCHER in de opstartanimatie is wit"</string>
+    <string name="appearance_app_icon_launcher_colour">"\"ULTRA\" volgt pictogramkleur"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Aan: het woord ULTRA in de opstartanimatie krijgt de kleuren van het pictogram"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Uit: het woord ULTRA in de opstartanimatie is wit"</string>
     <string name="search_placeholder_live">"Zenders en programma\'s zoeken"</string>
     <string name="search_placeholder_on_demand">"On Demand doorzoeken"</string>
     <string name="search_placeholder_live_on_demand">"Zoek zenders, programma\'s en On Demand"</string>

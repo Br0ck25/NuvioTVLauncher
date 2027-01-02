@@ -116,7 +116,7 @@ internal fun listenBrainzServer(typed: String): String? {
 
 /** What ListenBrainz is told about [song]: playing now, or heard from [startedAtSec]. */
 internal fun listenBrainzBody(song: Song, startedAtSec: Long?, durationMs: Long): JSONObject {
-    val about = JSONObject().put("media_player", "Nuvio Launcher")
+    val about = JSONObject().put("media_player", "Nuvio Ultra")
     if (durationMs > 0L) about.put("duration_ms", durationMs)
     val track = JSONObject().put("artist_name", song.artist).put("track_name", song.title).put("additional_info", about)
     song.albumName?.takeIf { it.isNotBlank() }?.let { track.put("release_name", it) }

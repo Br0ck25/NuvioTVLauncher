@@ -377,7 +377,7 @@
     <string name="about_licenses_attributions">লাইসেন্স এবং অ্যাট্রিবিউশন</string>
     <string name="about_licenses_attributions_subtitle">ডেটা সোর্স, স্বীকৃতি, এবং প্ল্যাটফর্ম লাইসেন্স</string>
     <string name="licenses_attributions_title">লাইসেন্স এবং অ্যাট্রিবিউশন</string>
-    <string name="licenses_attributions_subtitle">Nuvio Launcher-র ব্যবহৃত ডেটা প্রোভাইডার, সার্ভিস ক্রেডিট এবং Android প্লেব্যাক লাইসেন্স।</string>
+    <string name="licenses_attributions_subtitle">Nuvio Ultra-র ব্যবহৃত ডেটা প্রোভাইডার, সার্ভিস ক্রেডিট এবং Android প্লেব্যাক লাইসেন্স।</string>
     <string name="licenses_attributions_section_app">অ্যাপ লাইসেন্স</string>
     <string name="licenses_attributions_section_data">ডেটা এবং পরিষেবা</string>
     <string name="licenses_attributions_section_playback">ANDROID PLAYBACK LICENSES</string>
@@ -2015,7 +2015,7 @@
     <string name="cd_remove">সরান</string>
     <string name="cd_preview">পূর্বরূপ</string>
     <string name="cd_test">টেস্ট</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Trakt লোগো</string>
     <string name="cd_trakt_qr">Trakt অ্যাক্টিভেশন QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -2333,7 +2333,7 @@
     <string name="autoplay_regex_preset_english">ইংরেজি</string>
     <string name="autoplay_regex_preset_no_cam_ts">CAM/TS নেই</string>
     <string name="autoplay_regex_preset_no_remux_hdr">REMUX/HDR নেই</string>
-    <string name="playback_player_internal_desc">Nuvio Launcher-এর বিল্ট-ইন প্লেয়ার ব্যবহার করুন</string>
+    <string name="playback_player_internal_desc">Nuvio Ultra-র বিল্ট-ইন প্লেয়ার ব্যবহার করুন</string>
     <string name="player_torrent_peer_info">%1$d সিডস · %2$d পিয়ার্স</string>
     <string name="player_torrent_buffered_status">%1$s বাফার করা হয়েছে · %2$s · %3$s</string>
     <string name="player_torrent_status">%1$s · %2$s</string>
@@ -2858,9 +2858,9 @@
     <string name="detail_episode_marked_not_rewatched">"পর্বটি পুনরায় দেখা হয়নি হিসেবে চিহ্নিত"</string>
     <string name="detail_rewatch_too_soon">"Simkl এই পুনরায় দেখা রেকর্ড করেনি: পর্বটি 48 ঘণ্টারও কম আগে দেখা হয়েছিল।"</string>
     <string name="detail_rewatch_not_recorded">"Simkl এই পুনরায় দেখা রেকর্ড করেনি।"</string>
-    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" আইকনের রং অনুসরণ করে"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"চালু: স্টার্ট-আপ অ্যানিমেশনে LAUNCHER শব্দটি আইকনের রং নেয়"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"বন্ধ: স্টার্ট-আপ অ্যানিমেশনে LAUNCHER শব্দটি সাদা"</string>
+    <string name="appearance_app_icon_launcher_colour">"\"ULTRA\" আইকনের রং অনুসরণ করে"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"চালু: স্টার্ট-আপ অ্যানিমেশনে ULTRA শব্দটি আইকনের রং নেয়"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"বন্ধ: স্টার্ট-আপ অ্যানিমেশনে ULTRA শব্দটি সাদা"</string>
     <string name="about_update_optimize_install_title">"ইনস্টলের সময় আপডেট অপ্টিমাইজ করুন"</string>
     <string name="about_update_optimize_install_subtitle">"আপডেটের পর প্রথমবার দ্রুত চালু হয়, তবে ইনস্টল হওয়ার সময় অ্যাপটি প্রায় এক মিনিট বন্ধ থাকে। Android-এর ইনস্টলার স্ক্রিন ব্যবহার করতে বন্ধ করুন"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"আপনার অ্যাডন ইনস্টল করুন, সরান এবং সাজান"</string>

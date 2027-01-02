@@ -139,11 +139,11 @@
     <string name="preflight_ready_title">"Всё готово к запуску"</string>
     <string name="preflight_ready_body">"Отсканируйте код телефоном, и он сделает остальное."</string>
     <string name="preflight_ready_body_fire">"Отсканируйте код телефоном. Когда телевизор покажет запрос на подключение, а затем разрешение отладки, каждый раз нажмите вниз, затем OK."</string>
-    <string name="setup_home_note">"Выберите Nuvio Launcher, затем «Использовать по умолчанию»."</string>
+    <string name="setup_home_note">"Выберите Nuvio Ultra, затем «Использовать по умолчанию»."</string>
     <string name="setup_home_body">"Android попросит выбрать приложение главного экрана."</string>
     <string name="setup_home_title">"Сделайте Nuvio главным приложением"</string>
     <string name="setup_notifications_body">"Позволяет Nuvio показывать уведомления телевизора под колокольчиком на главной."</string>
-    <string name="setup_notifications_hint">Включите Nuvio Launcher и нажмите «Назад».</string>
+    <string name="setup_notifications_hint">Включите Nuvio Ultra и нажмите «Назад».</string>
     <string name="setup_notifications_title">"Показывать уведомления телевизора"</string>
     <string name="setup_override_blocked">"Android блокирует этот переключатель для приложений не из Play Маркета, а меню для разрешения на этом телевизоре нет."</string>
     <string name="setup_override_body">"Google TV сначала открывает свой главный экран. Перехват кнопки «Домой» позволяет Nuvio занять его место."</string>
@@ -523,7 +523,7 @@
     <string name="launcher_settings_ambient_info_weather">"Только погода"</string>
     <string name="launcher_settings_ambient_info_none">"Скрыть оба"</string>
 <string name="setup_scan_heading">Отсканируйте, чтобы начать</string>
-<string name="setup_scan_body">Мы выполним вход в Nuvio и сделаем Nuvio Launcher главным экраном устройства.</string>
+<string name="setup_scan_body">Мы выполним вход в Nuvio и сделаем Nuvio Ultra главным экраном устройства.</string>
 <string name="setup_phone_late">Телефон не подключается? Выберите ? для справки.</string>
 <string name="setup_help_title">Нужна помощь?</string>
 <string name="setup_help_open">Не удаётся отсканировать? В той же сети Wi-Fi откройте</string>
@@ -540,7 +540,7 @@
     <string name="ambient_mode_album_all">Все фото</string>
     <string name="ambient_mode_album_missing">Не найдено</string>
     <string name="side_menu_logo">Логотип</string>
-    <string name="side_menu_logo_desc">"Логотип Nuvio Launcher вверху бокового меню в цвете, выбранном для значка приложения."</string>
+    <string name="side_menu_logo_desc">"Логотип Nuvio Ultra вверху бокового меню в цвете, выбранном для значка приложения."</string>
     <string name="launcher_settings_interface_size">Размер интерфейса</string>
     <string name="launcher_settings_interface_size_desc">Размер всего на главной. Чем меньше, тем больше помещается на экране. Размеры плиток приложений и постеров по-прежнему учитываются.</string>
     <string name="launcher_settings_text_size">Размер текста</string>

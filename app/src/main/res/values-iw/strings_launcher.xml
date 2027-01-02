@@ -141,11 +141,11 @@
     <string name="preflight_ready_title">"מוכנים להמראה"</string>
     <string name="preflight_ready_body">"סרקו את הקוד בטלפון והוא יעשה את השאר."</string>
     <string name="preflight_ready_body_fire">"סרקו את הקוד בטלפון. כשהטלוויזיה תציג בקשת חיבור ואז אישור ניפוי באגים, לחצו בכל אחת למטה ואז OK."</string>
-    <string name="setup_home_note">"בחרו Nuvio Launcher ואז הגדרה כברירת מחדל."</string>
+    <string name="setup_home_note">"בחרו Nuvio Ultra ואז הגדרה כברירת מחדל."</string>
     <string name="setup_home_body">"Android יבקש לבחור אפליקציית מסך בית."</string>
     <string name="setup_home_title">"הפכו את Nuvio לאפליקציית מסך הבית"</string>
     <string name="setup_notifications_body">"מאפשר ל-Nuvio להציג את התראות הטלוויזיה מתחת לפעמון במסך הבית."</string>
-    <string name="setup_notifications_hint">הפעילו את Nuvio Launcher ולחצו על חזרה.</string>
+    <string name="setup_notifications_hint">הפעילו את Nuvio Ultra ולחצו על חזרה.</string>
     <string name="setup_notifications_title">"הצגת התראות הטלוויזיה"</string>
     <string name="setup_override_blocked">"Android חוסם את המתג הזה לאפליקציות שלא הותקנו מחנות Play, ובטלוויזיה הזו אין תפריט שמאפשר אותו."</string>
     <string name="setup_override_body">"Google TV פותח קודם את מסך הבית שלו. עקיפת לחצן Home מאפשרת ל-Nuvio לתפוס את מקומו."</string>
@@ -523,7 +523,7 @@
     <string name="launcher_settings_ambient_info_weather">"הצגת מזג האוויר בלבד"</string>
     <string name="launcher_settings_ambient_info_none">"הסתרת שניהם"</string>
 <string name="setup_scan_heading">סרקו כדי להתחיל</string>
-<string name="setup_scan_body">נחבר אתכם ל-Nuvio ונהפוך את Nuvio Launcher למסך הבית של המכשיר.</string>
+<string name="setup_scan_body">נחבר אתכם ל-Nuvio ונהפוך את Nuvio Ultra למסך הבית של המכשיר.</string>
 <string name="setup_phone_late">הטלפון לא מתחבר? בחרו ? לעזרה.</string>
 <string name="setup_help_title">צריכים עזרה?</string>
 <string name="setup_help_open">לא מצליחים לסרוק? באותה רשת Wi-Fi, פתחו</string>
@@ -540,7 +540,7 @@
     <string name="ambient_mode_album_all">כל התמונות</string>
     <string name="ambient_mode_album_missing">לא נמצא</string>
     <string name="side_menu_logo">לוגו</string>
-    <string name="side_menu_logo_desc">"הלוגו של Nuvio Launcher בראש תפריט הצד, בצבע שנבחר לסמל האפליקציה."</string>
+    <string name="side_menu_logo_desc">"הלוגו של Nuvio Ultra בראש תפריט הצד, בצבע שנבחר לסמל האפליקציה."</string>
     <string name="launcher_settings_interface_size">גודל הממשק</string>
     <string name="launcher_settings_interface_size_desc">כמה גדול כל מה שבמסך הבית. קטן יותר מכניס יותר למסך. גודלי אריחי האפליקציות והפוסטרים עדיין תקפים.</string>
     <string name="launcher_settings_text_size">גודל הטקסט</string>

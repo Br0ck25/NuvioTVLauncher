@@ -686,7 +686,7 @@
     <string name="live_sync_shortcut_on">Sinchronizavimas įjungtas</string>
     <string name="live_sync_shortcut_off">Sinchronizavimas išjungtas</string>
     <string name="live_sync_shortcut_opens">Atidaro Nustatymai › Profiliai ir sinchronizavimas</string>
-    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER pagal piktogramos spalvą"</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"ULTRA pagal piktogramos spalvą"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Įtraukti paslėptas grupes</string>
     <string name="sharing_err_dest_removed">Paskirties profilis buvo pašalintas. Pasirinkite paskirties vietas dar kartą.</string>
     <string name="sharing_err_profile_changed_review">Profilis pasikeitė. Dar kartą peržiūrėkite kopiją.</string>

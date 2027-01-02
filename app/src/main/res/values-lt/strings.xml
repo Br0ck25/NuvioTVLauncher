@@ -1011,7 +1011,7 @@
     <string name="about_licenses_attributions">Licencijos ir šaltiniai</string>
     <string name="about_licenses_attributions_subtitle">Duomenų šaltiniai, padėkos ir „Android“ licencijos</string>
     <string name="licenses_attributions_title">Licencijos ir šaltiniai</string>
-    <string name="licenses_attributions_subtitle">„Nuvio Launcher“ naudojami duomenų teikėjai, paslaugų šaltiniai ir „Android“ atkūrimo licencijos.</string>
+    <string name="licenses_attributions_subtitle">„Nuvio Ultra“ naudojami duomenų teikėjai, paslaugų šaltiniai ir „Android“ atkūrimo licencijos.</string>
     <string name="licenses_attributions_section_app">PROGRAMOS LICENCIJA</string>
     <string name="licenses_attributions_section_data">DUOMENYS IR PASLAUGOS</string>
     <string name="licenses_attributions_section_playback">„ANDROID“ ATKŪRIMO LICENCIJOS</string>
@@ -2185,7 +2185,7 @@
     <string name="cd_emoji_option">Jaustukas %1$s</string>
     <string name="cd_trailer_controls">Anonso valdikliai</string>
     <string name="cd_seek_bar">Persukimo juosta</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">„Trakt“ logotipas</string>
     <string name="cd_trakt_qr">„Trakt“ aktyvavimo QR kodas</string>
     <string name="cd_imdb">IMDb</string>
@@ -2503,7 +2503,7 @@
     <string name="autoplay_regex_preset_english">Anglų</string>
     <string name="autoplay_regex_preset_no_cam_ts">Be CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Be REMUX/HDR</string>
-    <string name="playback_player_internal_desc">Naudoti integruotą „Nuvio Launcher“ grotuvą</string>
+    <string name="playback_player_internal_desc">Naudoti integruotą „Nuvio Ultra“ grotuvą</string>
     <string name="player_torrent_peer_info">Siuntėjų: %1$d · dalyvių: %2$d</string>
     <string name="player_torrent_buffered_status">Buferyje: %1$s · %2$s · %3$s</string>
     <string name="player_torrent_status">%1$s · %2$s</string>
@@ -2919,9 +2919,9 @@
     <string name="detail_episode_marked_not_rewatched">"Serija pažymėta kaip neperžiūrėta iš naujo"</string>
     <string name="detail_rewatch_too_soon">"Simkl neįrašė šios pakartotinės peržiūros: serija žiūrėta mažiau nei prieš 48 valandas."</string>
     <string name="detail_rewatch_not_recorded">"Simkl neįrašė šios pakartotinės peržiūros."</string>
-    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" seka piktogramos spalvą"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Įjungta: paleidimo animacijoje žodis LAUNCHER perima piktogramos spalvas"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Išjungta: paleidimo animacijoje žodis LAUNCHER yra baltas"</string>
+    <string name="appearance_app_icon_launcher_colour">"\"ULTRA\" seka piktogramos spalvą"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Įjungta: paleidimo animacijoje žodis ULTRA perima piktogramos spalvas"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Išjungta: paleidimo animacijoje žodis ULTRA yra baltas"</string>
     <string name="about_update_optimize_install_title">"Optimizuoti naujinius diegiant"</string>
     <string name="about_update_optimize_install_subtitle">"Greitesnis pirmas paleidimas po naujinimo, bet diegiant programa maždaug minutei užsidaro. Išjunkite, kad būtų rodomas „Android“ diegimo ekranas"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"Diekite, šalinkite ir rikiuokite priedus"</string>

@@ -1,7 +1,7 @@
 /*
  * BitChord Desktop Revived by Bntagaaa and contributors, from BitChord by Kushagra Singh. Original source:
  * https://github.com/Bntagaaa/BitChord-Desktop-Revived/blob/8b56ddd06490cbd67e2c6fb2ca84705a8254a2d7/app/src/main/java/com/music/bitchord/data/canvas/SpotifyToken.kt
- * Adapted for Nuvio Launcher on 2026-12-24.
+ * Adapted for Nuvio Ultra on 2026-12-24.
  * SPDX-License-Identifier: GPL-3.0-only
  */
 package com.nuvio.tv.music.spotifyweb

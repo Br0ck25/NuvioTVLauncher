@@ -56,7 +56,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.launch
 
 /**
- * "Change icon" for one app: pick from Nuvio Launcher Icons, follow the icon pack, use the app's own icon, pick an image from the in-app picture browser, or pick any
+ * "Change icon" for one app: pick from Nuvio Ultra Icons, follow the icon pack, use the app's own icon, pick an image from the in-app picture browser, or pick any
  * icon from an installed icon pack. From a pack's icons, the whole pack can also be made the pack for every app.
  */
 @Composable
@@ -116,7 +116,7 @@ fun AppIconChoiceDialog(app: InstalledApp, chooser: AppIconChooser, onDismiss: (
     }
 }
 
-/** What the button of Nuvio Launcher Icons says while the pack isn't installed: Download, how far it is, or that it failed. */
+/** What the button of Nuvio Ultra Icons says while the pack isn't installed: Download, how far it is, or that it failed. */
 @Composable
 fun ownPackDownloadText(status: OwnPackDownload.Status): String = when (status) {
     OwnPackDownload.Status.Idle -> stringResource(R.string.update_download)
@@ -155,7 +155,7 @@ private fun ColumnScope.PackList(
     )
     NuvioMenuRow(stringResource(R.string.app_menu_icon_system), onClick = onSystemIcon)
     NuvioMenuRow(stringResource(R.string.app_menu_icon_custom), onClick = onChooseImage)
-    // With Nuvio Launcher Icons as the only pack there is nothing more to list.
+    // With Nuvio Ultra Icons as the only pack there is nothing more to list.
     if (hasOwn && packs?.isEmpty() == true) return
     NuvioMenuHeading(stringResource(R.string.app_menu_icon_packs))
     when {

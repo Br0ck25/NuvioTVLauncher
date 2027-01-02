@@ -330,7 +330,7 @@
     <string name="about_licenses_attributions">உரிமங்கள் &amp; நன்றிக்குறிப்புகள்</string>
     <string name="about_licenses_attributions_subtitle">தரவு மூலங்கள், நன்றிகள் மற்றும் ஆண்ட்ராய்டு உரிமங்கள்</string>
     <string name="licenses_attributions_title">உரிமங்கள் &amp; நன்றிக்குறிப்புகள்</string>
-    <string name="licenses_attributions_subtitle">Nuvio Launcher பயன்படுத்தும் தரவு வழங்குநர்கள், சேவை நன்றிகள் மற்றும் ஆண்ட்ராய்டு இயக்க உரிமங்கள்.</string>
+    <string name="licenses_attributions_subtitle">Nuvio Ultra பயன்படுத்தும் தரவு வழங்குநர்கள், சேவை நன்றிகள் மற்றும் ஆண்ட்ராய்டு இயக்க உரிமங்கள்.</string>
     <string name="licenses_attributions_section_app">செயலி உரிமம்</string>
     <string name="licenses_attributions_section_data">தரவு &amp; சேவைகள்</string>
     <string name="licenses_attributions_section_playback">ஆண்ட்ராய்டு இயக்க உரிமங்கள்</string>
@@ -1503,7 +1503,7 @@
     <string name="cd_remove">அகற்று</string>
     <string name="cd_preview">முன்னோட்டம்</string>
     <string name="cd_test">சோதனை</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">ட்ராக்ட் லோகோ</string>
     <string name="cd_trakt_qr">ட்ராக்ட் செயல்படுத்தும் க்யூஆர்</string>
     <string name="cd_imdb">ஐஎம்டிபி</string>
@@ -1824,7 +1824,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">REMUX/HDR இல்லை</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Nuvio Launcher-இன் உள்ளமைந்த பிளேயரை பயன்படுத்து</string>
+    <string name="playback_player_internal_desc">Nuvio Ultra-இன் உள்ளமைந்த பிளேயரை பயன்படுத்து</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d விதைகள் · %2$d இணைகள்</string>
@@ -2096,9 +2096,9 @@
     <string name="appearance_app_icon_and_banner">"செயலி ஐகான் &amp; பேனர்"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"செயலி ஐகானையும் பேனரையும் மாற்று"</string>
     <string name="appearance_app_icon_picker_title">"செயலி ஐகான் &amp; பேனரைத் தேர்ந்தெடு"</string>
-    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" ஐகான் நிறத்தைப் பின்பற்றும்"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"ஆன்: தொடக்க அனிமேஷனில் LAUNCHER என்ற சொல் ஐகானின் நிறங்களைப் பெறும்"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"ஆஃப்: தொடக்க அனிமேஷனில் LAUNCHER என்ற சொல் வெள்ளையாக இருக்கும்"</string>
+    <string name="appearance_app_icon_launcher_colour">"\"ULTRA\" ஐகான் நிறத்தைப் பின்பற்றும்"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"ஆன்: தொடக்க அனிமேஷனில் ULTRA என்ற சொல் ஐகானின் நிறங்களைப் பெறும்"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"ஆஃப்: தொடக்க அனிமேஷனில் ULTRA என்ற சொல் வெள்ளையாக இருக்கும்"</string>
     <string name="appearance_app_icon_picker_subtitle">"ஒவ்வொரு பாணியிலும் பொருந்தும் சதுர ஐகானும் TV பேனரும் உண்டு"</string>
     <string name="appearance_app_icon_confirmation_title">"செயலி ஐகானை மாற்றவா?"</string>
     <string name="appearance_app_icon_confirmation_message">"%1$s க்கு மாற்றினால் Nuvio மூடப்படும். TV பேனர் புதுப்பிக்கச் சாதனத்தை மறுதொடக்கம் செய்ய வேண்டியிருக்கலாம். தொடர OK தேர்ந்தெடுக்கவும்."</string>

@@ -7,7 +7,7 @@
     <string name="setup_sync_on_note">Salva impostazioni, preferiti, playlist e accessi.</string>
     <string name="setup_vault_needs_nuvio">Accedi prima a Nuvio. Serve a trovare la tua configurazione salvata.</string>
     <string name="setup_vault_join_title">Approva questo dispositivo</string>
-    <string name="setup_vault_join_body">Apri l’ultima versione di Nuvio Launcher sul primo dispositivo configurato e la configurazione salvata arriva qui da sola.</string>
+    <string name="setup_vault_join_body">Apri l’ultima versione di Nuvio Ultra sul primo dispositivo configurato e la configurazione salvata arriva qui da sola.</string>
     <string name="setup_vault_wait_title">La configurazione salvata non si apre ancora</string>
     <string name="setup_vault_use_drive">Usa il backup di Google Drive</string>
     <string name="setup_vault_use_drive_note">Non hai quel dispositivo? Accedi a Google per un backup precedente.</string>

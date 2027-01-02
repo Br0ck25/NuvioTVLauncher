@@ -1406,7 +1406,7 @@
     <string name="cd_remove">Удалить</string>
     <string name="cd_preview">Предпросмотр</string>
     <string name="cd_test">Тест</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Логотип Trakt</string>
     <string name="cd_trakt_qr">QR-код активации Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -1612,7 +1612,7 @@
     <string name="about_licenses_attributions">Лицензии и указание авторства</string>
     <string name="about_licenses_attributions_subtitle">Источники данных, благодарности и лицензии Android</string>
     <string name="licenses_attributions_title">Лицензии и указание авторства</string>
-    <string name="licenses_attributions_subtitle">Поставщики данных, кредиты сервисов и лицензии воспроизведения Android, используемые Nuvio Launcher.</string>
+    <string name="licenses_attributions_subtitle">Поставщики данных, кредиты сервисов и лицензии воспроизведения Android, используемые Nuvio Ultra.</string>
     <string name="licenses_attributions_section_app">ЛИЦЕНЗИЯ ПРИЛОЖЕНИЯ</string>
     <string name="licenses_attributions_section_data">ДАННЫЕ И СЕРВИСЫ</string>
     <string name="licenses_attributions_section_playback">ЛИЦЕНЗИИ ВОСПРОИЗВЕДЕНИЯ ANDROID</string>
@@ -2371,7 +2371,7 @@
     <string name="autoplay_regex_preset_english">Английский</string>
     <string name="autoplay_regex_preset_no_cam_ts">Без CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Без REMUX/HDR</string>
-    <string name="playback_player_internal_desc">Использовать встроенный плеер Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Использовать встроенный плеер Nuvio Ultra</string>
     <string name="player_torrent_peer_info">%1$d сидов · %2$d пиров</string>
     <string name="player_torrent_buffered_status">%1$s буфер · %2$s · %3$s</string>
     <string name="player_torrent_status">%1$s · %2$s</string>
@@ -2841,9 +2841,9 @@
     <string name="ambient_watchlist">Изображения из списка для просмотра</string>
     <string name="ambient_tmdb_movies">Популярные фильмы TMDB</string>
     <string name="ambient_tmdb_tv">Популярные сериалы TMDB</string>
-    <string name="appearance_app_icon_launcher_colour">"«LAUNCHER» в цвет значка"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Вкл.: слово LAUNCHER в анимации запуска окрашивается в цвета значка"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Выкл.: слово LAUNCHER в анимации запуска белое"</string>
+    <string name="appearance_app_icon_launcher_colour">"«ULTRA» в цвет значка"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Вкл.: слово ULTRA в анимации запуска окрашивается в цвета значка"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Выкл.: слово ULTRA в анимации запуска белое"</string>
     <string name="about_update_auto_install_title">"Устанавливать обновления автоматически"</string>
     <string name="about_update_auto_install_subtitle">"Загружать новые версии в фоне и устанавливать, когда устройство простаивает"</string>
     <string name="about_update_auto_install_notice_title">"Уведомлять об автообновлениях"</string>

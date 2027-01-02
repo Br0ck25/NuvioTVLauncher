@@ -29,7 +29,7 @@ data class IconPackData(
 )
 
 /**
- * Which picture of an app is wanted from a pack. Nuvio Launcher Icons has three for every app: `name` (the banner),
+ * Which picture of an app is wanted from a pack. Nuvio Ultra Icons has three for every app: `name` (the banner),
  * `name_icon` (square) and `name_menu` (one colour, for the side menu). Another pack gives its only picture.
  */
 enum class PackPicture(private val suffix: String) {
@@ -70,7 +70,7 @@ class IconPackManager @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
     companion object {
-        /** Nuvio Launcher Icons, our own pack: a separate app, used for every app unless the user chose something else. */
+        /** Nuvio Ultra Icons, our own pack: a separate app, used for every app unless the user chose something else. */
         const val DEFAULT_PACK = "com.nuvio.launcher.icons"
 
         private const val NAME_KEY = "name:"
@@ -281,7 +281,7 @@ class IconPackManager @Inject constructor(
 
     /**
      * The names of all icons of a pack for picker UI lists, from both full drawable catalogs (drawable.xml) and
-     * appfilter mappings. [app]'s own come first. Nuvio Launcher Icons lists each app once: its pictures belong together.
+     * appfilter mappings. [app]'s own come first. Nuvio Ultra Icons lists each app once: its pictures belong together.
      */
     suspend fun iconNames(iconPackPackage: String, app: InstalledApp): List<String> = withContext(Dispatchers.Default) {
         val packData = getOrLoadPackData(iconPackPackage)

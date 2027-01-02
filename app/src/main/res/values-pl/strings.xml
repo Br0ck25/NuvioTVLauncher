@@ -1245,7 +1245,7 @@
     <string name="cd_remove_recent_search">Usuń %1$s z ostatnich wyszukiwań</string>
     <string name="cd_preview">Podgląd</string>
     <string name="cd_test">Test</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">Kod QR aktywacji Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2117,13 +2117,13 @@
     <string name="licenses_attributions_section_ui">BIBLIOTEKI UI</string>
     <string name="licenses_attributions_haze_title">Haze 1.7.2</string>
     <string name="licenses_attributions_haze_body">Używany do efektów rozmycia tła. Stworzony przez Chrisa Banesa. Licencjonowany na licencji Apache, wersja 2.0.</string>
-    <string name="licenses_attributions_subtitle">Dostawcy danych, podziękowania i licencje odtwarzania Android używane przez Nuvio Launcher.</string>
+    <string name="licenses_attributions_subtitle">Dostawcy danych, podziękowania i licencje odtwarzania Android używane przez Nuvio Ultra.</string>
     <string name="licenses_attributions_title">Licencje i atrybucje</string>
     <string name="licenses_attributions_tmdb_body">Nuvio korzysta z API TMDB do metadanych filmów i seriali, grafik, zwiastunów, obsady, szczegółów produkcji, kolekcji i rekomendacji. Ten produkt korzysta z API TMDB, ale nie jest zatwierdzony ani certyfikowany przez TMDB.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_trakt_body">Nuvio łączy się z Trakt w celu uwierzytelniania konta, historii obejrzanych, synchronizacji postępu, danych biblioteki, ocen, list i komentarzy. Nuvio nie jest powiązane z Trakt.</string>
     <string name="licenses_attributions_trakt_title">Trakt</string>
-    <string name="playback_player_internal_desc">Użyj wbudowanego odtwarzacza Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Użyj wbudowanego odtwarzacza Nuvio Ultra</string>
     <string name="player_error_initialize_failed">Nie udało się zainicjalizować odtwarzacza</string>
     <string name="player_error_mpv_playback_failed">Nie udało się zainicjalizować odtwarzania libmpv</string>
     <string name="player_error_mpv_surface_failed">Nie udało się zainicjalizować powierzchni libmpv</string>
@@ -3205,9 +3205,9 @@
         <item quantity="other">%d klipu</item>
     </plurals>
     <string name="library_added_to_status">"Dodano do %1$s"</string>
-    <string name="appearance_app_icon_launcher_colour">"„LAUNCHER” w kolorze ikony"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Włączone: słowo LAUNCHER w animacji startowej przybiera kolory ikony"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Wyłączone: słowo LAUNCHER w animacji startowej jest białe"</string>
+    <string name="appearance_app_icon_launcher_colour">"„ULTRA” w kolorze ikony"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Włączone: słowo ULTRA w animacji startowej przybiera kolory ikony"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Wyłączone: słowo ULTRA w animacji startowej jest białe"</string>
     <string name="search_placeholder_live">"Szukaj kanałów i programów"</string>
     <string name="search_placeholder_on_demand">"Szukaj w On Demand"</string>
     <string name="search_placeholder_live_on_demand">"Szukaj kanałów, programów i On Demand"</string>

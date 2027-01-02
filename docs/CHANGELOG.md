@@ -2,6 +2,16 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
+## Nuvio Ultra
+
+Everything since 1.3.0-beta.4.
+
+- The app is now called Nuvio Ultra, everywhere and in every language, with a new app icon, TV banner and logo in all six icon colors.
+- A new start-up animation: the logo spins open, NUVIO writes itself out, and ULTRA rolls out from under its V. Then the logo zooms past you and "Who's watching?" floats in.
+- App Icon: the word ULTRA in the start-up animation takes the icon's colors, or stays white if you turn that off.
+- The icon pack is now called Nuvio Ultra Icons.
+- Backups now save in Downloads › Nuvio Ultra. Backups you made before still show up under Restore.
+
 ## 1.3.0-beta.4
 
 Everything since 1.3.0-beta.3.

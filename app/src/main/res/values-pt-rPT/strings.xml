@@ -418,7 +418,7 @@
     <string name="about_licenses_attributions">Licenças e atribuições</string>
     <string name="about_licenses_attributions_subtitle">Fontes de dados, agradecimentos e licenças Android</string>
     <string name="licenses_attributions_title">Licenças e atribuições</string>
-    <string name="licenses_attributions_subtitle">Fornecedores de dados, créditos de serviços e licenças de reprodução Android usados pelo Nuvio Launcher.</string>
+    <string name="licenses_attributions_subtitle">Fornecedores de dados, créditos de serviços e licenças de reprodução Android usados pelo Nuvio Ultra.</string>
     <string name="licenses_attributions_section_app">LICENÇA DA APLICAÇÃO</string>
     <string name="licenses_attributions_section_data">DADOS E SERVIÇOS</string>
     <string name="licenses_attributions_section_playback">LICENÇAS DE REPRODUÇÃO ANDROID</string>
@@ -2271,7 +2271,7 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Controlos do trailer</string>
     <string name="cd_seek_bar">Barra de progresso</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Logótipo do Trakt</string>
     <string name="cd_trakt_qr">QR de ativação do Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2607,7 +2607,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">Sem CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Sem REMUX/HDR</string>
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Usar o leitor incorporado do Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Usar o leitor incorporado do Nuvio Ultra</string>
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seeds · %2$d peers</string>
     <string name="player_torrent_buffered_status">%1$s em buffer · %2$s · %3$s</string>
@@ -3068,9 +3068,9 @@
     <string name="detail_episode_marked_not_rewatched">"Episódio marcado como não revisto"</string>
     <string name="detail_rewatch_too_soon">"O Simkl não registou esta revisualização: o episódio foi visto há menos de 48 horas."</string>
     <string name="detail_rewatch_not_recorded">"O Simkl não registou esta revisualização."</string>
-    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" segue a cor do ícone"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Ativado: a palavra LAUNCHER na animação de arranque assume as cores do ícone"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Desativado: a palavra LAUNCHER na animação de arranque é branca"</string>
+    <string name="appearance_app_icon_launcher_colour">"\"ULTRA\" segue a cor do ícone"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Ativado: a palavra ULTRA na animação de arranque assume as cores do ícone"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Desativado: a palavra ULTRA na animação de arranque é branca"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"Instalar, remover e ordenar as extensões"</string>
     <string name="settings_content_discovery_section_sources">"Fontes"</string>
     <string name="settings_tracking_completion_title">"Limite para marcar como visto"</string>

@@ -7,7 +7,7 @@
     <string name="setup_sync_on_note">Gemmer indstillinger, favoritter, playlister og logins.</string>
     <string name="setup_vault_needs_nuvio">Log først ind på Nuvio. Det er sådan, din gemte opsætning findes.</string>
     <string name="setup_vault_join_title">Godkend denne enhed</string>
-    <string name="setup_vault_join_body">Åbn den nyeste Nuvio Launcher på den enhed, du satte op først, så kommer din gemte opsætning hertil af sig selv.</string>
+    <string name="setup_vault_join_body">Åbn den nyeste Nuvio Ultra på den enhed, du satte op først, så kommer din gemte opsætning hertil af sig selv.</string>
     <string name="setup_vault_wait_title">Din gemte opsætning kan ikke åbnes endnu</string>
     <string name="setup_vault_use_drive">Brug Google Drive-sikkerhedskopi</string>
     <string name="setup_vault_use_drive_note">Kan du ikke komme til den enhed? Log ind på Google for en ældre sikkerhedskopi.</string>

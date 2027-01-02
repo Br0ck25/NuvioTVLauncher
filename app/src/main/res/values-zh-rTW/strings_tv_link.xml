@@ -9,7 +9,7 @@
     <string name="tv_link_connect_to">連線到 %1$s</string>
     <string name="tv_link_connected_to">已連線到 %1$s</string>
     <string name="tv_link_denied">%1$s 沒有允許這支手機。</string>
-    <string name="tv_link_not_open">請在 %1$s 上開啟 Nuvio Launcher，然後再試一次。</string>
+    <string name="tv_link_not_open">請在 %1$s 上開啟 Nuvio Ultra，然後再試一次。</string>
     <string name="tv_link_no_answer">%1$s 沒有回應。</string>
     <string name="tv_link_other_app">電視上開啟了其他應用程式。按首頁可回到 Nuvio。</string>
     <string name="tv_link_up">上</string>

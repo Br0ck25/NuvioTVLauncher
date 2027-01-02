@@ -139,11 +139,11 @@
     <string name="preflight_ready_title">"Sẵn sàng cất cánh"</string>
     <string name="preflight_ready_body">"Quét mã bằng điện thoại, phần còn lại điện thoại sẽ lo."</string>
     <string name="preflight_ready_body_fire">"Quét mã bằng điện thoại. Khi TV hiện yêu cầu kết nối rồi cho phép gỡ lỗi, nhấn Xuống rồi OK ở mỗi lần."</string>
-    <string name="setup_home_note">"Chọn Nuvio Launcher, rồi Đặt làm mặc định."</string>
+    <string name="setup_home_note">"Chọn Nuvio Ultra, rồi Đặt làm mặc định."</string>
     <string name="setup_home_body">"Android sẽ yêu cầu bạn chọn ứng dụng màn hình chính."</string>
     <string name="setup_home_title">"Đặt Nuvio làm ứng dụng màn hình chính"</string>
     <string name="setup_notifications_body">"Cho phép Nuvio hiện thông báo của TV dưới biểu tượng chuông trên Trang chủ."</string>
-    <string name="setup_notifications_hint">Bật Nuvio Launcher, rồi nhấn Quay lại.</string>
+    <string name="setup_notifications_hint">Bật Nuvio Ultra, rồi nhấn Quay lại.</string>
     <string name="setup_notifications_title">"Hiện thông báo của TV"</string>
     <string name="setup_override_blocked">"Android chặn công tắc này với ứng dụng không cài từ Play Store, và TV này không có menu để cho phép."</string>
     <string name="setup_override_body">"Google TV mở màn hình chính của riêng nó trước. Ghi đè nút Home cho phép Nuvio thay thế."</string>
@@ -514,7 +514,7 @@
     <string name="launcher_settings_ambient_info_weather">"Chỉ hiện thời tiết"</string>
     <string name="launcher_settings_ambient_info_none">"Ẩn cả hai"</string>
 <string name="setup_scan_heading">Quét để bắt đầu</string>
-<string name="setup_scan_body">Chúng tôi sẽ đăng nhập Nuvio cho bạn và đặt Nuvio Launcher làm màn hình chính của thiết bị.</string>
+<string name="setup_scan_body">Chúng tôi sẽ đăng nhập Nuvio cho bạn và đặt Nuvio Ultra làm màn hình chính của thiết bị.</string>
 <string name="setup_phone_late">Điện thoại không kết nối? Chọn ? để được trợ giúp.</string>
 <string name="setup_help_title">Cần trợ giúp?</string>
 <string name="setup_help_open">Không quét được? Trên cùng mạng Wi-Fi, hãy mở</string>
@@ -531,7 +531,7 @@
     <string name="ambient_mode_album_all">Tất cả ảnh</string>
     <string name="ambient_mode_album_missing">Không tìm thấy</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">"Logo Nuvio Launcher ở đầu menu bên, theo màu đã chọn cho biểu tượng ứng dụng."</string>
+    <string name="side_menu_logo_desc">"Logo Nuvio Ultra ở đầu menu bên, theo màu đã chọn cho biểu tượng ứng dụng."</string>
     <string name="launcher_settings_interface_size">Kích thước giao diện</string>
     <string name="launcher_settings_interface_size_desc">Độ lớn của mọi thứ trên Trang chủ. Nhỏ hơn thì màn hình chứa được nhiều hơn. Kích thước ô ứng dụng và áp phích bạn chọn vẫn được áp dụng.</string>
     <string name="launcher_settings_text_size">Cỡ chữ</string>

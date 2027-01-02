@@ -61,7 +61,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 /**
  * Main UI for `Settings → Remote & Buttons → Button Mapper`.
  *
- * Follows Nuvio Launcher's Settings design system (`SettingsDetailHeader`, `SettingsGroupCard`,
+ * Follows Nuvio Ultra's Settings design system (`SettingsDetailHeader`, `SettingsGroupCard`,
  * `SettingsToggleRow`, `SettingsActionRow`, `NuvioDialog`) and D-pad focus management.
  */
 @Composable

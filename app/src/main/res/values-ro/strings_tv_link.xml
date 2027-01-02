@@ -9,7 +9,7 @@
     <string name="tv_link_connect_to">Conectează-te la %1$s</string>
     <string name="tv_link_connected_to">Conectat la %1$s</string>
     <string name="tv_link_denied">%1$s nu a permis acest telefon.</string>
-    <string name="tv_link_not_open">Deschide Nuvio Launcher pe %1$s, apoi încearcă din nou.</string>
+    <string name="tv_link_not_open">Deschide Nuvio Ultra pe %1$s, apoi încearcă din nou.</string>
     <string name="tv_link_no_answer">%1$s nu răspunde.</string>
     <string name="tv_link_other_app">Pe TV este deschisă altă aplicație. Acasă readuce Nuvio.</string>
     <string name="tv_link_up">Sus</string>

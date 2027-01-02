@@ -198,7 +198,7 @@ object RadioLogos {
     }
 
     private fun <T> fetch(url: String, read: (Response) -> T?): T? =
-        http.newCall(Request.Builder().url(url).header("User-Agent", "NuvioTVLauncher/${BuildConfig.VERSION_NAME}").build())
+        http.newCall(Request.Builder().url(url).header("User-Agent", "NuvioUltra/${BuildConfig.VERSION_NAME}").build())
             .execute().use { if (it.isSuccessful) read(it) else null }
 
     /** Reads the size of the picture at [url], whatever the server calls the file, and keeps it. No answer (offline, a timeout) isn't kept. */

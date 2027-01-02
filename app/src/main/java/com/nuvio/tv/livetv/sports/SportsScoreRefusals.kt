@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
 
 internal enum class SportsScoreProvider(val label: String) {
-    ESPN("ESPN"), HOCKEY_TECH("HockeyTech"), MLB("MLB"), OURS("Nuvio Launcher");
+    ESPN("ESPN"), HOCKEY_TECH("HockeyTech"), MLB("MLB"), OURS("Nuvio Ultra");
 
     companion object {
         fun forPath(path: String?): SportsScoreProvider = when {

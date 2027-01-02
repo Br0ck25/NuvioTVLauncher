@@ -684,7 +684,7 @@
     <string name="live_sync_shortcut_on">Sync ist an</string>
     <string name="live_sync_shortcut_off">Sync ist aus</string>
     <string name="live_sync_shortcut_opens">Öffnet Einstellungen › Profile &amp; Sync</string>
-    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER folgt der Symbolfarbe"</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"ULTRA folgt der Symbolfarbe"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Ausgeblendete Gruppen einbeziehen</string>
     <string name="sharing_err_dest_removed">Ein Zielprofil wurde entfernt. Wähle die Ziele erneut aus.</string>
     <string name="sharing_err_profile_changed_review">Ein Profil hat sich geändert. Prüfe die Kopie noch einmal.</string>

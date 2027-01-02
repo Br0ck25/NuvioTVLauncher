@@ -175,7 +175,7 @@ class ThemeSettingsViewModel @Inject constructor(
 
     fun selectAppIcon(option: AppIconOption): Boolean = appIconManager.select(option)
 
-    /** The word LAUNCHER in the start-up animation takes the icon's colours. */
+    /** The word ULTRA in the start-up animation takes the icon's colours. */
     fun setLauncherFollowsColour(enabled: Boolean) = appIconManager.setLauncherFollowsColour(enabled)
 
     private fun selectTheme(theme: AppTheme) {

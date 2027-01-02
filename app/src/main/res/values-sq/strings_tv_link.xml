@@ -9,7 +9,7 @@
     <string name="tv_link_connect_to">Lidhu me %1$s</string>
     <string name="tv_link_connected_to">Lidhur me %1$s</string>
     <string name="tv_link_denied">%1$s nuk e lejoi këtë telefon.</string>
-    <string name="tv_link_not_open">Hapni Nuvio Launcher në %1$s, pastaj provoni përsëri.</string>
+    <string name="tv_link_not_open">Hapni Nuvio Ultra në %1$s, pastaj provoni përsëri.</string>
     <string name="tv_link_no_answer">%1$s nuk po përgjigjet.</string>
     <string name="tv_link_other_app">Një aplikacion tjetër është i hapur në TV. Kreu e kthen Nuvio.</string>
     <string name="tv_link_up">Lart</string>

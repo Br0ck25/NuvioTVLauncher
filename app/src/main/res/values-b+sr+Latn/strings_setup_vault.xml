@@ -7,7 +7,7 @@
     <string name="setup_sync_on_note">Čuva podešavanja, omiljeno, plejliste i prijave.</string>
     <string name="setup_vault_needs_nuvio">Prvo se prijavite na Nuvio. Tako se pronalazi Vaše sačuvano podešavanje.</string>
     <string name="setup_vault_join_title">Odobri ovaj uređaj</string>
-    <string name="setup_vault_join_body">Otvorite najnoviji Nuvio Launcher na uređaju koji ste prvi podesili i sačuvano podešavanje će samo stići ovde.</string>
+    <string name="setup_vault_join_body">Otvorite najnoviji Nuvio Ultra na uređaju koji ste prvi podesili i sačuvano podešavanje će samo stići ovde.</string>
     <string name="setup_vault_wait_title">Sačuvano podešavanje još ne može da se otvori</string>
     <string name="setup_vault_use_drive">Koristi Google Drive kopiju</string>
     <string name="setup_vault_use_drive_note">Taj uređaj vam nije dostupan? Prijavite se na Google za stariju rezervnu kopiju.</string>

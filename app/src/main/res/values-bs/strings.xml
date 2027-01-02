@@ -1165,7 +1165,7 @@
     <string name="cd_remove">Ukloni</string>
     <string name="cd_preview">Pregled</string>
     <string name="cd_test">Testiraj</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Trakt Logo</string>
     <string name="cd_trakt_qr">Trakt QR za aktivaciju</string>
     <string name="cd_imdb">IMDb</string>
@@ -1452,9 +1452,9 @@
     <string name="appearance_app_icon_and_banner">"Ikona i baner aplikacije"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"Promijeni ikonu i baner aplikacije"</string>
     <string name="appearance_app_icon_picker_title">"Odaberi ikonu i baner aplikacije"</string>
-    <string name="appearance_app_icon_launcher_colour">"LAUNCHER prati boju ikone"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Uključeno: riječ LAUNCHER u animaciji pokretanja preuzima boje ikone"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Isključeno: riječ LAUNCHER u animaciji pokretanja je bijela"</string>
+    <string name="appearance_app_icon_launcher_colour">"ULTRA prati boju ikone"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Uključeno: riječ ULTRA u animaciji pokretanja preuzima boje ikone"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Isključeno: riječ ULTRA u animaciji pokretanja je bijela"</string>
     <string name="appearance_app_icon_picker_subtitle">"Svaki stil uključuje odgovarajuću kvadratnu ikonu i TV baner"</string>
     <string name="appearance_app_icon_confirmation_title">"Promijeniti ikonu aplikacije?"</string>
     <string name="appearance_app_icon_confirmation_message">"Promjena na %1$s zatvorit će Nuvio. Za ažuriranje TV banera možda će trebati ponovo pokrenuti uređaj. Odaberi OK za nastavak."</string>
@@ -1490,7 +1490,7 @@
     <string name="about_licenses_attributions">"Licence i zasluge"</string>
     <string name="licenses_attributions_title">"Licence i zasluge"</string>
     <string name="about_licenses_attributions_subtitle">"Izvori podataka, zahvale i Android licence"</string>
-    <string name="licenses_attributions_subtitle">"Provajderi podataka, zasluge za usluge i Android licence za reprodukciju koje koristi Nuvio Launcher."</string>
+    <string name="licenses_attributions_subtitle">"Provajderi podataka, zasluge za usluge i Android licence za reprodukciju koje koristi Nuvio Ultra."</string>
     <string name="licenses_attributions_section_app">"LICENCA APLIKACIJE"</string>
     <string name="licenses_attributions_section_data">"PODACI I USLUGE"</string>
     <string name="licenses_attributions_section_playback">"ANDROID LICENCE ZA REPRODUKCIJU"</string>
@@ -2824,7 +2824,7 @@
     <string name="autoplay_regex_preset_dolby_atmos_dts">"Dolby Atmos / DTS"</string>
     <string name="autoplay_regex_preset_no_cam_ts">"Bez CAM/TS"</string>
     <string name="autoplay_regex_preset_no_remux_hdr">"Bez REMUX/HDR"</string>
-    <string name="playback_player_internal_desc">"Koristi ugrađeni player Nuvio Launcher-a"</string>
+    <string name="playback_player_internal_desc">"Koristi ugrađeni player aplikacije Nuvio Ultra"</string>
     <string name="player_torrent_peer_info">"%1$d seedova · %2$d peerova"</string>
     <string name="player_torrent_buffered_status">"%1$s u baferu · %2$s · %3$s"</string>
     <string name="player_torrent_status">"%1$s · %2$s"</string>

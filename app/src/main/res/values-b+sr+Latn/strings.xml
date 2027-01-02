@@ -451,7 +451,7 @@
     <string name="about_licenses_attributions">Licence i pripisivanja</string>
     <string name="about_licenses_attributions_subtitle">Izvori podataka, zahvalnice i Android licence</string>
     <string name="licenses_attributions_title">Licence i pripisivanja</string>
-    <string name="licenses_attributions_subtitle">Provajderi podataka, zasluge za usluge i Android licence za reprodukciju koje koristi Nuvio Launcher.</string>
+    <string name="licenses_attributions_subtitle">Provajderi podataka, zasluge za usluge i Android licence za reprodukciju koje koristi Nuvio Ultra.</string>
     <string name="licenses_attributions_section_app">LICENCA APLIKACIJE</string>
     <string name="licenses_attributions_section_data">PODACI I USLUGE</string>
     <string name="licenses_attributions_section_playback">ANDROID LICENCE ZA REPRODUKCIJU</string>
@@ -2445,7 +2445,7 @@
     <string name="cd_emoji_option">Emodži %1$s</string>
     <string name="cd_trailer_controls">Kontrole trejlera</string>
     <string name="cd_seek_bar">Traka za premotavanje</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Trakt logotip</string>
     <string name="cd_trakt_qr">QR kod za Trakt aktivaciju</string>
     <string name="cd_imdb">IMDb</string>
@@ -2787,7 +2787,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">Bez REMUX/HDR</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Koristi ugrađeni Nuvio Launcher plejer</string>
+    <string name="playback_player_internal_desc">Koristi ugrađeni Nuvio Ultra plejer</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d sedera · %2$d pira</string>
@@ -3274,9 +3274,9 @@
 
     <string name="settings_home_screen_rows">Redovi početnog ekrana</string>
     <string name="settings_home_screen_rows_subtitle">Izaberite redosled redova na početnom ekranu</string>
-    <string name="appearance_app_icon_launcher_colour">"LAUNCHER prati boju ikone"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Uključeno: reč LAUNCHER u animaciji pokretanja uzima boje ikone"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Isključeno: reč LAUNCHER u animaciji pokretanja je bela"</string>
+    <string name="appearance_app_icon_launcher_colour">"ULTRA prati boju ikone"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Uključeno: reč ULTRA u animaciji pokretanja uzima boje ikone"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Isključeno: reč ULTRA u animaciji pokretanja je bela"</string>
     <string name="search_placeholder_live">"Pretraži kanale i emisije"</string>
     <string name="search_placeholder_on_demand">"Pretraži On Demand"</string>
     <string name="search_placeholder_live_on_demand">"Pretraži kanale, emisije i On Demand"</string>

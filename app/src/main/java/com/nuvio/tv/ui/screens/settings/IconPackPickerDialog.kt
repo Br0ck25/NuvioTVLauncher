@@ -58,7 +58,7 @@ fun IconPackPickerDialog(
     selectedPackage: String?,
     isLoading: Boolean,
     ownPackInstalled: Boolean,
-    /** How the download of Nuvio Launcher Icons is going; null where it can't be downloaded from the app. */
+    /** How the download of Nuvio Ultra Icons is going; null where it can't be downloaded from the app. */
     ownPackStatus: OwnPackDownload.Status?,
     onDownloadOwnPack: () -> Unit,
     onSelect: (String?) -> Unit,

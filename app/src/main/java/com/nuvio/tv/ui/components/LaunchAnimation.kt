@@ -10,6 +10,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.Image
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -40,11 +42,13 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -66,20 +70,23 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 private val IconSize = 288.dp
-private val OpeningSize = 220.dp
-private val WordmarkSize = 352.dp
+private val OpeningSize = 290.dp // The animation at this size starts exactly on the icon
+private val WordmarkSize = 480.dp
+private const val WORDMARK_MAX_WIDTH = 0.88f // Of the screen, for phones
 private val SpinnerOffset = 96.dp
 private const val OPENING_HOLD_MS = 350L
-// The opening zoom keeps upstream's 0.5 s (0.42 of its 72-frame animation). Ours runs 132 frames: the
-// word LAUNCHER drops out from under NUVIO in the extra second.
-private const val WORDMARK_REVEAL = 0.42f * 72f / 132f
+// The system's start-up icon is smaller than the logo the animation starts on: it grows into it in the first 9 of 129 frames.
+private const val WORDMARK_REVEAL = 9f / 129f
+
+@Composable
+private fun wordmarkSize(): Dp = minOf(WordmarkSize, (LocalConfiguration.current.screenWidthDp * WORDMARK_MAX_WIDTH).dp)
 
 internal class LaunchAnimationState(
     @param:RawRes val resource: Int,
     @param:DrawableRes val icon: Int,
     /** The app icon colour the animation is drawn in. */
     val option: com.nuvio.tv.domain.model.AppIconOption = com.nuvio.tv.domain.model.AppIconOption.ORIGINAL,
-    /** The word LAUNCHER in the icon colours instead of white. */
+    /** The word ULTRA in the icon colours instead of white. */
     val colouredLauncher: Boolean = false
 ) {
     val windowEntered = CompletableDeferred<Unit>()
@@ -101,9 +108,9 @@ internal fun LaunchAnimation(state: LaunchAnimationState, fadingOut: Boolean, mo
         true -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             SurfaceLaunchAnimation(state, fadingOut, modifier)
         } else {
-            WindowLaunchAnimation(state, modifier)
+            WindowLaunchAnimation(state, fadingOut, modifier)
         }
-        false -> WindowLaunchAnimation(state, modifier)
+        false -> WindowLaunchAnimation(state, fadingOut, modifier)
         null -> Box(
             modifier = modifier.fillMaxSize().background(colorResource(R.color.splash_background)),
             contentAlignment = Alignment.Center
@@ -127,6 +134,7 @@ private fun SurfaceLaunchAnimation(state: LaunchAnimationState, fadingOut: Boole
     val spinnerBrush = NuvioTheme.palette.accentBrush()
     var surfaceShowing by remember { mutableStateOf(false) }
     var surfaceFailed by remember { mutableStateOf(false) }
+    val wordmark = wordmarkSize()
     val player = remember(state) {
         val spinnerPx = with(density) { spinnerSize.toPx() }
         LaunchAnimationPlayer(
@@ -135,8 +143,8 @@ private fun SurfaceLaunchAnimation(state: LaunchAnimationState, fadingOut: Boole
             option = state.option,
             colouredLauncher = state.colouredLauncher,
             background = background.toArgb(),
-            sizePx = with(density) { WordmarkSize.roundToPx() },
-            openingScale = OpeningSize / WordmarkSize,
+            sizePx = with(density) { wordmark.roundToPx() },
+            openingScale = OpeningSize / wordmark,
             revealFraction = WORDMARK_REVEAL,
             spinner = LaunchAnimationPlayer.Spinner(spinnerPx, with(density) { SpinnerOffset.toPx() }),
             onFirstFrame = { surfaceShowing = true }
@@ -215,10 +223,11 @@ private fun SurfaceLaunchAnimation(state: LaunchAnimationState, fadingOut: Boole
 }
 
 @Composable
-private fun WindowLaunchAnimation(state: LaunchAnimationState, modifier: Modifier) {
+private fun WindowLaunchAnimation(state: LaunchAnimationState, fadingOut: Boolean, modifier: Modifier) {
     val context = LocalContext.current
     val density = LocalDensity.current
-    val sizePx = with(density) { WordmarkSize.roundToPx() }
+    val wordmark = wordmarkSize()
+    val sizePx = with(density) { wordmark.roundToPx() }
     val loaded = remember(state) { CompletableDeferred<LottieComposition?>() }
     var composition by remember(state) { mutableStateOf<LottieComposition?>(null) }
     LaunchedEffect(state) {
@@ -233,12 +242,19 @@ private fun WindowLaunchAnimation(state: LaunchAnimationState, modifier: Modifie
         composition?.let { loadedComposition ->
             LottieDrawable().apply {
                 setComposition(loadedComposition)
+                com.nuvio.tv.launcher.AppIconSplash.apply(context, this, state.option, state.colouredLauncher)
                 setBounds(0, 0, sizePx, sizePx)
             }
         }
     }
     val progress = remember(state) { Animatable(0f) }
     val started by remember(state) { derivedStateOf { progress.value > 0f } }
+    val backdrop = remember { LaunchBackdrop() }
+    val exit by animateFloatAsState(
+        targetValue = if (fadingOut) 1f else 0f,
+        animationSpec = tween(LaunchMotion.EXIT_MS, easing = LinearEasing),
+        label = "launchExit" // theme-check: ok: animation debug label
+    )
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(state, lifecycle) {
         lifecycle.currentStateFlow.first { it == Lifecycle.State.RESUMED }
@@ -256,7 +272,10 @@ private fun WindowLaunchAnimation(state: LaunchAnimationState, modifier: Modifie
     }
 
     Box(
-        modifier = modifier.fillMaxSize().background(colorResource(R.color.splash_background)),
+        modifier = modifier.fillMaxSize().background(colorResource(R.color.splash_background)).drawBehind {
+            val elapsed = progress.value * (composition?.duration ?: 0f)
+            drawIntoCanvas { backdrop.draw(it.nativeCanvas, size.width.toInt(), size.height.toInt(), LaunchMotion.backdropAlpha(elapsed)) }
+        },
         contentAlignment = Alignment.Center
     ) {
         val lottie = drawable
@@ -269,10 +288,13 @@ private fun WindowLaunchAnimation(state: LaunchAnimationState, modifier: Modifie
         } else {
             Box(
                 modifier = Modifier
-                    .size(WordmarkSize)
+                    .fillMaxSize()
+                    .graphicsLayer { alpha = LaunchMotion.exitLogoAlpha(exit) } // The whole screen's: the logo's own would cut it off as it grows
+                    .wrapContentSize()
+                    .size(wordmark)
                     .graphicsLayer {
                         val reveal = (progress.value / WORDMARK_REVEAL).coerceIn(0f, 1f)
-                        val scale = lerp(OpeningSize / WordmarkSize, 1f, EaseInOut.transform(reveal))
+                        val scale = lerp(OpeningSize / wordmark, 1f, EaseInOut.transform(reveal)) * LaunchMotion.exitScale(exit)
                         scaleX = scale
                         scaleY = scale
                     }
@@ -285,7 +307,7 @@ private fun WindowLaunchAnimation(state: LaunchAnimationState, modifier: Modifie
             )
         }
         AnimatedVisibility(
-            visible = !state.playing,
+            visible = !state.playing && !fadingOut,
             modifier = Modifier.offset(y = SpinnerOffset),
             enter = fadeIn(tween(delayMillis = 400))
         ) {

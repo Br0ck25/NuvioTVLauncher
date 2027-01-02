@@ -9,7 +9,7 @@
     <string name="tv_link_connect_to">Koble til %1$s</string>
     <string name="tv_link_connected_to">Koblet til %1$s</string>
     <string name="tv_link_denied">%1$s tillot ikke denne telefonen.</string>
-    <string name="tv_link_not_open">Åpne Nuvio Launcher på %1$s, og prøv igjen.</string>
+    <string name="tv_link_not_open">Åpne Nuvio Ultra på %1$s, og prøv igjen.</string>
     <string name="tv_link_no_answer">%1$s svarer ikke.</string>
     <string name="tv_link_other_app">En annen app er åpen på TV-en. Hjem henter Nuvio tilbake.</string>
     <string name="tv_link_up">Opp</string>

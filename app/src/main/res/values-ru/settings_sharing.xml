@@ -686,7 +686,7 @@
     <string name="live_sync_shortcut_on">Синхронизация включена</string>
     <string name="live_sync_shortcut_off">Синхронизация выключена</string>
     <string name="live_sync_shortcut_opens">Открывает Настройки › Профили и синхронизация</string>
-    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER повторяет цвет значка"</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"ULTRA повторяет цвет значка"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Включать скрытые группы</string>
     <string name="sharing_err_dest_removed">Профиль назначения был удалён. Выберите назначения ещё раз.</string>
     <string name="sharing_err_profile_changed_review">Профиль изменился. Проверьте копию ещё раз.</string>

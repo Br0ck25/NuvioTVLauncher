@@ -21,7 +21,7 @@ env:
 
 jobs:
   ship:
-    if: github.repository != 'Br0ck25/NuvioTVLauncher'
+    if: github.repository_owner != 'Br0ck25' # Whatever the repository is called
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

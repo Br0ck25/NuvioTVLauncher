@@ -371,7 +371,7 @@
     <string name="about_licenses_attributions">Licenze e attribuzioni</string>
     <string name="about_licenses_attributions_subtitle">Sorgenti dati, ringraziamenti e licenze Android</string>
     <string name="licenses_attributions_title">Licenze e attribuzioni</string>
-    <string name="licenses_attributions_subtitle">Fornitori di dati, crediti dei servizi e licenze di riproduzione Android utilizzate da Nuvio Launcher.</string>
+    <string name="licenses_attributions_subtitle">Fornitori di dati, crediti dei servizi e licenze di riproduzione Android utilizzate da Nuvio Ultra.</string>
     <string name="licenses_attributions_section_app">LICENZA APP</string>
     <string name="licenses_attributions_section_data">DATI E SERVIZI</string>
     <string name="licenses_attributions_section_playback">LICENZE DI RIPRODUZIONE ANDROID</string>
@@ -1975,7 +1975,7 @@
     <string name="cd_remove">Rimuovi</string>
     <string name="cd_preview">Anteprima</string>
     <string name="cd_test">Test</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">QR attivazione Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2299,7 +2299,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">No CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">No REMUX/HDR</string>
     <!-- Playback settings sections -->
-<string name="playback_player_internal_desc">Usa il lettore integrato di Nuvio Launcher</string>
+<string name="playback_player_internal_desc">Usa il lettore integrato di Nuvio Ultra</string>
     <!-- Player runtime: torrent overlay + tracks -->
 <string name="player_torrent_peer_info">%1$d seed · %2$d peer</string>
     <string name="player_torrent_buffered_status">%1$s bufferizzati · %2$s · %3$s</string>
@@ -3167,9 +3167,9 @@
     </plurals>
     <string name="music_downloads_channel_name">"Download di musica"</string>
     <string name="music_party_channel_name">"Festa musicale"</string>
-    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" segue il colore dell’icona"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Attivo: la parola LAUNCHER nell’animazione di avvio prende i colori dell’icona"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Disattivato: la parola LAUNCHER nell’animazione di avvio è bianca"</string>
+    <string name="appearance_app_icon_launcher_colour">"\"ULTRA\" segue il colore dell’icona"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Attivo: la parola ULTRA nell’animazione di avvio prende i colori dell’icona"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Disattivato: la parola ULTRA nell’animazione di avvio è bianca"</string>
     <string name="search_placeholder_live">"Cerca canali e programmi"</string>
     <string name="search_placeholder_on_demand">"Cerca in On Demand"</string>
     <string name="search_placeholder_live_on_demand">"Cerca canali, programmi e On Demand"</string>

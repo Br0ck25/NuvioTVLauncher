@@ -439,7 +439,7 @@
     <string name="about_licenses_attributions">Licencias &amp; atribución</string>
     <string name="about_licenses_attributions_subtitle">Fuentes de datos, agradecimientos y licencias de Android</string>
     <string name="licenses_attributions_title">Licencias &amp; atribución</string>
-    <string name="licenses_attributions_subtitle">Proveedores de datos, créditos de servicios y licencias de reproducción de Android utilizadas por Nuvio Launcher.</string>
+    <string name="licenses_attributions_subtitle">Proveedores de datos, créditos de servicios y licencias de reproducción de Android utilizadas por Nuvio Ultra.</string>
     <string name="licenses_attributions_section_app">LICENCIA DE LA APP</string>
     <string name="licenses_attributions_section_data">DATOS &amp; SERVICIOS</string>
     <string name="licenses_attributions_section_playback">LICENCIAS DE REPRODUCCIÓN DE ANDROID</string>
@@ -2368,7 +2368,7 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Controles del tráiler</string>
     <string name="cd_seek_bar">Barra de progreso</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Logotipo de Trakt</string>
     <string name="cd_trakt_qr">Código QR de activación de Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2704,7 +2704,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">Sin CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Sin REMUX/HDR</string>
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Usa el reproductor integrado de Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Usa el reproductor integrado de Nuvio Ultra</string>
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d semillas · %2$d pares</string>
     <string name="player_torrent_buffered_status">%1$s almacenado en búfer · %2$s · %3$s</string>
@@ -3183,9 +3183,9 @@
     <string name="settings_home_screen_rows_subtitle">Elige el orden de las filas en tu pantalla de inicio</string>
     <string name="music_downloads_channel_name">"Descargas de música"</string>
     <string name="music_party_channel_name">"fiesta de musica"</string>
-    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" sigue el color del icono"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Activado: la palabra LAUNCHER de la animación de inicio toma los colores del icono"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Desactivado: la palabra LAUNCHER de la animación de inicio es blanca"</string>
+    <string name="appearance_app_icon_launcher_colour">"\"ULTRA\" sigue el color del icono"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Activado: la palabra ULTRA de la animación de inicio toma los colores del icono"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Desactivado: la palabra ULTRA de la animación de inicio es blanca"</string>
     <string name="search_placeholder_live">"Buscar canales y programas"</string>
     <string name="search_placeholder_on_demand">"Buscar en On Demand"</string>
     <string name="search_placeholder_live_on_demand">"Buscar canales, programas y On Demand"</string>

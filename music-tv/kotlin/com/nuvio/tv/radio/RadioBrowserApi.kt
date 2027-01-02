@@ -31,7 +31,7 @@ object RadioBrowserApi {
         .connectTimeout(8, TimeUnit.SECONDS)
         .readTimeout(15, TimeUnit.SECONDS)
         .build()
-    private val userAgent = "NuvioTVLauncher/${BuildConfig.VERSION_NAME}"
+    private val userAgent = "NuvioUltra/${BuildConfig.VERSION_NAME}"
 
     @Volatile
     private var servers: List<String>? = null

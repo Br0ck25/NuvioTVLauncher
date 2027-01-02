@@ -9,7 +9,7 @@
     <string name="tv_link_connect_to">Csatlakozás: %1$s</string>
     <string name="tv_link_connected_to">Csatlakozva: %1$s</string>
     <string name="tv_link_denied">%1$s nem engedélyezte ezt a telefont.</string>
-    <string name="tv_link_not_open">Nyisd meg a Nuvio Launchert itt: %1$s, majd próbáld újra.</string>
+    <string name="tv_link_not_open">Nyisd meg a Nuvio Ultrát itt: %1$s, majd próbáld újra.</string>
     <string name="tv_link_no_answer">%1$s nem válaszol.</string>
     <string name="tv_link_other_app">Másik alkalmazás van nyitva a TV-n. A Kezdőlap visszahozza a Nuviót.</string>
     <string name="tv_link_up">Fel</string>

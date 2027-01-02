@@ -9,7 +9,7 @@
     <string name="tv_link_connect_to">%1$s-এর সাথে সংযুক্ত করুন</string>
     <string name="tv_link_connected_to">%1$s-এর সাথে সংযুক্ত</string>
     <string name="tv_link_denied">%1$s এই ফোনটিকে অনুমতি দেয়নি।</string>
-    <string name="tv_link_not_open">%1$s-এ Nuvio Launcher খুলে আবার চেষ্টা করুন।</string>
+    <string name="tv_link_not_open">%1$s-এ Nuvio Ultra খুলে আবার চেষ্টা করুন।</string>
     <string name="tv_link_no_answer">%1$s সাড়া দিচ্ছে না।</string>
     <string name="tv_link_other_app">টিভিতে অন্য একটি অ্যাপ খোলা আছে। হোম চাপলে Nuvio ফিরে আসবে।</string>
     <string name="tv_link_up">উপরে</string>

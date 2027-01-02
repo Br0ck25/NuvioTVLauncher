@@ -408,7 +408,7 @@
   <string name="about_licenses_attributions">Άδειες &amp; αναγνώριση</string>
   <string name="about_licenses_attributions_subtitle">Πηγές δεδομένων, ευχαριστίες και άδειες Android</string>
   <string name="licenses_attributions_title">Άδειες &amp; αναγνώριση</string>
-  <string name="licenses_attributions_subtitle">Πάροχοι δεδομένων, αναγνώριση υπηρεσιών και άδειες αναπαραγωγής Android που χρησιμοποιεί το Nuvio Launcher.</string>
+  <string name="licenses_attributions_subtitle">Πάροχοι δεδομένων, αναγνώριση υπηρεσιών και άδειες αναπαραγωγής Android που χρησιμοποιεί το Nuvio Ultra.</string>
   <string name="licenses_attributions_section_app">ΑΔΕΙΑ ΕΦΑΡΜΟΓΗΣ</string>
   <string name="licenses_attributions_section_data">ΔΕΔΟΜΕΝΑ &amp; ΥΠΗΡΕΣΙΕΣ</string>
   <string name="licenses_attributions_section_playback">ΑΔΕΙΕΣ ΑΝΑΠΑΡΑΓΩΓΗΣ ANDROID</string>
@@ -2226,7 +2226,7 @@
   <string name="cd_emoji_option">Emoji %1$s</string>
   <string name="cd_trailer_controls">Χειριστήρια τρέιλερ</string>
   <string name="cd_seek_bar">Γραμμή προόδου αναπαραγωγής</string>
-  <string name="cd_nuvio_logo">Nuvio Launcher</string>
+  <string name="cd_nuvio_logo">Nuvio Ultra</string>
   <string name="cd_trakt_logo">Λογότυπο Trakt</string>
   <string name="cd_trakt_qr">QR ενεργοποίησης Trakt</string>
   <string name="cd_imdb">IMDb</string>
@@ -2553,7 +2553,7 @@
   <string name="autoplay_regex_preset_no_cam_ts">Χωρίς CAM/TS</string>
   <string name="autoplay_regex_preset_no_remux_hdr">Χωρίς REMUX/HDR</string>
   <!-- Playback settings sections -->
-  <string name="playback_player_internal_desc">Χρήση του ενσωματωμένου προγράμματος αναπαραγωγής Nuvio Launcher</string>
+  <string name="playback_player_internal_desc">Χρήση του ενσωματωμένου προγράμματος αναπαραγωγής Nuvio Ultra</string>
   <!-- Player runtime: torrent overlay + tracks -->
   <string name="player_torrent_peer_info">%1$d διανομείς · %2$d λήπτες</string>
   <string name="player_torrent_buffered_status">%1$s στην προσωρινή μνήμη · %2$s · %3$s</string>
@@ -3206,9 +3206,9 @@
     <item quantity="one">%d κλιπ</item>
     <item quantity="other">%d κλιπ</item>
   </plurals>
-    <string name="appearance_app_icon_launcher_colour">"Το «LAUNCHER» ακολουθεί το χρώμα εικονιδίου"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"Ενεργό: η λέξη LAUNCHER στην κινούμενη εικόνα εκκίνησης παίρνει τα χρώματα του εικονιδίου"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"Ανενεργό: η λέξη LAUNCHER στην κινούμενη εικόνα εκκίνησης είναι λευκή"</string>
+    <string name="appearance_app_icon_launcher_colour">"Το «ULTRA» ακολουθεί το χρώμα εικονιδίου"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Ενεργό: η λέξη ULTRA στην κινούμενη εικόνα εκκίνησης παίρνει τα χρώματα του εικονιδίου"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Ανενεργό: η λέξη ULTRA στην κινούμενη εικόνα εκκίνησης είναι λευκή"</string>
     <string name="search_placeholder_live">"Αναζήτηση καναλιών &amp; εκπομπών"</string>
     <string name="search_placeholder_on_demand">"Αναζήτηση στο On Demand"</string>
     <string name="search_placeholder_live_on_demand">"Αναζήτηση καναλιών, εκπομπών &amp; On Demand"</string>

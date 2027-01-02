@@ -1,4 +1,4 @@
-// The Nuvio Launcher's own sports backend: a spare for the public files the app reads first (see README.md).
+// Nuvio Ultra's own sports backend: a spare for the public files the app reads first (see README.md).
 import { readCopy, refreshCopies, throughCopy } from "./copies.js";
 import { scoreboards } from "./espn.js";
 import { eurocup, euroleague } from "./euroleague.js";

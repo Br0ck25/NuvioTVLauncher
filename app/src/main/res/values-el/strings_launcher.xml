@@ -138,11 +138,11 @@
     <string name="preflight_ready_title">"Έτοιμοι για εκτόξευση"</string>
     <string name="preflight_ready_body">"Σαρώστε τον κωδικό με το κινητό και θα κάνει τα υπόλοιπα."</string>
     <string name="preflight_ready_body_fire">"Σαρώστε τον κωδικό με το κινητό. Όταν η τηλεόραση δείξει αίτημα σύνδεσης και μετά άδεια εντοπισμού σφαλμάτων, πατήστε Κάτω και μετά OK σε καθένα."</string>
-    <string name="setup_home_note">"Επιλέξτε Nuvio Launcher και μετά Ορισμός ως προεπιλογής."</string>
+    <string name="setup_home_note">"Επιλέξτε Nuvio Ultra και μετά Ορισμός ως προεπιλογής."</string>
     <string name="setup_home_body">"Το Android θα σας ζητήσει να επιλέξετε εφαρμογή αρχικής οθόνης."</string>
     <string name="setup_home_title">"Κάντε το Nuvio εφαρμογή αρχικής"</string>
     <string name="setup_notifications_body">"Επιτρέπει στο Nuvio να δείχνει τις ειδοποιήσεις της τηλεόρασης στο καμπανάκι της Αρχικής."</string>
-    <string name="setup_notifications_hint">Ενεργοποιήστε το Nuvio Launcher και πατήστε Πίσω.</string>
+    <string name="setup_notifications_hint">Ενεργοποιήστε το Nuvio Ultra και πατήστε Πίσω.</string>
     <string name="setup_notifications_title">"Εμφάνιση ειδοποιήσεων της τηλεόρασης"</string>
     <string name="setup_override_blocked">"Το Android μπλοκάρει αυτόν τον διακόπτη για εφαρμογές εκτός Play Store και αυτή η τηλεόραση δεν έχει μενού για να το επιτρέψετε."</string>
     <string name="setup_override_body">"Το Google TV ανοίγει πρώτα τη δική του αρχική οθόνη. Η παράκαμψη του κουμπιού Home αφήνει το Nuvio να πάρει τη θέση της."</string>
@@ -517,7 +517,7 @@
     <string name="launcher_settings_ambient_info_weather">"Εμφάνιση μόνο καιρού"</string>
     <string name="launcher_settings_ambient_info_none">"Απόκρυψη και των δύο"</string>
 <string name="setup_scan_heading">Σαρώστε για να ξεκινήσετε</string>
-<string name="setup_scan_body">Θα σας συνδέσουμε στο Nuvio και θα κάνουμε το Nuvio Launcher αρχική οθόνη της συσκευής σας.</string>
+<string name="setup_scan_body">Θα σας συνδέσουμε στο Nuvio και θα κάνουμε το Nuvio Ultra αρχική οθόνη της συσκευής σας.</string>
 <string name="setup_phone_late">Το τηλέφωνο δεν συνδέεται; Επιλέξτε ? για βοήθεια.</string>
 <string name="setup_help_title">Χρειάζεστε βοήθεια;</string>
 <string name="setup_help_open">Δεν μπορείτε να σαρώσετε; Στο ίδιο Wi-Fi, ανοίξτε</string>
@@ -534,7 +534,7 @@
     <string name="ambient_mode_album_all">Όλες οι φωτογραφίες</string>
     <string name="ambient_mode_album_missing">Δεν βρέθηκε</string>
     <string name="side_menu_logo">Λογότυπο</string>
-    <string name="side_menu_logo_desc">"Το λογότυπο του Nuvio Launcher στην κορυφή του πλευρικού μενού, στο χρώμα που επιλέχθηκε για το εικονίδιο της εφαρμογής."</string>
+    <string name="side_menu_logo_desc">"Το λογότυπο του Nuvio Ultra στην κορυφή του πλευρικού μενού, στο χρώμα που επιλέχθηκε για το εικονίδιο της εφαρμογής."</string>
     <string name="launcher_settings_interface_size">Μέγεθος περιβάλλοντος</string>
     <string name="launcher_settings_interface_size_desc">Πόσο μεγάλα είναι όλα στην Αρχική. Με μικρότερο χωράνε περισσότερα στην οθόνη. Τα μεγέθη που ορίσατε για πλακίδια εφαρμογών και αφίσες ισχύουν.</string>
     <string name="launcher_settings_text_size">Μέγεθος κειμένου</string>

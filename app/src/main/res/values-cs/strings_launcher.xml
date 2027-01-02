@@ -139,11 +139,11 @@
     <string name="preflight_ready_title">"Připraveno ke startu"</string>
     <string name="preflight_ready_body">"Naskenujte kód telefonem a ten udělá zbytek."</string>
     <string name="preflight_ready_body_fire">"Naskenujte kód telefonem. Když TV zobrazí žádost o připojení a pak Povolit ladění, stiskněte pokaždé Dolů a pak OK."</string>
-    <string name="setup_home_note">"Vyberte Nuvio Launcher a pak Nastavit jako výchozí."</string>
+    <string name="setup_home_note">"Vyberte Nuvio Ultra a pak Nastavit jako výchozí."</string>
     <string name="setup_home_body">"Android vás požádá o výběr domovské aplikace."</string>
     <string name="setup_home_title">"Nastavte Nuvio jako domovskou aplikaci"</string>
     <string name="setup_notifications_body">"Nuvio pak zobrazí oznámení vaší TV pod zvonkem na domovské stránce."</string>
-    <string name="setup_notifications_hint">Zapněte Nuvio Launcher a stiskněte Zpět.</string>
+    <string name="setup_notifications_hint">Zapněte Nuvio Ultra a stiskněte Zpět.</string>
     <string name="setup_notifications_title">"Zobrazit oznámení TV"</string>
     <string name="setup_override_blocked">"Android tento přepínač blokuje u aplikací, které nejsou z Obchodu Play, a tato TV nemá nabídku, kde by se to dalo povolit."</string>
     <string name="setup_override_body">"Google TV nejdřív otevře vlastní domovskou obrazovku. Převzetí tlačítka Domů ji nahradí Nuviem."</string>
@@ -523,7 +523,7 @@
     <string name="launcher_settings_ambient_info_weather">"Zobrazit jen počasí"</string>
     <string name="launcher_settings_ambient_info_none">"Skrýt obojí"</string>
 <string name="setup_scan_heading">Začněte naskenováním</string>
-<string name="setup_scan_body">Přihlásíme vás k Nuvio a nastavíme Nuvio Launcher jako domovskou obrazovku zařízení.</string>
+<string name="setup_scan_body">Přihlásíme vás k Nuvio a nastavíme Nuvio Ultra jako domovskou obrazovku zařízení.</string>
 <string name="setup_phone_late">Telefon se nepřipojuje? Vyberte ? pro nápovědu.</string>
 <string name="setup_help_title">Potřebujete pomoc?</string>
 <string name="setup_help_open">Nejde naskenovat? Ve stejné síti Wi-Fi otevřete</string>
@@ -540,7 +540,7 @@
     <string name="ambient_mode_album_all">Všechny fotky</string>
     <string name="ambient_mode_album_missing">Nenalezeno</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">"Logo Nuvio Launcher nahoře v boční nabídce, v barvě zvolené pro ikonu aplikace."</string>
+    <string name="side_menu_logo_desc">"Logo Nuvio Ultra nahoře v boční nabídce, v barvě zvolené pro ikonu aplikace."</string>
     <string name="launcher_settings_interface_size">Velikost rozhraní</string>
     <string name="launcher_settings_interface_size_desc">Jak velké je vše na domovské stránce. Menší velikost zobrazí na obrazovce víc. Vaše velikosti dlaždic aplikací a plakátů platí dál.</string>
     <string name="launcher_settings_text_size">Velikost textu</string>

@@ -27,7 +27,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Nuvio Launcher Icons at the top of "Change icon" and of the icon pack setting: downloaded first, then used. */
+/** Nuvio Ultra Icons at the top of "Change icon" and of the icon pack setting: downloaded first, then used. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -112,5 +112,5 @@ class OwnIconPackMenusTest {
         assertEquals(emptyList<String?>(), selected)
     }
 
-    private companion object { const val NAME = "Nuvio Launcher Icons" }
+    private companion object { const val NAME = "Nuvio Ultra Icons" }
 }

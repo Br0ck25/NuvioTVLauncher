@@ -128,11 +128,11 @@
     <string name="preflight_ready_title">"Pronto para decolar"</string>
     <string name="preflight_ready_body">"Escaneie o código com o celular e ele faz o resto."</string>
     <string name="preflight_ready_body_fire">"Escaneie o código com o celular. Quando a TV mostrar uma solicitação de conexão e depois Permitir depuração, pressione Baixo e OK em cada uma."</string>
-    <string name="setup_home_note">"Escolha Nuvio Launcher e depois Definir como padrão."</string>
+    <string name="setup_home_note">"Escolha Nuvio Ultra e depois Definir como padrão."</string>
     <string name="setup_home_body">"O Android vai pedir que você escolha um app de Início."</string>
     <string name="setup_home_title">"Faça do Nuvio seu app de Início"</string>
     <string name="setup_notifications_body">"Permite que o Nuvio mostre as notificações da TV no sino da tela inicial."</string>
-    <string name="setup_notifications_hint">Ative o Nuvio Launcher e pressione Voltar.</string>
+    <string name="setup_notifications_hint">Ative o Nuvio Ultra e pressione Voltar.</string>
     <string name="setup_notifications_title">"Mostrar as notificações da TV"</string>
     <string name="setup_override_blocked">"O Android bloqueia esta opção para apps que não vieram da Play Store, e esta TV não tem um menu para permitir."</string>
     <string name="setup_override_body">"O Google TV abre a própria tela inicial primeiro. A substituição do botão Home permite que o Nuvio assuma."</string>
@@ -520,7 +520,7 @@
     <string name="launcher_settings_ambient_info_weather">"Mostrar só o clima"</string>
     <string name="launcher_settings_ambient_info_none">"Ocultar ambos"</string>
 <string name="setup_scan_heading">Digitalize para começar</string>
-<string name="setup_scan_body">Vamos iniciar a sua sessão no Nuvio e tornar o Nuvio Launcher o ecrã principal do dispositivo.</string>
+<string name="setup_scan_body">Vamos iniciar a sua sessão no Nuvio e tornar o Nuvio Ultra o ecrã principal do dispositivo.</string>
 <string name="setup_phone_late">O telemóvel não liga? Escolha ? para obter ajuda.</string>
 <string name="setup_help_title">Precisa de ajuda?</string>
 <string name="setup_help_open">Não consegue digitalizar? Na mesma rede Wi-Fi, abra</string>
@@ -537,7 +537,7 @@
     <string name="ambient_mode_album_all">Todas as fotos</string>
     <string name="ambient_mode_album_missing">Não encontrado</string>
     <string name="side_menu_logo">Logotipo</string>
-    <string name="side_menu_logo_desc">"O logotipo do Nuvio Launcher no topo do menu lateral, na cor escolhida para o ícone do app."</string>
+    <string name="side_menu_logo_desc">"O logotipo do Nuvio Ultra no topo do menu lateral, na cor escolhida para o ícone do app."</string>
     <string name="launcher_settings_interface_size">Tamanho da interface</string>
     <string name="launcher_settings_interface_size_desc">O tamanho de tudo no Início. Menor cabe mais na tela. Os tamanhos dos blocos de apps e pôsteres continuam valendo.</string>
     <string name="launcher_settings_text_size">Tamanho do texto</string>

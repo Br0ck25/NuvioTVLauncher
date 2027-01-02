@@ -143,11 +143,11 @@
     <string name="preflight_ready_title">"جاهز للانطلاق"</string>
     <string name="preflight_ready_body">"امسح الرمز بهاتفك وسيتولى الباقي."</string>
     <string name="preflight_ready_body_fire">"امسح الرمز بهاتفك. عندما يعرض التلفزيون طلب اتصال ثم السماح بتصحيح الأخطاء، اضغط أسفل ثم OK في كل منهما."</string>
-    <string name="setup_home_note">"اختر Nuvio Launcher ثم التعيين كافتراضي."</string>
+    <string name="setup_home_note">"اختر Nuvio Ultra ثم التعيين كافتراضي."</string>
     <string name="setup_home_body">"سيطلب منك Android اختيار تطبيق الشاشة الرئيسية."</string>
     <string name="setup_home_title">"اجعل Nuvio تطبيق الشاشة الرئيسية"</string>
     <string name="setup_notifications_body">"يتيح لـ Nuvio عرض إشعارات تلفزيونك تحت الجرس في الشاشة الرئيسية."</string>
-    <string name="setup_notifications_hint">شغّل Nuvio Launcher ثم اضغط رجوع.</string>
+    <string name="setup_notifications_hint">شغّل Nuvio Ultra ثم اضغط رجوع.</string>
     <string name="setup_notifications_title">"عرض إشعارات تلفزيونك"</string>
     <string name="setup_override_blocked">"يمنع Android هذا المفتاح للتطبيقات غير المثبّتة من متجر Play، ولا توجد في هذا التلفزيون قائمة للسماح به."</string>
     <string name="setup_override_body">"يفتح Google TV شاشته الرئيسية أولًا. تجاوز زر Home يتيح لـ Nuvio أن يحل محلها."</string>
@@ -529,7 +529,7 @@
     <string name="launcher_settings_ambient_info_weather">"عرض الطقس فقط"</string>
     <string name="launcher_settings_ambient_info_none">"إخفاء كليهما"</string>
 <string name="setup_scan_heading">امسح الرمز للبدء</string>
-<string name="setup_scan_body">سنسجّل دخولك إلى Nuvio ونجعل Nuvio Launcher الشاشة الرئيسية لجهازك.</string>
+<string name="setup_scan_body">سنسجّل دخولك إلى Nuvio ونجعل Nuvio Ultra الشاشة الرئيسية لجهازك.</string>
 <string name="setup_phone_late">الهاتف لا يتصل؟ اختر ? للمساعدة.</string>
 <string name="setup_help_title">هل تحتاج إلى مساعدة؟</string>
 <string name="setup_help_open">لا يمكنك المسح؟ على شبكة Wi-Fi نفسها، افتح</string>
@@ -546,7 +546,7 @@
     <string name="ambient_mode_album_all">كل الصور</string>
     <string name="ambient_mode_album_missing">غير موجود</string>
     <string name="side_menu_logo">الشعار</string>
-    <string name="side_menu_logo_desc">"شعار Nuvio Launcher أعلى القائمة الجانبية، باللون المختار لأيقونة التطبيق."</string>
+    <string name="side_menu_logo_desc">"شعار Nuvio Ultra أعلى القائمة الجانبية، باللون المختار لأيقونة التطبيق."</string>
     <string name="launcher_settings_interface_size">حجم الواجهة</string>
     <string name="launcher_settings_interface_size_desc">حجم كل ما في الرئيسية. الحجم الأصغر يتيح عرض المزيد على الشاشة. تظل أحجام مربعات التطبيقات والملصقات التي اخترتها سارية.</string>
     <string name="launcher_settings_text_size">حجم النص</string>

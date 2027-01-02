@@ -135,11 +135,11 @@
     <string name="preflight_ready_title">"Pasiruošta startui"</string>
     <string name="preflight_ready_body">"Nuskaitykite kodą telefonu, o visa kita jis atliks pats."</string>
     <string name="preflight_ready_body_fire">"Nuskaitykite kodą telefonu. Kai TV parodys prisijungimo užklausą, o paskui leidimą derinti, kaskart paspauskite žemyn, tada OK."</string>
-    <string name="setup_home_note">"Pasirinkite Nuvio Launcher, tada „Nustatyti kaip numatytąją“."</string>
+    <string name="setup_home_note">"Pasirinkite Nuvio Ultra, tada „Nustatyti kaip numatytąją“."</string>
     <string name="setup_home_body">"Android paprašys pasirinkti pradžios programą."</string>
     <string name="setup_home_title">"Padarykite Nuvio pradžios programa"</string>
     <string name="setup_notifications_body">"Leidžia Nuvio rodyti TV pranešimus po varpeliu Pagrindiniame ekrane."</string>
-    <string name="setup_notifications_hint">Įjunkite Nuvio Launcher ir paspauskite „Atgal“.</string>
+    <string name="setup_notifications_hint">Įjunkite Nuvio Ultra ir paspauskite „Atgal“.</string>
     <string name="setup_notifications_title">"Rodyti TV pranešimus"</string>
     <string name="setup_override_blocked">"Android blokuoja šį jungiklį programoms, įdiegtoms ne iš Play Store, o šis TV neturi meniu, kuriame tai būtų galima leisti."</string>
     <string name="setup_override_body">"Google TV pirmiausia atidaro savo pradžios ekraną. Pradžios mygtuko perėmimas leidžia Nuvio jį pakeisti."</string>
@@ -523,7 +523,7 @@
     <string name="launcher_settings_ambient_info_weather">"Rodyti tik orus"</string>
     <string name="launcher_settings_ambient_info_none">"Slėpti abu"</string>
 <string name="setup_scan_heading">Nuskaitykite ir pradėkite</string>
-<string name="setup_scan_body">Prijungsime jus prie „Nuvio“ ir nustatysime „Nuvio Launcher“ kaip įrenginio pradžios ekraną.</string>
+<string name="setup_scan_body">Prijungsime jus prie „Nuvio“ ir nustatysime „Nuvio Ultra“ kaip įrenginio pradžios ekraną.</string>
 <string name="setup_phone_late">Telefonas neprisijungia? Pasirinkite ?, jei reikia pagalbos.</string>
 <string name="setup_help_title">Reikia pagalbos?</string>
 <string name="setup_help_open">Nepavyksta nuskaityti? Tame pačiame „Wi-Fi“ tinkle atidarykite</string>
@@ -540,7 +540,7 @@
     <string name="ambient_mode_album_all">Visos nuotraukos</string>
     <string name="ambient_mode_album_missing">Nerasta</string>
     <string name="side_menu_logo">Logotipas</string>
-    <string name="side_menu_logo_desc">"Nuvio Launcher logotipas šoninio meniu viršuje, programos piktogramai pasirinkta spalva."</string>
+    <string name="side_menu_logo_desc">"Nuvio Ultra logotipas šoninio meniu viršuje, programos piktogramai pasirinkta spalva."</string>
     <string name="launcher_settings_interface_size">Sąsajos dydis</string>
     <string name="launcher_settings_interface_size_desc">Kokio dydžio viskas pradžios ekrane. Mažesnis leidžia sutalpinti daugiau. Programų plytelių ir plakatų dydžiai vis tiek galioja.</string>
     <string name="launcher_settings_text_size">Teksto dydis</string>

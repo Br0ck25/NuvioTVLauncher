@@ -135,11 +135,11 @@
     <string name="preflight_ready_title">"Redo för start"</string>
     <string name="preflight_ready_body">"Skanna koden med telefonen, så gör den resten."</string>
     <string name="preflight_ready_body_fire">"Skanna koden med telefonen. När TV:n visar en anslutningsbegäran och sedan frågar om felsökning trycker du Ner och sedan OK på båda."</string>
-    <string name="setup_home_note">"Välj Nuvio Launcher och sedan Ange som standard."</string>
+    <string name="setup_home_note">"Välj Nuvio Ultra och sedan Ange som standard."</string>
     <string name="setup_home_body">"Android ber dig välja en app för startskärmen."</string>
     <string name="setup_home_title">"Gör Nuvio till din startskärmsapp"</string>
     <string name="setup_notifications_body">"Låter Nuvio visa TV:ns aviseringar under klockan på startskärmen."</string>
-    <string name="setup_notifications_hint">Slå på Nuvio Launcher och tryck på Bakåt.</string>
+    <string name="setup_notifications_hint">Slå på Nuvio Ultra och tryck på Bakåt.</string>
     <string name="setup_notifications_title">"Visa TV:ns aviseringar"</string>
     <string name="setup_override_blocked">"Android spärrar reglaget för appar som inte kommer från Play Butik, och TV:n har ingen meny för att tillåta det."</string>
     <string name="setup_override_body">"Google TV öppnar sin egen startskärm först. Genom att ta över Home-knappen kan Nuvio ta dess plats."</string>
@@ -517,7 +517,7 @@
     <string name="launcher_settings_ambient_info_weather">"Visa bara vädret"</string>
     <string name="launcher_settings_ambient_info_none">"Dölj båda"</string>
 <string name="setup_scan_heading">Skanna för att komma igång</string>
-<string name="setup_scan_body">Vi loggar in dig på Nuvio och gör Nuvio Launcher till enhetens startskärm.</string>
+<string name="setup_scan_body">Vi loggar in dig på Nuvio och gör Nuvio Ultra till enhetens startskärm.</string>
 <string name="setup_phone_late">Ansluter inte mobilen? Välj ? för hjälp.</string>
 <string name="setup_help_title">Behöver du hjälp?</string>
 <string name="setup_help_open">Går det inte att skanna? Öppna på samma wifi</string>
@@ -534,7 +534,7 @@
     <string name="ambient_mode_album_all">Alla foton</string>
     <string name="ambient_mode_album_missing">Hittades inte</string>
     <string name="side_menu_logo">Logotyp</string>
-    <string name="side_menu_logo_desc">"Nuvio Launcher-logotypen överst i sidomenyn, i färgen som valts för appikonen."</string>
+    <string name="side_menu_logo_desc">"Nuvio Ultra-logotypen överst i sidomenyn, i färgen som valts för appikonen."</string>
     <string name="launcher_settings_interface_size">Gränssnittsstorlek</string>
     <string name="launcher_settings_interface_size_desc">Hur stort allt på Hem är. Mindre ger plats för mer på skärmen. Dina storlekar för apprutor och affischer gäller fortfarande.</string>
     <string name="launcher_settings_text_size">Textstorlek</string>

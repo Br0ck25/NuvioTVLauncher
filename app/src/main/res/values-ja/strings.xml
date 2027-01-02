@@ -448,7 +448,7 @@
     <string name="about_licenses_attributions">ライセンス &amp; 帰属</string>
     <string name="about_licenses_attributions_subtitle">データソース、謝辞、Androidライセンス</string>
     <string name="licenses_attributions_title">ライセンス &amp; 帰属</string>
-    <string name="licenses_attributions_subtitle">Nuvio Launcherが使用するデータプロバイダー、サービス、Android再生ライセンス</string>
+    <string name="licenses_attributions_subtitle">Nuvio Ultraが使用するデータプロバイダー、サービス、Android再生ライセンス</string>
     <string name="licenses_attributions_section_app">アプリライセンス</string>
     <string name="licenses_attributions_section_data">データ &amp; サービス</string>
     <string name="licenses_attributions_section_playback">Android再生ライセンス</string>
@@ -2450,7 +2450,7 @@
     <string name="cd_emoji_option">絵文字 %1$s</string>
     <string name="cd_trailer_controls">予告編コントロール</string>
     <string name="cd_seek_bar">シークバー</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Ultra</string>
     <string name="cd_trakt_logo">Traktロゴ</string>
     <string name="cd_trakt_qr">Trakt認証QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -2792,7 +2792,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">REMUX/HDRなし</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Nuvio Launcherの内蔵プレーヤーを使用</string>
+    <string name="playback_player_internal_desc">Nuvio Ultraの内蔵プレーヤーを使用</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$dシード · %2$dピア</string>
@@ -3301,9 +3301,9 @@
         <item quantity="one">%d クリップ</item>
         <item quantity="other">%d クリップ</item>
     </plurals>
-    <string name="appearance_app_icon_launcher_colour">"「LAUNCHER」をアイコンの色に合わせる"</string>
-    <string name="appearance_app_icon_launcher_colour_on">"オン: 起動アニメーションの「LAUNCHER」の文字がアイコンの色になります"</string>
-    <string name="appearance_app_icon_launcher_colour_off">"オフ: 起動アニメーションの「LAUNCHER」の文字は白です"</string>
+    <string name="appearance_app_icon_launcher_colour">"「ULTRA」をアイコンの色に合わせる"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"オン: 起動アニメーションの「ULTRA」の文字がアイコンの色になります"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"オフ: 起動アニメーションの「ULTRA」の文字は白です"</string>
     <string name="search_placeholder_live">"チャンネルや番組を検索"</string>
     <string name="search_placeholder_on_demand">"On Demand を検索"</string>
     <string name="search_placeholder_live_on_demand">"チャンネル、番組、On Demand を検索"</string>
