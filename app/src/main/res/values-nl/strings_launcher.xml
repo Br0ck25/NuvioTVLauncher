@@ -654,4 +654,6 @@
     <string name="home_problem_setup_body">"De eigen launcher van je tv staat uit en het installatiescherm van Google heeft zijn plek op de Home-knop ingenomen. Zet dat ook uit, dan opent Home Nuvio."</string>
     <string name="button_mapper_previous_channel">"Vorige zender"</string>
     <string name="button_mapper_previous_channel_sub">"Ga terug naar de zender die je hiervoor keek. Buiten Live TV opent dit de laatst bekeken zender"</string>
+    <string name="search_placeholder_sports">Wedstrijden, teams en competities zoeken</string>
+    <string name="search_start_subtitle_sports">Typ een team, een competitie of een wedstrijd</string>
 </resources>

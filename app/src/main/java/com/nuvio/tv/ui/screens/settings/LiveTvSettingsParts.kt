@@ -267,6 +267,7 @@ internal fun streamsPositionLabel(context: Context, v: String): String = when (v
 
 private fun searchSectionLabel(context: Context, kind: String): String = when (kind) {
     "live" -> context.getString(R.string.iptv_settings_live_tv_channels)
+    "sports" -> context.getString(R.string.remote_screen_sports)
     "ondemand" -> context.getString(R.string.iptv_settings_on_demand_your_provider)
     else -> context.getString(R.string.iptv_settings_nuvio_catalogs_addons)
 }

@@ -706,21 +706,22 @@ private fun ChannelQuickMenu(channel: LiveChannel, viewModel: LiveTvViewModel, p
 }
 
 
-/** What a search shows: Live TV, Nuvio's movies and series, your provider's On Demand, nuTube, Music. */
+/** What a search shows: Live TV, games from Sports, Nuvio's movies and series, your provider's On Demand, nuTube, Music. */
 data class SearchScope(
     val live: Boolean,
     val catalog: Boolean,
     val onDemand: Boolean,
-    /** The order the result sections appear in: "live", "ondemand" and "catalog". */
+    /** The order the result sections appear in: [SEARCH_SECTIONS]. */
     val order: List<String> = SEARCH_SECTIONS,
     /** nuTube and Music, whose rows come after those. */
     val nuTube: Boolean = false,
-    val music: Boolean = false
+    val music: Boolean = false,
+    val sports: Boolean = false
 )
 
 /** This search shows [section] ("nutube" or "music") and nothing else. */
 internal fun SearchScope.only(section: String): Boolean =
-    !live && !catalog && !onDemand && nuTube == (section == "nutube") && music == (section == "music")
+    !live && !catalog && !onDemand && !sports && nuTube == (section == "nutube") && music == (section == "music")
 
 /** Without nuTube when it is taken off the side menu. Music is searched either way. */
 internal fun SearchScope.onMenu(s: com.nuvio.tv.livetv.model.LiveTvSettings): SearchScope {
@@ -730,12 +731,13 @@ internal fun SearchScope.onMenu(s: com.nuvio.tv.livetv.model.LiveTvSettings): Se
 }
 
 /** Nuvio's search sections, in their default order. */
-val SEARCH_SECTIONS = listOf("live", "ondemand", "catalog")
+val SEARCH_SECTIONS = listOf("live", "sports", "ondemand", "catalog")
 
-/** A saved search order, with anything missing put back at the end (in the default order). */
+/** A saved search order, with anything missing put back at the end (in the default order); Sports, newer than the rest, after Live TV. */
 fun parseSearchOrder(raw: String?): List<String> {
     val saved = raw.orEmpty().split(',').map { it.trim() }.filter { it in SEARCH_SECTIONS }.distinct()
-    return saved + SEARCH_SECTIONS.filter { it !in saved }
+    val whole = saved + SEARCH_SECTIONS.filter { it !in saved && it != "sports" }
+    return if ("sports" in whole) whole else whole.flatMap { if (it == "live") listOf(it, "sports") else listOf(it) }
 }
 
 /**

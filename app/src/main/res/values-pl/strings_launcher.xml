@@ -660,4 +660,6 @@
     <string name="home_problem_setup_body">"Własny launcher telewizora jest wyłączony, a jego miejsce na przycisku Home zajął ekran konfiguracji Google. Wyłącz go także, a Home otworzy Nuvio."</string>
     <string name="button_mapper_previous_channel">"Poprzedni kanał"</string>
     <string name="button_mapper_previous_channel_sub">"Wróć do kanału oglądanego wcześniej. Poza telewizją na żywo otwiera ostatnio oglądany kanał"</string>
+    <string name="search_placeholder_sports">Szukaj meczów, drużyn i lig</string>
+    <string name="search_start_subtitle_sports">Wpisz drużynę, ligę lub mecz</string>
 </resources>

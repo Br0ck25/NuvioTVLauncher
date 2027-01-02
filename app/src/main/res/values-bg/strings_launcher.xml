@@ -654,4 +654,6 @@
     <string name="home_problem_setup_body">"Стартерът на телевизора е изключен и екранът за настройка на Google е заел мястото му на бутона „Начало“. Изключете и него и „Начало“ ще отваря Nuvio."</string>
     <string name="button_mapper_previous_channel">"Предишен канал"</string>
     <string name="button_mapper_previous_channel_sub">"Връща към канала, който гледахте преди това. Извън телевизията на живо отваря последния гледан канал"</string>
+    <string name="search_placeholder_sports">Търсене на мачове, отбори и лиги</string>
+    <string name="search_start_subtitle_sports">Въведете отбор, лига или мач</string>
 </resources>

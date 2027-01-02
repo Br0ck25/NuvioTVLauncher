@@ -290,17 +290,7 @@ internal fun MuiSportsScreen(
         if (vm.repo.tableSupport(id) == null) delay(1_500)
         leagueHasTable = runCatching { vm.repo.checkTable(id) }.getOrDefault(false)
     }
-    // A game opened from another page (the Calendar, a reminder): its drawer opens straight away.
     var origin by remember { mutableStateOf<SportsLaunch.Origin?>(null) }
-    LaunchedEffect(known, events) {
-        // Only take the open request once the game is actually loaded: taking it first
-        // would lose it while the list is still empty and the drawer would never open.
-        val id = SportsLaunch.peekOpenEvent() ?: return@LaunchedEffect
-        val found = known.firstOrNull { it.id == id } ?: events.firstOrNull { it.id == id } ?: return@LaunchedEffect
-        SportsLaunch.takeOpenEvent()
-        origin = SportsLaunch.takeOpenFrom()
-        drawer = found
-    }
     // Back from a replay or highlight: its game page again (once the game is loaded), highlight on that replay.
     var replayReopened by remember { mutableStateOf(returnReplay == null) }
     LaunchedEffect(known, events) {
@@ -340,6 +330,16 @@ internal fun MuiSportsScreen(
     fun openGame(ev: SportsEvent) {
         if (settings.gameAutoplay != com.nuvio.tv.livetv.sports.SportsAutoplayMode.OFF && ev.state == GameState.LIVE) autoplayGame = ev
         else drawer = ev
+    }
+    // A game opened from another page (the Calendar, a reminder): its drawer opens straight away.
+    LaunchedEffect(known, events) {
+        // Only take the open request once the game is actually loaded: taking it first
+        // would lose it while the list is still empty and the drawer would never open.
+        val id = SportsLaunch.peekOpenEvent() ?: return@LaunchedEffect
+        val found = known.firstOrNull { it.id == id } ?: events.firstOrNull { it.id == id } ?: return@LaunchedEffect
+        SportsLaunch.takeOpenEvent()
+        origin = SportsLaunch.takeOpenFrom()
+        if (SportsLaunch.takeOpenPlays()) openGame(found) else drawer = found
     }
     val autoplayLifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current
     DisposableEffect(autoplayLifecycle) {

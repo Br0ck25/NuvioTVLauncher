@@ -660,4 +660,6 @@
     <string name="home_problem_setup_body">"TV paleidiklis išjungtas, o jo vietą ant pradžios mygtuko užėmė „Google“ sąrankos ekranas. Išjunkite ir jį, tada pradžios mygtukas atidarys Nuvio."</string>
     <string name="button_mapper_previous_channel">"Ankstesnis kanalas"</string>
     <string name="button_mapper_previous_channel_sub">"Grįžti į prieš tai žiūrėtą kanalą. Ne tiesioginėje TV atidaromas paskutinis žiūrėtas kanalas"</string>
+    <string name="search_placeholder_sports">Ieškoti rungtynių, komandų ir lygų</string>
+    <string name="search_start_subtitle_sports">Įveskite komandą, lygą arba rungtynes</string>
 </resources>

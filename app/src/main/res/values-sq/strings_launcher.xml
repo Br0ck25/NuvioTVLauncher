@@ -654,4 +654,6 @@
     <string name="home_problem_setup_body">"Launcher-i i televizorit është i çaktivizuar dhe ekrani i konfigurimit i Google ka zënë vendin e tij te butoni Home. Çaktivizoje edhe atë, dhe Home do të hapë Nuvio."</string>
     <string name="button_mapper_previous_channel">"Kanali i mëparshëm"</string>
     <string name="button_mapper_previous_channel_sub">"Kthehu te kanali që shikove më parë. Jashtë TV-së drejtpërdrejt, hap kanalin e fundit që shikove"</string>
+    <string name="search_placeholder_sports">Kërko ndeshje, skuadra dhe liga</string>
+    <string name="search_start_subtitle_sports">Shkruaj një skuadër, një ligë ose një ndeshje</string>
 </resources>

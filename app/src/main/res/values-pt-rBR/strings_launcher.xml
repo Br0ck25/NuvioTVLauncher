@@ -665,4 +665,6 @@
         <item quantity="one">%d estação</item>
         <item quantity="other">%d estações</item>
     </plurals>
+    <string name="search_placeholder_sports">Buscar jogos, times e ligas</string>
+    <string name="search_start_subtitle_sports">Digite um time, uma liga ou um confronto</string>
 </resources>

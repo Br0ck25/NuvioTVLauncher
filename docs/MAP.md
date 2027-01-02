@@ -1344,7 +1344,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/search
 
-- `SearchAppRows.kt`: AppSearchResults, MusicSearchRow, rememberNuTubeSearch(), rememberMusicSearch(), musicRows(), NuTubeSearchRows(), MusicSearchRows()
+- `SearchAppRows.kt`: AppSearchResults, MusicSearchRow, rememberNuTubeSearch(), rememberMusicSearch(), musicRows(), NuTubeSearchRows(), MusicSearchRows(), searchRowFocus()
 - `SearchInputField.kt`: SearchInputField(), SEARCH_EDGE
 - `SearchRecent.kt`: RecentSearchesSection()
 
@@ -2119,6 +2119,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileUprightArrowTest.kt`: MobileUprightArrowTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `OpensRemoteTest.kt`: OpensRemoteTest
+- `PhoneAboutPagesTest.kt`: PhoneAboutPagesTest
 - `PhoneCleanUpsTest.kt`: PhoneCleanUpsTest
 - `PhoneHomeRowsTest.kt`: PhoneHomeRowsTest
 - `PhoneLiveTurnTest.kt`: PhoneLiveTurnTest
@@ -4187,7 +4188,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsGuideTitleExclusions.kt`: SportsGuideTitleExclusions
 - `SportsGuideWords.kt`: SportsGuideWords
 - `SportsHighlights.kt`: SportsHighlights
-- `SportsHost.kt`: SportsEntryPoint, openLiveTvFullscreen(), SportsHost(), SportsScoreTag(), SportsCornerCard(), rememberLiveGameOn(), SportsPosterCard()
+- `SportsHost.kt`: SportsEntryPoint, openSportsGame(), openLiveTvFullscreen(), SportsHost(), SportsScoreTag(), SportsCornerCard(), rememberLiveGameOn(), SportsPosterCard()
 - `SportsHubPanel.kt`: LeagueChip(), NextMatchDayNote(), HubIdlePanel(), GameTablePanel()
 - `SportsLeagueLogoResolver.kt`: LeagueLogoResolver
 - `SportsLeagueLogos.kt`: SportsLeagueLogos

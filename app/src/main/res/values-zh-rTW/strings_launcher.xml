@@ -651,4 +651,6 @@
     <string name="home_problem_setup_body">"電視內建的啟動器已關閉，Google 的設定畫面佔用了主畫面鍵。把它也關閉後，主畫面鍵就會開啟 Nuvio。"</string>
     <string name="button_mapper_previous_channel">"上一個頻道"</string>
     <string name="button_mapper_previous_channel_sub">"切回先前觀看的頻道。不在直播電視時，開啟上次觀看的頻道"</string>
+    <string name="search_placeholder_sports">搜尋比賽、球隊和聯賽</string>
+    <string name="search_start_subtitle_sports">輸入球隊、聯賽或對戰組合</string>
 </resources>

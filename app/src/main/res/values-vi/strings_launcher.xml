@@ -651,4 +651,6 @@
     <string name="home_problem_setup_body">"Trình khởi chạy của TV đã tắt và màn hình thiết lập của Google đã chiếm chỗ trên nút Home. Hãy tắt cả màn hình đó, nút Home sẽ mở Nuvio."</string>
     <string name="button_mapper_previous_channel">"Kênh trước"</string>
     <string name="button_mapper_previous_channel_sub">"Quay lại kênh bạn đã xem trước đó. Ngoài Truyền hình trực tiếp, mở kênh bạn xem gần nhất"</string>
+    <string name="search_placeholder_sports">Tìm trận đấu, đội và giải đấu</string>
+    <string name="search_start_subtitle_sports">Nhập tên đội, giải đấu hoặc cặp đấu</string>
 </resources>

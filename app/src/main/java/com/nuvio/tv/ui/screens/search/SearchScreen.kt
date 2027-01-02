@@ -110,6 +110,8 @@ fun SearchScreen(
     onOpenNuTube: (com.nuvio.tv.youtube.YtItem) -> Unit = {},
     onOpenMusic: () -> Unit = {},
     onAskDiscover: (String) -> Unit = {},
+    /** A game: what OK does on the Sports page when [play], else its own page. */
+    onOpenGame: (id: String, play: Boolean) -> Unit = { _, _ -> },
     askAccess: AskAccessViewModel = hiltViewModel(),
     // Your provider's On Demand titles (the On Demand row).
     onOpenOnDemand: (itemId: String, itemType: String, addonBaseUrl: String?, onDemandUid: String) -> Unit = { _, _, _, _ -> },
@@ -329,7 +331,9 @@ fun SearchScreen(
     val nuTubeFocusRequester = remember { FocusRequester() }
     val musicResults = rememberMusicSearch(trimmedSubmittedQuery, searchScope.music, everyKind = searchScope.only("music"))
     val musicFocusRequester = remember { FocusRequester() }
-    val hasForkResults = hasLiveTvResults || hasOnDemandResults || nuTubeResults.rows.isNotEmpty() || musicResults.rows.isNotEmpty()
+    val sportsResults = rememberSportsSearch(trimmedSubmittedQuery, searchScope.sports)
+    val sportsFocusRequester = remember { FocusRequester() }
+    val hasForkResults = hasLiveTvResults || sportsResults.rows.isNotEmpty() || hasOnDemandResults || nuTubeResults.rows.isNotEmpty() || musicResults.rows.isNotEmpty()
     // Live TV fork: a search that leaves out movies & series (opened from the guide or On Demand,
     // as set in Live TV settings) reads as what it searches, not as Nuvio's movie search: its own
     // wording, no Discover, no recent movie searches, and the addons aren't searched at all.
@@ -339,6 +343,7 @@ fun SearchScreen(
         searchScope.catalog -> stringResource(R.string.search_placeholder)
         searchScope.nuTube -> stringResource(R.string.search_placeholder_nutube)
         searchScope.music -> stringResource(R.string.search_placeholder_music)
+        searchScope.sports -> stringResource(R.string.search_placeholder_sports)
         searchScope.live && searchScope.onDemand -> stringResource(R.string.search_placeholder_live_on_demand)
         searchScope.live -> stringResource(R.string.search_placeholder_live)
         else -> stringResource(R.string.search_placeholder_on_demand)
@@ -347,11 +352,12 @@ fun SearchScreen(
         searchScope.catalog -> null
         searchScope.nuTube -> stringResource(R.string.search_start_subtitle_nutube)
         searchScope.music -> stringResource(R.string.search_start_subtitle_music)
+        searchScope.sports -> stringResource(R.string.search_start_subtitle_sports)
         searchScope.live -> stringResource(R.string.search_start_subtitle_live)
         else -> stringResource(R.string.search_start_subtitle_on_demand)
     }
     val noResultsTitle = when {
-        searchScope.catalog || searchScope.nuTube || searchScope.music -> stringResource(R.string.search_no_results_title)
+        searchScope.catalog || searchScope.nuTube || searchScope.music || searchScope.sports -> stringResource(R.string.search_no_results_title)
         searchScope.live && searchScope.onDemand -> stringResource(R.string.search_no_results_live_on_demand)
         searchScope.live -> stringResource(R.string.search_no_results_live)
         else -> stringResource(R.string.search_no_results_on_demand)
@@ -413,6 +419,7 @@ fun SearchScreen(
     val presentSections = sectionOrder.filter { kind ->
         when (kind) {
             "live" -> hasLiveTvResults
+            "sports" -> sportsResults.rows.isNotEmpty()
             "ondemand" -> hasOnDemandResults
             "nutube" -> nuTubeResults.rows.isNotEmpty()
             "music" -> musicResults.rows.isNotEmpty()
@@ -421,6 +428,7 @@ fun SearchScreen(
     }
     fun sectionEntry(kind: String): FocusRequester? = when (kind) {
         "live" -> liveTvRowFocusRequester
+        "sports" -> sportsFocusRequester
         "ondemand" -> onDemandRowFocusRequester
         "nutube" -> nuTubeFocusRequester
         "music" -> musicFocusRequester
@@ -779,6 +787,15 @@ fun SearchScreen(
                             )
                         }
                     }
+                    "sports" -> if (sportsResults.rows.isNotEmpty()) {
+                        item(key = "sports_results") {
+                            SportsSearchRow(
+                                sportsResults.rows, sportsFocusRequester, sectionUp("sports"), posterCardStyle,
+                                use24h = muiSearch?.settings?.use24HourClock == true,
+                                onOpen = { onOpenGame(it, true) }, onInfo = { onOpenGame(it, false) }
+                            )
+                        }
+                    }
                     "ondemand" -> if (hasOnDemandResults) {
                         item(key = "on_demand_results") {
                             com.nuvio.tv.livetv.ondemand.OnDemandSearchRow(
@@ -908,7 +925,7 @@ fun SearchScreen(
                 // say so, instead of "no results" until its row turns up.
                 (!searchScope.catalog || (!uiState.isSearching && !hasPendingUnsubmittedQuery)) &&
                     visibleCatalogRows.isEmpty() &&
-                    !hasForkResults && (onDemandResults.searching || nuTubeResults.searching || musicResults.searching) -> {
+                    !hasForkResults && (sportsResults.searching || onDemandResults.searching || nuTubeResults.searching || musicResults.searching) -> {
                     item {
                         EmptyScreenState(
                             title = stringResource(R.string.search_still_searching),

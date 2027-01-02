@@ -487,14 +487,7 @@ private fun PlaybackNavHost(
                     openGuide = { openLiveTv() },
                     openGame = { id ->
                         // Back on the game comes back to Home.
-                        com.nuvio.tv.livetv.sports.SportsLaunch.openEvent(
-                            id, com.nuvio.tv.livetv.sports.SportsLaunch.Origin(Screen.Home.route, "Home")
-                        )
-                        navController.navigate(Screen.Sports.route) {
-                            popUpTo(navController.graph.startDestinationId) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
+                        com.nuvio.tv.livetv.sports.openSportsGame(navController, id, com.nuvio.tv.livetv.sports.SportsLaunch.Origin(Screen.Home.route, "Home"))
                     }
                 )
             ) {
@@ -691,6 +684,9 @@ private fun PlaybackNavHost(
                     }
                 },
                 onOpenMusic = { navController.navigate(Screen.Music.route) { launchSingleTop = true } },
+                onOpenGame = { id, play ->
+                    com.nuvio.tv.livetv.sports.openSportsGame(navController, id, com.nuvio.tv.livetv.sports.SportsLaunch.Origin(Screen.Search.route, "Search"), play)
+                },
                 // The On Demand row (your provider's own titles).
                 onOpenOnDemand = { itemId, itemType, addonBaseUrl, onDemandUid ->
                     navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
@@ -836,14 +832,7 @@ private fun PlaybackNavHost(
                         navController.navigate(Screen.SportsMultiview.route) { launchSingleTop = true }
                     },
                     onOpenSportsGame = { id ->
-                        com.nuvio.tv.livetv.sports.SportsLaunch.openEvent(
-                            id, com.nuvio.tv.livetv.sports.SportsLaunch.Origin(com.nuvio.tv.livetv.sports.SportsLaunch.LIVE_FULLSCREEN, "Live TV")
-                        )
-                        navController.navigate(Screen.Sports.route) {
-                            popUpTo(navController.graph.startDestinationId) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
+                        com.nuvio.tv.livetv.sports.openSportsGame(navController, id, com.nuvio.tv.livetv.sports.SportsLaunch.Origin(com.nuvio.tv.livetv.sports.SportsLaunch.LIVE_FULLSCREEN, "Live TV"))
                     },
                     onFindInNuvio = { navController.navigate(Screen.Search.route) { launchSingleTop = true } },
                     onOpenNuvioTitle = { t ->
@@ -906,14 +895,7 @@ private fun PlaybackNavHost(
                 // Full screen, the Games list: the game you're watching on its Sports page (the
                 // picture carries on in the page's window); Back there goes back to full screen.
                 onOpenSportsGame = { id ->
-                    com.nuvio.tv.livetv.sports.SportsLaunch.openEvent(
-                        id, com.nuvio.tv.livetv.sports.SportsLaunch.Origin(com.nuvio.tv.livetv.sports.SportsLaunch.LIVE_FULLSCREEN, "Live TV")
-                    )
-                    navController.navigate(Screen.Sports.route) {
-                        popUpTo(navController.graph.startDestinationId) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
+                    com.nuvio.tv.livetv.sports.openSportsGame(navController, id, com.nuvio.tv.livetv.sports.SportsLaunch.Origin(com.nuvio.tv.livetv.sports.SportsLaunch.LIVE_FULLSCREEN, "Live TV"))
                 },
                 // A recording played full screen: Back goes to the screen it was picked on.
                 onReturnTo = { route ->
@@ -1004,16 +986,9 @@ private fun PlaybackNavHost(
                 onOpenGame = { id ->
                     // Back on the game comes back here (the Calendar, where you were), not to the
                     // Sports hub.
-                    com.nuvio.tv.livetv.sports.SportsLaunch.openEvent(
-                        id, com.nuvio.tv.livetv.sports.SportsLaunch.Origin(Screen.Calendar.route, "Calendar")
-                    )
                     // Like picking Sports in the menu: the Calendar keeps its own place, and picking
                     // Calendar in the menu afterwards opens the Calendar (not Sports again).
-                    navController.navigate(Screen.Sports.route) {
-                        popUpTo(navController.graph.startDestinationId) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
+                    com.nuvio.tv.livetv.sports.openSportsGame(navController, id, com.nuvio.tv.livetv.sports.SportsLaunch.Origin(Screen.Calendar.route, "Calendar"))
                 }
             )
         }

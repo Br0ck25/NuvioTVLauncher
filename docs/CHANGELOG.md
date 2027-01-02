@@ -30,6 +30,11 @@ Everything since 1.3.0-beta.4.
 - nuTube: a video starts as soon as one second of it has loaded.
 - Phones: Licenses & Attribution and the supporters page under About fill the width of the screen. They were squeezed into two narrow columns.
 - Licenses & Attribution names every project whose code is part of the app, and says what Music and nuTube are built on.
+- TVs: Picture-in-Picture for movies, shows, recordings and the channels you make in Discover, with a button in the player. It plays on in the small window while you look for something else. (Asked for by goodfella333.)
+- Search: games from Sports have their own row. Type a team, a league or a matchup, such as BYU Georgia. It has its own place in Search Results Order and its own filter. (GitHub issue 159.)
+- Phones: List Channels in Live TV settings shows how many lists a channel has under its name, so a long name is no longer split in the middle of a word.
+- Updates: with Optimize Updates During Install on, Android 12 and newer no longer ask again after you press Install, where Android allows that. The setting now says that Android may still ask you to confirm.
+- Music: signing in to Last.fm works again. Scan a code with your phone and allow it on Last.fm's page; the phone app opens the page itself.
 
 ## 1.3.0-beta.4
 

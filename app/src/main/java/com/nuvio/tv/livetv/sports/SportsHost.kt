@@ -61,6 +61,16 @@ interface SportsEntryPoint {
     fun sportsLivePrefs(): com.nuvio.tv.livetv.data.LiveTvPreferences
 }
 
+/** Opens the game [id] on the Sports page, like picking Sports in the menu; Back on it goes to [from], which keeps its place. [play]: see [SportsLaunch.openEvent]. */
+fun openSportsGame(navController: NavController, id: String, from: SportsLaunch.Origin, play: Boolean = false) {
+    SportsLaunch.openEvent(id, from, play)
+    navController.navigate(Screen.Sports.route) {
+        popUpTo(navController.graph.startDestinationId) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
 /** Opens Live TV full screen on whatever it's now playing (or about to replay). */
 fun openLiveTvFullscreen(navController: NavController) {
     if (com.nuvio.tv.mobile.PlayOnTv.hasChannel) return

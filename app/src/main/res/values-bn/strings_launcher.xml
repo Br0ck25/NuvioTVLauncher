@@ -654,4 +654,6 @@
     <string name="home_problem_setup_body">"আপনার টিভির নিজের লঞ্চার বন্ধ, আর হোম বোতামে তার জায়গা নিয়েছে Google-এর সেটআপ স্ক্রিন। সেটিও বন্ধ করুন, তাহলে হোমে Nuvio খুলবে।"</string>
     <string name="button_mapper_previous_channel">"আগের চ্যানেল"</string>
     <string name="button_mapper_previous_channel_sub">"আগে দেখা চ্যানেলে ফিরে যান। লাইভ টিভির বাইরে, শেষ দেখা চ্যানেলটি খোলে"</string>
+    <string name="search_placeholder_sports">খেলা, দল ও লিগ খুঁজুন</string>
+    <string name="search_start_subtitle_sports">কোনো দল, লিগ বা ম্যাচের নাম লিখুন</string>
 </resources>

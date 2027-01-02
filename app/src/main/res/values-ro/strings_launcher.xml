@@ -657,4 +657,6 @@
     <string name="home_problem_setup_body">"Lansatorul TV-ului este oprit, iar ecranul de configurare Google i-a luat locul pe butonul Home. Oprește-l și pe acesta, iar Home va deschide Nuvio."</string>
     <string name="button_mapper_previous_channel">"Canalul anterior"</string>
     <string name="button_mapper_previous_channel_sub">"Revine la canalul urmărit înainte. În afara secțiunii TV în direct, deschide ultimul canal urmărit"</string>
+    <string name="search_placeholder_sports">Caută meciuri, echipe și ligi</string>
+    <string name="search_start_subtitle_sports">Scrie o echipă, o ligă sau un meci</string>
 </resources>

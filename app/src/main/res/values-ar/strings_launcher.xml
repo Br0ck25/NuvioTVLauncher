@@ -666,4 +666,6 @@
     <string name="home_problem_setup_body">"لانشر التلفزيون الأصلي متوقف، وحلّت شاشة الإعداد من Google محله على زر Home. أوقفها أيضًا ليفتح زر Home تطبيق Nuvio."</string>
     <string name="button_mapper_previous_channel">"القناة السابقة"</string>
     <string name="button_mapper_previous_channel_sub">"العودة إلى القناة التي شاهدتها قبلها. خارج البث المباشر، فتح آخر قناة شاهدتها"</string>
+    <string name="search_placeholder_sports">ابحث عن المباريات والفرق والدوريات</string>
+    <string name="search_start_subtitle_sports">اكتب اسم فريق أو دوري أو مباراة</string>
 </resources>

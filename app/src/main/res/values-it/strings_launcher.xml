@@ -657,4 +657,6 @@
     <string name="home_problem_setup_body">"Il launcher originale della TV è disattivato e la schermata di configurazione di Google ha preso il suo posto sul tasto Home. Disattiva anche quella e Home aprirà Nuvio."</string>
     <string name="button_mapper_previous_channel">"Canale precedente"</string>
     <string name="button_mapper_previous_channel_sub">"Torna al canale che guardavi prima. Fuori dalla TV in diretta, apre l'ultimo canale guardato"</string>
+    <string name="search_placeholder_sports">Cerca partite, squadre e campionati</string>
+    <string name="search_start_subtitle_sports">Scrivi una squadra, un campionato o una partita</string>
 </resources>

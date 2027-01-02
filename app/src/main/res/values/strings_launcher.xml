@@ -807,4 +807,6 @@
     <string name="radio_stations">Radio Stations</string>
     <string name="button_mapper_previous_channel">"Previous Channel"</string>
     <string name="button_mapper_previous_channel_sub">"Switch back to the channel you watched before. Outside Live TV, open the last channel you watched"</string>
+    <string name="search_placeholder_sports">Search games, teams, and leagues</string>
+    <string name="search_start_subtitle_sports">Type a team, a league, or a matchup</string>
 </resources>

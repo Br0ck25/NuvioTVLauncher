@@ -660,4 +660,6 @@
     <string name="home_problem_setup_body">"Vlastní launcher TV je vypnutý a jeho místo na tlačítku Domů zabrala obrazovka nastavení Google. Vypněte i ji a Domů bude otevírat Nuvio."</string>
     <string name="button_mapper_previous_channel">"Předchozí kanál"</string>
     <string name="button_mapper_previous_channel_sub">"Vrátí se na kanál, který jste sledovali předtím. Mimo živou TV otevře naposledy sledovaný kanál"</string>
+    <string name="search_placeholder_sports">Hledat zápasy, týmy a ligy</string>
+    <string name="search_start_subtitle_sports">Zadejte tým, ligu nebo zápas</string>
 </resources>

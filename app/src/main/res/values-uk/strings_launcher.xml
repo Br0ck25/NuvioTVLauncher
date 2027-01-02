@@ -660,4 +660,6 @@
     <string name="home_problem_setup_body">"Лаунчер телевізора вимкнено, і його місце на кнопці «Додому» зайняв екран налаштування Google. Вимкніть і його, і «Додому» відкриватиме Nuvio."</string>
     <string name="button_mapper_previous_channel">"Попередній канал"</string>
     <string name="button_mapper_previous_channel_sub">"Повернутися на канал, який ви дивилися перед цим. Поза прямим ефіром відкриває останній переглянутий канал"</string>
+    <string name="search_placeholder_sports">Пошук матчів, команд і ліг</string>
+    <string name="search_start_subtitle_sports">Введіть команду, лігу або матч</string>
 </resources>

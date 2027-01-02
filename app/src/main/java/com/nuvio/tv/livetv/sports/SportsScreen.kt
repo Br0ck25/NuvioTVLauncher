@@ -105,8 +105,10 @@ object SportsLaunch {
     /** An [Origin] route meaning "Live TV, full screen" (a game opened from the player's Games list). */
     const val LIVE_FULLSCREEN = "livetv_fullscreen"
     @Volatile private var openFrom: Origin? = null
-    /** Open a game. [from]: the page it was opened from; Back on the game goes back there. */
-    fun openEvent(id: String, from: Origin? = null) { openEvent = id; openFrom = from }
+    @Volatile private var openPlays = false
+    /** Open a game. [from]: the page it was opened from; Back on the game goes back there. [play]: as OK on its card does, with Game Autoplay. */
+    fun openEvent(id: String, from: Origin? = null, play: Boolean = false) { openEvent = id; openFrom = from; openPlays = play }
+    fun takeOpenPlays(): Boolean = openPlays.also { openPlays = false }
     fun takeOpenEvent(): String? = openEvent.also { openEvent = null }
     /** The pending game to open, without clearing it: the Sports page only takes it once the game is loaded. */
     fun peekOpenEvent(): String? = openEvent

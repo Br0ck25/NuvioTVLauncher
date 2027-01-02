@@ -651,4 +651,6 @@
     <string name="home_problem_setup_body">"テレビ標準のランチャーがオフになっていて、代わりにGoogleのセットアップ画面がHomeボタンに割り当てられています。それもオフにすると、HomeでNuvioが開きます。"</string>
     <string name="button_mapper_previous_channel">"前のチャンネル"</string>
     <string name="button_mapper_previous_channel_sub">"直前に見ていたチャンネルに戻ります。ライブTV以外では、最後に見たチャンネルを開きます"</string>
+    <string name="search_placeholder_sports">試合、チーム、リーグを検索</string>
+    <string name="search_start_subtitle_sports">チーム、リーグ、または対戦カードを入力</string>
 </resources>

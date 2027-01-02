@@ -27,7 +27,7 @@ Read these before grepping; grep only inside the package they point to.
 | Movie/series player | `ui/screens/player/PlayerScreen.kt` (+ `PlayerSurfaces`, `PlayerControlsOverlay`, `PlayerProgressControls`, `PlayerIndicators`, `PlayerDialogs`), `PlayerRuntimeController*.kt`; settings `data/local/PlayerSettingsDataStore.kt` (+ `PlayerSettingsDataStore<Topic>`, `PlayerSettingsTypes`), `ui/screens/settings/Playback*Settings.kt` |
 | Subtitles | `ui/screens/player/Subtitle*.kt`, `PlayerLibassCompat.kt`; style `ui/screens/settings/SubtitleAppearanceEditor.kt` |
 | Audio sync (speech engine download) | `ui/screens/player/audiosync/`, `.../asr/AsrModel.kt`; `launcher/SherpaRuntime.kt` |
-| Picture-in-picture window (nuTube, Live TV, cameras) | `launcher/PipWindow.kt` (state, Hold Back, moving), `launcher/PipWindowHost.kt` (window, menu, size setting); sources `launcher/PlayerWindow.kt` (nuTube on a TV, films on a phone: the same player goes on), `youtube/NuTubeBackground.kt` (a phone's nuTube, background sound), `livetv/ui/LiveTvPip.kt` |
+| Picture-in-picture window (nuTube, Live TV, cameras) | `launcher/PipWindow.kt` (state, Hold Back, moving), `launcher/PipWindowHost.kt` (window, menu, size setting); sources `launcher/PlayerWindow.kt` (films and nuTube: the same player goes on), `youtube/NuTubeBackground.kt` (a phone's nuTube, background sound), `livetv/ui/LiveTvPip.kt` |
 | Cameras (quick settings) | `cameras/`: `CamerasPanel.kt` (the page and its dialogs), `CameraView.kt` (full screen and the window's picture), `CameraPlayer.kt`, `OnvifCameras.kt` (finding them), `HomeAssistantCameras.kt`, `CameraPhoneServer.kt` + `assets/cameras/phone.html` |
 | Time Limits of a child's profile (daily limit, locked hours, extra time) | rules and merging `core/timelimit/TimeLimits.kt`, kept and synced `TimeLimitStore.kt` (in the Nuvio account: `core/sync/AccountNote.kt`); counting and locking `ui/screens/profile/TimeLimitHost.kt`, its page `TimeUpPage.kt`, the menus `TimeLimitMenus.kt` |
 | Links other apps open (`nuvio://…`) | `docs/LINKS.md` lists them; `core/deeplink/AreaLink.kt`, `DeepLinkParser.kt` read them, `launcher/AreaLinks.kt` opens them (`music/MusicLinks.kt`, `youtube/NuTubeLinks.kt`) |
@@ -106,7 +106,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `ui/screens/stream/StreamScreenViewModel` | `StreamScreen`: Badges, External, Filter, Playback, Resolve, SourceChips |
 | `ui/screens/collection/FolderDetailViewModel` | Load, Layout, Paging, FocusState, Sources, Preview |
 | `ui/screens/library/LibraryScreen` | `Library`: Cloud, Selectors, TopLine (the TV's top line) |
-| `ui/screens/search/SearchScreen` | `Search`: Recent, InputField, AppRows (nuTube and Music) |
+| `ui/screens/search/SearchScreen` | `Search`: Recent, InputField, AppRows (nuTube and Music), SportsRow |
 | `ui/screens/addon/AddonManagerScreen` | `AddonManager`: EntryCards, Dialogs, Cards |
 | `ui/screens/plugin/PluginScreen` | `Plugin`: Cards, Dialogs, Repos |
 | `ui/screens/profile/ProfileSelectionScreen` | `ProfileSelection`: Grid, Editor, Pin; `PrivatePin` (the private keypad, for every PIN) |

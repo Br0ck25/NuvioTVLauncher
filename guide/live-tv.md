@@ -85,7 +85,7 @@
 - **Open the App On:** start straight on Home, Live TV, Sports, the Calendar, On Demand and more.
 - **Home screen row:** your favorite channels and what's on now, next to Continue watching.
 - **Rows on your TV's home screen:** Live Now in Sports, Favorite Channels and Recently Watched Channels for Google TV, Projectivy and similar launchers, with Wide, Tall or Square cards.
-- **One search** for movies, shows, channels and On Demand.
+- **One search** for movies, shows, channels, games and On Demand. A team, a league or a matchup ("BYU Georgia") finds its games, live ones first.
 - **Live TV in Nuvio search:**
   - **Your order:** choose which results come first.
   - **Preview behind search:** live channels play in the background while you search.

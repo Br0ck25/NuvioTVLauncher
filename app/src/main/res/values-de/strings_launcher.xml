@@ -654,4 +654,6 @@
     <string name="home_problem_setup_body">"Der eigene Launcher deines Fernsehers ist aus, und Googles Einrichtungsbildschirm hat seinen Platz auf der Home-Taste übernommen. Schalte auch ihn aus, dann öffnet Home Nuvio."</string>
     <string name="button_mapper_previous_channel">"Vorheriger Sender"</string>
     <string name="button_mapper_previous_channel_sub">"Zurück zum Sender, den du davor gesehen hast. Außerhalb von Live-TV wird der zuletzt gesehene Sender geöffnet"</string>
+    <string name="search_placeholder_sports">Spiele, Teams und Ligen suchen</string>
+    <string name="search_start_subtitle_sports">Gib ein Team, eine Liga oder eine Paarung ein</string>
 </resources>

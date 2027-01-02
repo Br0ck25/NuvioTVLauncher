@@ -654,4 +654,6 @@
     <string name="home_problem_setup_body">"TV-ens egen launcher er av, og Googles oppsettsskjerm har tatt over plassen på Hjem-knappen. Slå av den også, så åpner Hjem Nuvio."</string>
     <string name="button_mapper_previous_channel">"Forrige kanal"</string>
     <string name="button_mapper_previous_channel_sub">"Bytt tilbake til kanalen du så før. Utenfor direkte-TV åpnes kanalen du så sist"</string>
+    <string name="search_placeholder_sports">Søk etter kamper, lag og ligaer</string>
+    <string name="search_start_subtitle_sports">Skriv et lag, en liga eller en kamp</string>
 </resources>

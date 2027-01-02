@@ -715,7 +715,7 @@ data class LiveTvSettings(
     /** Play on a title opened from On Demand goes straight to your provider's copy (no source list). */
     val onDemandPlayDirect: Boolean = false,
     /** The order of Nuvio's search results: "live", "ondemand" and "catalog", comma separated. */
-    val searchOrder: String = "live,ondemand,catalog",
+    val searchOrder: String = "live,sports,ondemand,catalog",
     /** OK on a channel in search plays it behind the results first (OK again: full screen). */
     val searchPreview: Boolean = true,
     /** How Live TV results look in search: "posters" (the original row), "cards" (wide cards in a grid) or "list". */

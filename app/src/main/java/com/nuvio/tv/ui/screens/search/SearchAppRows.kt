@@ -181,7 +181,7 @@ private fun SearchResult.song(): Song? = when (this) {
 }
 
 /** The section's first card is where Down from the search box lands; Up from its first row goes to [up]. */
-private fun Modifier.searchRowFocus(row: Int, index: Int, entry: FocusRequester, up: FocusRequester?): Modifier = this
+internal fun Modifier.searchRowFocus(row: Int, index: Int, entry: FocusRequester, up: FocusRequester?): Modifier = this
     .then(if (row == 0 && index == 0) Modifier.focusRequester(entry) else Modifier)
     .then(if (row == 0 && up != null) Modifier.focusProperties { this.up = up } else Modifier)
 
