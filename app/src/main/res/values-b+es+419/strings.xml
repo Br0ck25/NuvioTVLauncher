@@ -3267,4 +3267,13 @@
     <string name="live_tv_list_channels_desc">Canales creados con las filas de Inicio, las carpetas de colecciones y las listas de la biblioteca: reproducen un título tras otro, como la TV en vivo</string>
     <string name="discover_loading">Cargando...</string>
     <string name="settings_integrations_subtitle">Tus cuentas de seguimiento y los servicios con los que funciona Nuvio</string>
+    <string name="advanced_hide_unused_settings">Ocultar ajustes sin usar</string>
+    <string name="advanced_hide_unused_settings_subtitle">Oculta los ajustes de las páginas que desactivaste, a menos que algo todavía los use</string>
+    <string name="addon_auto_refresh">Actualizar complementos automáticamente</string>
+    <string name="addon_auto_refresh_subtitle">Actualiza los complementos por su cuenta, sin reiniciar la app.</string>
+    <string name="addon_auto_refresh_off">"Apagado"</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">Cada hora</item>
+        <item quantity="other">Cada %1$d horas</item>
+    </plurals>
 </resources>

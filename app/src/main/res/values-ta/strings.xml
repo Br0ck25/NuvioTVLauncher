@@ -3364,4 +3364,13 @@
     <string name="playback_recognize_openings_sub">நீங்கள் இயக்கும் கோப்பில் தொடக்கத்தை அதன் இசையால் கண்டறிகிறது; சீசனின் எபிசோடுகளை ஒன்றோடொன்றும் GitHub-இல் உள்ள nuvio-openings திறந்த தரவுத்தளத்துடனும் ஒப்பிடுகிறது. ஒலி இந்தச் சாதனத்தை விட்டு ஒருபோதும் வெளியேறாது.</string>
     <string name="playback_share_openings">கண்டறிந்த தொடக்கங்களைப் பகிர்</string>
     <string name="playback_share_openings_sub">நேரங்களையும் தொடக்கத்தின் கைரேகையையும் அந்தப் பொதுத் தரவுத்தளத்துக்கு அனுப்புகிறது, எபிசோடு மற்றும் கோப்பின் அளவு, நீளம், ஹாஷ் செய்த பெயருடன். உங்களைப் பற்றியோ உங்கள் துணை நிரல்களைப் பற்றியோ எதுவும் இல்லை.</string>
+    <string name="advanced_hide_unused_settings">பயன்படுத்தாத அமைப்புகளை மறை</string>
+    <string name="advanced_hide_unused_settings_subtitle">நீங்கள் அணைத்த பக்கங்களின் அமைப்புகளை மறைக்கும், வேறு ஏதேனும் அவற்றைப் பயன்படுத்தினால் தவிர</string>
+    <string name="addon_auto_refresh">துணை நிரல்களைத் தானாகப் புதுப்பி</string>
+    <string name="addon_auto_refresh_subtitle">செயலியை மறுதொடக்கம் செய்யாமல் துணை நிரல்கள் தாமாகவே புதுப்பிக்கப்படும்.</string>
+    <string name="addon_auto_refresh_off">அணை</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">ஒவ்வொரு %1$d மணிநேரமும்</item>
+        <item quantity="other">ஒவ்வொரு %1$d மணிநேரமும்</item>
+    </plurals>
 </resources>

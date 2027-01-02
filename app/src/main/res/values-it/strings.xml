@@ -3240,4 +3240,13 @@
     <string name="playback_recognize_openings_sub">Trova la sigla dalla sua musica nel file che riproduci, confrontando gli episodi della stagione tra loro e con il database aperto nuvio-openings su GitHub. L\'audio non lascia mai questo dispositivo.</string>
     <string name="playback_share_openings">Condividi le sigle trovate</string>
     <string name="playback_share_openings_sub">Invia i tempi e l\'impronta della sigla a quel database pubblico, con l\'episodio e la dimensione, la durata e il nome cifrato (hash) del file. Nulla su di te o sui tuoi componenti aggiuntivi.</string>
+    <string name="advanced_hide_unused_settings">Nascondi le impostazioni inutilizzate</string>
+    <string name="advanced_hide_unused_settings_subtitle">Nasconde le impostazioni delle pagine che hai disattivato, a meno che qualcosa le usi ancora</string>
+    <string name="addon_auto_refresh">Aggiorna gli addon automaticamente</string>
+    <string name="addon_auto_refresh_subtitle">Gli addon si aggiornano da soli, senza riavviare l\'app.</string>
+    <string name="addon_auto_refresh_off">Disattivato</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">Ogni ora</item>
+        <item quantity="other">Ogni %1$d ore</item>
+    </plurals>
 </resources>

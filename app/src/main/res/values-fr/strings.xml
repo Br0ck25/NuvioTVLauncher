@@ -3243,4 +3243,13 @@
     <string name="playback_recognize_openings_sub">Trouve le générique grâce à sa musique dans le fichier que vous lisez, en comparant les épisodes de la saison entre eux et avec la base ouverte nuvio-openings sur GitHub. Le son ne quitte jamais cet appareil.</string>
     <string name="playback_share_openings">Partager les génériques trouvés</string>
     <string name="playback_share_openings_sub">Envoie les temps et l\'empreinte du générique à cette base publique, avec l\'épisode ainsi que la taille, la durée et le nom haché du fichier. Rien sur vous ni sur vos extensions.</string>
+    <string name="advanced_hide_unused_settings">Masquer les réglages inutilisés</string>
+    <string name="advanced_hide_unused_settings_subtitle">Masque les réglages des pages que vous avez désactivées, sauf si quelque chose les utilise encore</string>
+    <string name="addon_auto_refresh">Actualiser les add-ons automatiquement</string>
+    <string name="addon_auto_refresh_subtitle">Actualise les add-ons tout seuls, sans redémarrer l\'application.</string>
+    <string name="addon_auto_refresh_off">Désactivé</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">Toutes les heures</item>
+        <item quantity="other">Toutes les %1$d heures</item>
+    </plurals>
 </resources>

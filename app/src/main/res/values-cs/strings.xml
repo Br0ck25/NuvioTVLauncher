@@ -3379,4 +3379,15 @@
     <string name="playback_recognize_openings_sub">Najde znělku podle hudby v přehrávaném souboru tak, že porovná díly řady mezi sebou a s otevřenou databází nuvio-openings na GitHubu. Zvuk nikdy neopustí toto zařízení.</string>
     <string name="playback_share_openings">Sdílet nalezené znělky</string>
     <string name="playback_share_openings_sub">Odešle časy a otisk znělky do této veřejné databáze spolu s dílem a velikostí, délkou a hashovaným názvem souboru. Nic o vás ani o vašich doplňcích.</string>
+    <string name="advanced_hide_unused_settings">Skrýt nepoužívaná nastavení</string>
+    <string name="advanced_hide_unused_settings_subtitle">Skryje nastavení stránek, které jste vypnuli, pokud je něco stále nepoužívá</string>
+    <string name="addon_auto_refresh">Automaticky obnovovat doplňky</string>
+    <string name="addon_auto_refresh_subtitle">Doplňky se obnovují samy, bez restartování aplikace.</string>
+    <string name="addon_auto_refresh_off">Vypnuto</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">Každou hodinu</item>
+        <item quantity="few">Každé %1$d hodiny</item>
+        <item quantity="many">Každých %1$d hodiny</item>
+        <item quantity="other">Každých %1$d hodin</item>
+    </plurals>
 </resources>

@@ -4079,4 +4079,13 @@
     <string name="playback_recognize_openings_sub">Hittar introt på dess musik i filen du spelar, genom att jämföra säsongens avsnitt med varandra och med den öppna databasen nuvio-openings på GitHub. Ljudet lämnar aldrig den här enheten.</string>
     <string name="playback_share_openings">Dela hittade intron</string>
     <string name="playback_share_openings_sub">Skickar tiderna och introts fingeravtryck till den offentliga databasen, med avsnittet och filens storlek, längd och hashade namn. Inget om dig eller dina tillägg.</string>
+    <string name="advanced_hide_unused_settings">Dölj oanvända inställningar</string>
+    <string name="advanced_hide_unused_settings_subtitle">Döljer inställningarna för sidor du har stängt av, om inget fortfarande använder dem</string>
+    <string name="addon_auto_refresh">Uppdatera tillägg automatiskt</string>
+    <string name="addon_auto_refresh_subtitle">Tillägg uppdateras av sig själva, utan att appen startas om.</string>
+    <string name="addon_auto_refresh_off">Av</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">Varje timme</item>
+        <item quantity="other">Var %1$d:e timme</item>
+    </plurals>
 </resources>

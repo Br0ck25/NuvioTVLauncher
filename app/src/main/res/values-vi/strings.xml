@@ -3489,4 +3489,12 @@
     <string name="playback_recognize_openings_sub">Tìm đoạn mở đầu qua nhạc trong tệp bạn phát, bằng cách so sánh các tập trong mùa với nhau và với cơ sở dữ liệu mở nuvio-openings trên GitHub. Âm thanh không bao giờ rời khỏi thiết bị này.</string>
     <string name="playback_share_openings">Chia sẻ đoạn mở đầu tìm được</string>
     <string name="playback_share_openings_sub">Gửi thời điểm và dấu vân âm của đoạn mở đầu tới cơ sở dữ liệu công khai đó, kèm tập phim cùng kích thước, thời lượng và tên đã băm của tệp. Không có gì về bạn hay tiện ích của bạn.</string>
+    <string name="advanced_hide_unused_settings">Ẩn cài đặt không dùng</string>
+    <string name="advanced_hide_unused_settings_subtitle">Ẩn cài đặt của các trang bạn đã tắt, trừ khi vẫn còn thứ gì đó dùng đến</string>
+    <string name="addon_auto_refresh">Tự động làm mới addon</string>
+    <string name="addon_auto_refresh_subtitle">Addon tự làm mới mà không cần khởi động lại ứng dụng.</string>
+    <string name="addon_auto_refresh_off">Tắt</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="other">Mỗi %1$d giờ</item>
+    </plurals>
 </resources>

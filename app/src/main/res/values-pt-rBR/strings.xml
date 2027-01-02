@@ -3675,4 +3675,13 @@
     <string name="playback_recognize_openings_sub">Encontra a abertura pela música no arquivo que você reproduz, comparando os episódios da temporada entre si e com o banco de dados aberto nuvio-openings no GitHub. O som nunca sai deste dispositivo.</string>
     <string name="playback_share_openings">Compartilhar aberturas encontradas</string>
     <string name="playback_share_openings_sub">Envia os tempos e a impressão digital da abertura para esse banco de dados público, com o episódio e o tamanho, a duração e o nome em hash do arquivo. Nada sobre você ou seus complementos.</string>
+    <string name="advanced_hide_unused_settings">Ocultar configurações não usadas</string>
+    <string name="advanced_hide_unused_settings_subtitle">Oculta as configurações das páginas que você desativou, a menos que algo ainda as use</string>
+    <string name="addon_auto_refresh">Atualizar addons automaticamente</string>
+    <string name="addon_auto_refresh_subtitle">Os addons se atualizam sozinhos, sem reiniciar o app.</string>
+    <string name="addon_auto_refresh_off">"Desativado"</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">A cada hora</item>
+        <item quantity="other">A cada %1$d horas</item>
+    </plurals>
 </resources>

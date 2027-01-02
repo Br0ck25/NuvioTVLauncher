@@ -3237,4 +3237,14 @@
     <string name="playback_recognize_openings_sub">Găsește genericul după muzica lui în fișierul redat, comparând episoadele sezonului între ele și cu baza de date deschisă nuvio-openings de pe GitHub. Sunetul nu părăsește niciodată acest dispozitiv.</string>
     <string name="playback_share_openings">Distribuie genericele găsite</string>
     <string name="playback_share_openings_sub">Trimite timpii și amprenta genericului către acea bază de date publică, împreună cu episodul și dimensiunea, durata și numele cu hash al fișierului. Nimic despre tine sau suplimentele tale.</string>
+    <string name="advanced_hide_unused_settings">Ascunde setările nefolosite</string>
+    <string name="advanced_hide_unused_settings_subtitle">Ascunde setările paginilor pe care le-ai oprit, dacă nu le mai folosește ceva</string>
+    <string name="addon_auto_refresh">Reîmprospătează automat addonurile</string>
+    <string name="addon_auto_refresh_subtitle">Addonurile se reîmprospătează singure, fără a reporni aplicația.</string>
+    <string name="addon_auto_refresh_off">Oprit</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">La fiecare oră</item>
+        <item quantity="few">La fiecare %1$d ore</item>
+        <item quantity="other">La fiecare %1$d de ore</item>
+    </plurals>
 </resources>

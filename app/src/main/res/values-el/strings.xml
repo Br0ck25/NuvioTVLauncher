@@ -3279,4 +3279,13 @@
     <string name="playback_recognize_openings_sub">Βρίσκει την εισαγωγή από τη μουσική της στο αρχείο που παίζετε, συγκρίνοντας τα επεισόδια της σεζόν μεταξύ τους και με την ανοιχτή βάση nuvio-openings στο GitHub. Ο ήχος δεν φεύγει ποτέ από αυτή τη συσκευή.</string>
     <string name="playback_share_openings">Κοινή χρήση εισαγωγών που βρέθηκαν</string>
     <string name="playback_share_openings_sub">Στέλνει τους χρόνους και το αποτύπωμα της εισαγωγής σε αυτή τη δημόσια βάση, μαζί με το επεισόδιο και το μέγεθος, τη διάρκεια και το κατακερματισμένο όνομα του αρχείου. Τίποτα για εσάς ή τα πρόσθετά σας.</string>
+    <string name="advanced_hide_unused_settings">Απόκρυψη αχρησιμοποίητων ρυθμίσεων</string>
+    <string name="advanced_hide_unused_settings_subtitle">Κρύβει τις ρυθμίσεις των σελίδων που απενεργοποιήσατε, εκτός αν κάτι τις χρησιμοποιεί ακόμα</string>
+    <string name="addon_auto_refresh">Αυτόματη ανανέωση πρόσθετων</string>
+    <string name="addon_auto_refresh_subtitle">Τα πρόσθετα ανανεώνονται μόνα τους, χωρίς επανεκκίνηση της εφαρμογής.</string>
+    <string name="addon_auto_refresh_off">Ανενεργή</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">Κάθε ώρα</item>
+        <item quantity="other">Κάθε %1$d ώρες</item>
+    </plurals>
 </resources>

@@ -3368,4 +3368,13 @@
     <string name="playback_recognize_openings_sub">Findet das Intro an seiner Musik in der Datei, die du abspielst, indem die Folgen einer Staffel miteinander und mit der offenen Datenbank nuvio-openings auf GitHub verglichen werden. Der Ton verlässt dieses Gerät nie.</string>
     <string name="playback_share_openings">Gefundene Intros teilen</string>
     <string name="playback_share_openings_sub">Sendet die Zeiten und den Fingerabdruck des Intros an diese öffentliche Datenbank, dazu die Folge sowie Größe, Länge und gehashten Namen der Datei. Nichts über dich oder deine Add-ons.</string>
+    <string name="advanced_hide_unused_settings">Unbenutzte Einstellungen ausblenden</string>
+    <string name="advanced_hide_unused_settings_subtitle">Blendet die Einstellungen ausgeschalteter Seiten aus, außer wenn etwas sie noch verwendet</string>
+    <string name="addon_auto_refresh">Add-ons automatisch aktualisieren</string>
+    <string name="addon_auto_refresh_subtitle">Aktualisiert Add-ons von selbst, ohne die App neu zu starten.</string>
+    <string name="addon_auto_refresh_off">Aus</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">Jede Stunde</item>
+        <item quantity="other">Alle %1$d Stunden</item>
+    </plurals>
 </resources>

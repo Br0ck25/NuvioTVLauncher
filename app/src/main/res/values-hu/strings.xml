@@ -3230,4 +3230,13 @@
     <string name="playback_recognize_openings_sub">A főcímet a zenéje alapján találja meg a lejátszott fájlban: összeveti az évad epizódjait egymással és a GitHubon lévő nyílt nuvio-openings adatbázissal. A hang soha nem hagyja el ezt az eszközt.</string>
     <string name="playback_share_openings">Megtalált főcímek megosztása</string>
     <string name="playback_share_openings_sub">Elküldi az időpontokat és a főcím ujjlenyomatát ebbe a nyilvános adatbázisba, az epizóddal és a fájl méretével, hosszával és hash-elt nevével együtt. Rólad vagy a kiegészítőidről semmit.</string>
+    <string name="advanced_hide_unused_settings">Nem használt beállítások elrejtése</string>
+    <string name="advanced_hide_unused_settings_subtitle">Elrejti a kikapcsolt oldalak beállításait, hacsak valami nem használja még őket</string>
+    <string name="addon_auto_refresh">Kiegészítők automatikus frissítése</string>
+    <string name="addon_auto_refresh_subtitle">A kiegészítők maguktól frissülnek, az alkalmazás újraindítása nélkül.</string>
+    <string name="addon_auto_refresh_off">Ki</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">Óránként</item>
+        <item quantity="other">%1$d óránként</item>
+    </plurals>
 </resources>

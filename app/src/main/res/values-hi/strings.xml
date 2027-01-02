@@ -3194,4 +3194,13 @@
     <string name="playback_recognize_openings_sub">आप जो फ़ाइल चलाते हैं उसमें संगीत से ओपनिंग ढूँढता है, सीज़न के एपिसोड की आपस में और GitHub के खुले डेटाबेस nuvio-openings से तुलना करके। आवाज़ इस डिवाइस से बाहर कभी नहीं जाती।</string>
     <string name="playback_share_openings">मिली ओपनिंग शेयर करें</string>
     <string name="playback_share_openings_sub">समय और ओपनिंग का फ़िंगरप्रिंट उस सार्वजनिक डेटाबेस को भेजता है, साथ में एपिसोड और फ़ाइल का आकार, अवधि और हैश किया हुआ नाम। आपके या आपके ऐड-ऑन के बारे में कुछ नहीं।</string>
+    <string name="advanced_hide_unused_settings">अप्रयुक्त सेटिंग्स छिपाएँ</string>
+    <string name="advanced_hide_unused_settings_subtitle">आपके बंद किए गए पेजों की सेटिंग्स छिपाता है, जब तक कोई चीज़ उनका उपयोग न कर रही हो</string>
+    <string name="addon_auto_refresh">ऐडऑन अपने आप रीफ़्रेश करें</string>
+    <string name="addon_auto_refresh_subtitle">ऐप को फिर से शुरू किए बिना ऐडऑन अपने आप रीफ़्रेश होते हैं।</string>
+    <string name="addon_auto_refresh_off">ऑफ</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">हर %1$d घंटे में</item>
+        <item quantity="other">हर %1$d घंटे में</item>
+    </plurals>
 </resources>

@@ -3307,4 +3307,15 @@
     <string name="playback_recognize_openings_sub">Najde uvodno špico po glasbi v datoteki, ki jo predvajate, s primerjavo epizod sezone med seboj in z odprto zbirko nuvio-openings na GitHubu. Zvok nikoli ne zapusti te naprave.</string>
     <string name="playback_share_openings">Deli najdene špice</string>
     <string name="playback_share_openings_sub">V to javno zbirko pošlje čase in odtis špice skupaj z epizodo ter velikostjo, dolžino in zgoščenim imenom datoteke. Ničesar o vas ali vaših dodatkih.</string>
+    <string name="advanced_hide_unused_settings">Skrij neuporabljene nastavitve</string>
+    <string name="advanced_hide_unused_settings_subtitle">Skrije nastavitve strani, ki ste jih izklopili, razen če jih kaj še uporablja</string>
+    <string name="addon_auto_refresh">Samodejno osveži dodatke</string>
+    <string name="addon_auto_refresh_subtitle">Dodatki se osvežujejo sami, brez ponovnega zagona aplikacije.</string>
+    <string name="addon_auto_refresh_off">Izklopljeno</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">Vsako %1$d uro</item>
+        <item quantity="two">Vsaki %1$d uri</item>
+        <item quantity="few">Vsake %1$d ure</item>
+        <item quantity="other">Vsakih %1$d ur</item>
+    </plurals>
 </resources>

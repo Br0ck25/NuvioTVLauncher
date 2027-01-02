@@ -3374,4 +3374,14 @@
     <string name="playback_recognize_openings_sub">מוצא את הפתיח לפי המוזיקה שלו בקובץ שמתנגן, בהשוואת פרקי העונה זה לזה ולמאגר הפתוח nuvio-openings ב-GitHub. הצליל לעולם לא עוזב את המכשיר הזה.</string>
     <string name="playback_share_openings">שיתוף פתיחים שנמצאו</string>
     <string name="playback_share_openings_sub">שולח את הזמנים ואת טביעת האצבע של הפתיח למאגר הציבורי הזה, יחד עם הפרק ועם הגודל, האורך והשם המגובב של הקובץ. שום דבר עליך או על התוספים שלך.</string>
+    <string name="advanced_hide_unused_settings">הסתרת הגדרות שאינן בשימוש</string>
+    <string name="advanced_hide_unused_settings_subtitle">מסתיר את ההגדרות של דפים שכיביתם, אלא אם משהו עדיין משתמש בהן</string>
+    <string name="addon_auto_refresh">רענון תוספים אוטומטי</string>
+    <string name="addon_auto_refresh_subtitle">התוספים מתרעננים מעצמם, בלי להפעיל מחדש את האפליקציה.</string>
+    <string name="addon_auto_refresh_off">כבוי</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">כל שעה</item>
+        <item quantity="two">כל שעתיים</item>
+        <item quantity="other">כל %1$d שעות</item>
+    </plurals>
 </resources>

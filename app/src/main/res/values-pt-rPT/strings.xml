@@ -3245,4 +3245,13 @@
     <string name="playback_recognize_openings_sub">Encontra o genérico pela música no ficheiro que está a reproduzir, comparando os episódios da temporada entre si e com a base de dados aberta nuvio-openings no GitHub. O som nunca sai deste dispositivo.</string>
     <string name="playback_share_openings">Partilhar genéricos encontrados</string>
     <string name="playback_share_openings_sub">Envia os tempos e a impressão digital do genérico para essa base de dados pública, com o episódio e o tamanho, a duração e o nome em hash do ficheiro. Nada sobre si ou os seus suplementos.</string>
+    <string name="advanced_hide_unused_settings">Ocultar definições não usadas</string>
+    <string name="advanced_hide_unused_settings_subtitle">Oculta as definições das páginas que desativaste, a menos que algo ainda as use</string>
+    <string name="addon_auto_refresh">Atualizar addons automaticamente</string>
+    <string name="addon_auto_refresh_subtitle">Os addons atualizam-se sozinhos, sem reiniciar a aplicação.</string>
+    <string name="addon_auto_refresh_off">Desativada</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">A cada hora</item>
+        <item quantity="other">A cada %1$d horas</item>
+    </plurals>
 </resources>

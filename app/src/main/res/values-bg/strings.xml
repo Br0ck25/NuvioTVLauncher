@@ -3243,4 +3243,13 @@
     <string name="playback_recognize_openings_sub">Намира началото по музиката му във файла, който гледате, като сравнява епизодите от сезона помежду им и с отворената база nuvio-openings в GitHub. Звукът никога не напуска това устройство.</string>
     <string name="playback_share_openings">Споделяне на намерените начала</string>
     <string name="playback_share_openings_sub">Изпраща времената и отпечатъка на началото към тази публична база, заедно с епизода и размера, дължината и хешираното име на файла. Нищо за вас или добавките ви.</string>
+    <string name="advanced_hide_unused_settings">Скриване на неизползваните настройки</string>
+    <string name="advanced_hide_unused_settings_subtitle">Скрива настройките на страниците, които сте изключили, освен ако нещо още ги използва</string>
+    <string name="addon_auto_refresh">Автоматично обновяване на добавките</string>
+    <string name="addon_auto_refresh_subtitle">Добавките се обновяват сами, без рестартиране на приложението.</string>
+    <string name="addon_auto_refresh_off">Изключено</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">На всеки час</item>
+        <item quantity="other">На всеки %1$d часа</item>
+    </plurals>
 </resources>

@@ -3363,4 +3363,12 @@
     <string name="playback_recognize_openings_sub">在您播放的檔案中依音樂找出片頭：將同一季的各集互相比較，並與 GitHub 上的開放資料庫 nuvio-openings 比較。聲音絕不會離開此裝置。</string>
     <string name="playback_share_openings">分享找到的片頭</string>
     <string name="playback_share_openings_sub">將時間和片頭的指紋傳送到該公開資料庫，並附上集數以及檔案的大小、長度和雜湊後的名稱。不包含任何關於您或您的附加元件的資訊。</string>
+    <string name="advanced_hide_unused_settings">隱藏未使用的設定</string>
+    <string name="advanced_hide_unused_settings_subtitle">隱藏已關閉頁面的設定，仍有功能在使用的除外</string>
+    <string name="addon_auto_refresh">自動重新整理附加元件</string>
+    <string name="addon_auto_refresh_subtitle">附加元件會自行重新整理，無需重新啟動應用程式。</string>
+    <string name="addon_auto_refresh_off">關閉</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="other">每 %1$d 小時</item>
+    </plurals>
 </resources>

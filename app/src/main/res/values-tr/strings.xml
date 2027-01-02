@@ -3388,4 +3388,13 @@
     <string name="playback_recognize_openings_sub">Oynattığınız dosyada jeneriği müziğinden bulur; sezonun bölümlerini birbiriyle ve GitHub\'daki açık nuvio-openings veritabanıyla karşılaştırır. Ses bu cihazdan asla çıkmaz.</string>
     <string name="playback_share_openings">Bulunan Jenerikleri Paylaş</string>
     <string name="playback_share_openings_sub">Süreleri ve jeneriğin parmak izini, bölümle ve dosyanın boyutu, uzunluğu ve karma adıyla birlikte o herkese açık veritabanına gönderir. Siz veya eklentileriniz hakkında hiçbir şey göndermez.</string>
+    <string name="advanced_hide_unused_settings">Kullanılmayan Ayarları Gizle</string>
+    <string name="advanced_hide_unused_settings_subtitle">Kapattığınız sayfaların ayarlarını gizler; hâlâ kullanan bir şey varsa gizlemez</string>
+    <string name="addon_auto_refresh">Eklentileri Otomatik Yenile</string>
+    <string name="addon_auto_refresh_subtitle">Eklentiler, uygulama yeniden başlatılmadan kendiliğinden yenilenir.</string>
+    <string name="addon_auto_refresh_off">Kapalı</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">Her %1$d saatte bir</item>
+        <item quantity="other">Her %1$d saatte bir</item>
+    </plurals>
 </resources>

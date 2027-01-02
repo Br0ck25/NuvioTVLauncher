@@ -3404,4 +3404,17 @@
     <string name="playback_recognize_openings_sub">يعثر على المقدمة من موسيقاها في الملف الذي تشغّله، بمقارنة حلقات الموسم ببعضها ومع قاعدة البيانات المفتوحة nuvio-openings على GitHub. لا يغادر الصوت هذا الجهاز أبدًا.</string>
     <string name="playback_share_openings">مشاركة المقدمات التي عُثر عليها</string>
     <string name="playback_share_openings_sub">يرسل الأوقات وبصمة المقدمة إلى قاعدة البيانات العامة تلك، مع الحلقة وحجم الملف ومدته واسمه المشفّر. لا شيء عنك أو عن إضافاتك.</string>
+    <string name="advanced_hide_unused_settings">إخفاء الإعدادات غير المستخدمة</string>
+    <string name="advanced_hide_unused_settings_subtitle">يخفي إعدادات الصفحات التي أوقفتها، ما لم يكن شيء ما لا يزال يستخدمها</string>
+    <string name="addon_auto_refresh">تحديث الإضافات تلقائيًا</string>
+    <string name="addon_auto_refresh_subtitle">تُحدَّث الإضافات من تلقاء نفسها، دون إعادة تشغيل التطبيق.</string>
+    <string name="addon_auto_refresh_off">معطّل</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="zero">كل %1$d ساعة</item>
+        <item quantity="one">كل ساعة</item>
+        <item quantity="two">كل ساعتين</item>
+        <item quantity="few">كل %1$d ساعات</item>
+        <item quantity="many">كل %1$d ساعة</item>
+        <item quantity="other">كل %1$d ساعة</item>
+    </plurals>
 </resources>

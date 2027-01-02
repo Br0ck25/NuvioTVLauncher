@@ -3372,4 +3372,12 @@
     <string name="playback_recognize_openings_sub">再生中のファイルのオープニングを音楽で見つけます。同じシーズンのエピソード同士と、GitHub の公開データベース nuvio-openings を照合します。音声がこのデバイスの外に出ることはありません。</string>
     <string name="playback_share_openings">見つけたオープニングを共有</string>
     <string name="playback_share_openings_sub">時間とオープニングのフィンガープリントを、エピソードと、ファイルのサイズ・長さ・ハッシュ化した名前とともに、その公開データベースに送信します。あなたやアドオンに関する情報は送りません。</string>
+    <string name="advanced_hide_unused_settings">使っていない設定を隠す</string>
+    <string name="advanced_hide_unused_settings_subtitle">オフにしたページの設定を隠します（まだ使われているものは除きます）</string>
+    <string name="addon_auto_refresh">アドオンを自動更新</string>
+    <string name="addon_auto_refresh_subtitle">アプリを再起動せずに、アドオンを自動で更新します。</string>
+    <string name="addon_auto_refresh_off">オフ</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="other">%1$d時間ごと</item>
+    </plurals>
 </resources>

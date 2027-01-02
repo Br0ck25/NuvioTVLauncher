@@ -3415,4 +3415,15 @@
     <string name="playback_recognize_openings_sub">Nájde zvučku podľa hudby v prehrávanom súbore tak, že porovná epizódy série medzi sebou a s otvorenou databázou nuvio-openings na GitHube. Zvuk nikdy neopustí toto zariadenie.</string>
     <string name="playback_share_openings">Zdieľať nájdené zvučky</string>
     <string name="playback_share_openings_sub">Odošle časy a odtlačok zvučky do tejto verejnej databázy spolu s epizódou a veľkosťou, dĺžkou a hašovaným názvom súboru. Nič o vás ani o vašich doplnkoch.</string>
+    <string name="advanced_hide_unused_settings">Skryť nepoužívané nastavenia</string>
+    <string name="advanced_hide_unused_settings_subtitle">Skryje nastavenia stránok, ktoré ste vypli, ak ich už nič nepoužíva</string>
+    <string name="addon_auto_refresh">Automaticky obnovovať doplnky</string>
+    <string name="addon_auto_refresh_subtitle">Doplnky sa obnovujú samy, bez reštartovania aplikácie.</string>
+    <string name="addon_auto_refresh_off">Vypnuté</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">Každú hodinu</item>
+        <item quantity="few">Každé %1$d hodiny</item>
+        <item quantity="many">Každých %1$d hodiny</item>
+        <item quantity="other">Každých %1$d hodín</item>
+    </plurals>
 </resources>

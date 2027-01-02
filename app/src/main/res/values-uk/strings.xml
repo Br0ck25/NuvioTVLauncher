@@ -3370,4 +3370,15 @@
     <string name="playback_recognize_openings_sub">Знаходить заставку за музикою у файлі, який ви відтворюєте, порівнюючи серії сезону між собою та з відкритою базою nuvio-openings на GitHub. Звук ніколи не залишає цей пристрій.</string>
     <string name="playback_share_openings">Ділитися знайденими заставками</string>
     <string name="playback_share_openings_sub">Надсилає час і відбиток заставки до цієї публічної бази разом із серією, розміром, тривалістю та хешованою назвою файлу. Нічого про вас чи ваші доповнення.</string>
+    <string name="advanced_hide_unused_settings">Приховувати невикористані налаштування</string>
+    <string name="advanced_hide_unused_settings_subtitle">Приховує налаштування сторінок, які ви вимкнули, якщо їх більше ніщо не використовує</string>
+    <string name="addon_auto_refresh">Автооновлення додатків</string>
+    <string name="addon_auto_refresh_subtitle">Додатки оновлюються самі, без перезапуску застосунку.</string>
+    <string name="addon_auto_refresh_off">Вимк</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">Кожну %1$d годину</item>
+        <item quantity="few">Кожні %1$d години</item>
+        <item quantity="many">Кожні %1$d годин</item>
+        <item quantity="other">Кожні %1$d години</item>
+    </plurals>
 </resources>

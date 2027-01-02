@@ -3217,4 +3217,15 @@
     <string name="playback_recognize_openings_sub">Randa įžangą pagal jos muziką leidžiamame faile, lygindama sezono serijas tarpusavyje ir su atvira duomenų baze nuvio-openings „GitHub“ svetainėje. Garsas niekada nepalieka šio įrenginio.</string>
     <string name="playback_share_openings">Dalytis rastomis įžangomis</string>
     <string name="playback_share_openings_sub">Siunčia laikus ir įžangos atspaudą į tą viešą duomenų bazę kartu su serija ir failo dydžiu, trukme bei maišos pavadinimu. Nieko apie jus ar jūsų priedus.</string>
+    <string name="advanced_hide_unused_settings">Slėpti nenaudojamus nustatymus</string>
+    <string name="advanced_hide_unused_settings_subtitle">Slepia išjungtų puslapių nustatymus, nebent kas nors juos dar naudoja</string>
+    <string name="addon_auto_refresh">Automatiškai atnaujinti priedus</string>
+    <string name="addon_auto_refresh_subtitle">Priedai atnaujinami patys, neperkraunant programos.</string>
+    <string name="addon_auto_refresh_off">Išjungta</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">Kas %1$d valandą</item>
+        <item quantity="few">Kas %1$d valandas</item>
+        <item quantity="many">Kas %1$d valandos</item>
+        <item quantity="other">Kas %1$d valandų</item>
+    </plurals>
 </resources>

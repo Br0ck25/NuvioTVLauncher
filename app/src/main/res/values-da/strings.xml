@@ -3360,4 +3360,13 @@
     <string name="playback_recognize_openings_sub">Finder introen på dens musik i den fil, du afspiller, ved at sammenligne sæsonens afsnit med hinanden og med den åbne database nuvio-openings på GitHub. Lyden forlader aldrig denne enhed.</string>
     <string name="playback_share_openings">Del fundne introer</string>
     <string name="playback_share_openings_sub">Sender tiderne og introens fingeraftryk til den offentlige database sammen med afsnittet og filens størrelse, længde og hashede navn. Intet om dig eller dine tilføjelser.</string>
+    <string name="advanced_hide_unused_settings">Skjul ubrugte indstillinger</string>
+    <string name="advanced_hide_unused_settings_subtitle">Skjuler indstillingerne for sider, du har slået fra, medmindre noget stadig bruger dem</string>
+    <string name="addon_auto_refresh">Opdater tilføjelser automatisk</string>
+    <string name="addon_auto_refresh_subtitle">Tilføjelser opdateres af sig selv, uden at appen genstartes.</string>
+    <string name="addon_auto_refresh_off">Fra</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">Hver time</item>
+        <item quantity="other">Hver %1$d. time</item>
+    </plurals>
 </resources>

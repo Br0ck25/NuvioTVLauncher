@@ -3524,4 +3524,15 @@
     <string name="playback_recognize_openings_sub">Znajduje czołówkę po muzyce w odtwarzanym pliku, porównując odcinki sezonu ze sobą i z otwartą bazą nuvio-openings w serwisie GitHub. Dźwięk nigdy nie opuszcza tego urządzenia.</string>
     <string name="playback_share_openings">Udostępniaj znalezione czołówki</string>
     <string name="playback_share_openings_sub">Wysyła czasy i odcisk czołówki do tej publicznej bazy wraz z odcinkiem oraz rozmiarem, długością i zahaszowaną nazwą pliku. Nic o tobie ani twoich dodatkach.</string>
+    <string name="advanced_hide_unused_settings">Ukryj nieużywane ustawienia</string>
+    <string name="advanced_hide_unused_settings_subtitle">Ukrywa ustawienia wyłączonych stron, chyba że coś nadal z nich korzysta</string>
+    <string name="addon_auto_refresh">Automatycznie odświeżaj dodatki</string>
+    <string name="addon_auto_refresh_subtitle">Dodatki odświeżają się same, bez ponownego uruchamiania aplikacji.</string>
+    <string name="addon_auto_refresh_off">Wyłączone</string>
+    <plurals name="addon_auto_refresh_hours">
+        <item quantity="one">Co godzinę</item>
+        <item quantity="few">Co %1$d godziny</item>
+        <item quantity="many">Co %1$d godzin</item>
+        <item quantity="other">Co %1$d godziny</item>
+    </plurals>
 </resources>
