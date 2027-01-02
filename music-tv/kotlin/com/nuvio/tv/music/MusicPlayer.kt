@@ -724,7 +724,8 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     /** Songs like [seed], [seed] itself among them. */
     internal suspend fun similarTo(seed: Song): Result<List<Song>> = withContext(Dispatchers.IO) {
         try {
-            library.musicSpotify.matched(seed)?.let { YtMusicRepository.radio(it.videoId) } ?: Result.success(emptyList())
+            val song = library.musicSpotify.matched(seed) ?: return@withContext Result.success(emptyList())
+            YtMusicRepository.radio(song.videoId).map { songs -> MusicLive.studio(songs, keep = song.videoId) }
         } catch (e: SearchFailed) {
             Result.failure(e)
         }

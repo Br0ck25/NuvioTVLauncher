@@ -2701,6 +2701,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicLinks.kt`: MusicLinks, searchMusic()
 - `MusicListenBrainz.kt`: ListenBrainzConfig, MusicListenBrainzStore, LISTENBRAINZ_SERVER, listenBrainzServer(), listenBrainzBody()
 - `MusicListenBrainzCard.kt`: MusicListenBrainzCard()
+- `MusicLive.kt`: MusicLive
 - `MusicLook.kt`: MusicPalette, MusicLook, musicInkOn(), musicAuroraColors()
 - `MusicLyricsChoices.kt`: MusicLyricsChoices
 - `MusicLyricsPanel.kt`: LyricsSize, readLines(), lyricInFocus(), lyricFit(), LyricsPanel(), lyricsSource(), LyricsRemote, sungShare()
@@ -2782,6 +2783,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicLibraryGroupsTest.kt`: MusicLibraryGroupsTest
 - `MusicLibrarySyncTest.kt`: MusicLibrarySyncTest
 - `MusicListenBrainzTest.kt`: MusicListenBrainzTest
+- `MusicLiveTest.kt`: MusicLiveTest
 - `MusicLyricsPanelTest.kt`: MusicLyricsPanelTest
 - `MusicLyricsSourceTest.kt`: MusicLyricsSourceTest
 - `MusicMenusTest.kt`: MusicMenusTest, MusicMenusGermanTest

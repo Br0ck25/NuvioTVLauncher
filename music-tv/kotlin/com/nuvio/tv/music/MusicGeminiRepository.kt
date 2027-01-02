@@ -135,7 +135,7 @@ internal class MusicGeminiRepository(private val library: MusicRuntime) {
                 is SearchResult.Track -> it.song
                 is SearchResult.Browse -> null
             }
-        }.filterNot { it.isVideo }
+        }.filterNot { it.isVideo }.let { if (MusicLive.isLive(suggestion.title)) it else MusicLive.studio(it) }
         if (songs.isEmpty()) return null
         val target = Song(
             videoId = "",

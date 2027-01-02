@@ -11,6 +11,7 @@ import com.music.bitchord.data.sources.TrackMatcher
 import com.nuvio.tv.R
 import com.nuvio.tv.core.media.NowPlayingLike
 import com.nuvio.tv.music.MusicLikes
+import com.nuvio.tv.music.MusicLive
 import com.nuvio.tv.music.MusicRuntime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -153,7 +154,7 @@ object RadioSongLike {
                 is SearchResult.Track -> it.song
                 else -> null
             }
-        }.filter { it.videoId.isNotBlank() }
+        }.filter { it.videoId.isNotBlank() }.let { if (MusicLive.isLive(target.title, target.album)) it else MusicLive.studio(it) }
         if (exact) return TrackMatcher.bestOfficialAudioForVideo(candidates, target)
         return TrackMatcher.best(candidates, target) ?: candidates.firstOrNull { !it.isVideo }
     }

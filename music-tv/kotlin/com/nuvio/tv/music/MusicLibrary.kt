@@ -189,6 +189,14 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         }
     }
 
+    /** Puts each of [songs] in the place of the song with that video id, where it goes by the same name. */
+    @Synchronized
+    internal fun replaceNamed(songs: Map<String, Song>) {
+        fun List<StoredSong>.changed() = map { old -> songs[old.videoId]?.takeIf { it.title == old.title && it.artist == old.artist }?.toStored() ?: old }.distinctBy { it.videoId }
+        changeLiked { it.changed() }
+        changePlaylists { lists -> lists.map { it.copy(songs = it.songs.changed()) } }
+    }
+
     /** Passes every song kept here through [change], and drops those from Recently Played that aren't [known] after it. */
     internal fun changeAll(change: (StoredSong) -> StoredSong, known: (StoredSong) -> Boolean) {
         fun List<StoredSong>.changed() = map(change).distinctBy { it.videoId }

@@ -642,7 +642,7 @@ class MusicAddonRegistryStore internal constructor(private val library: MusicRun
                 val candidate = hit.track.toSong(hit.config)
                 byId[candidate.videoId] = hit to candidate
             }
-            val ranked = TrackMatcher.ranked(byId.values.map { it.second }, target)
+            val ranked = TrackMatcher.ranked(byId.values.map { it.second }.filter { MusicLive.isLive(song) || !MusicLive.isLive(it) }, target)
             for (candidate in ranked.take(4)) {
                 if (System.currentTimeMillis() >= deadline) break
                 val source = byId[candidate.videoId]?.first ?: continue

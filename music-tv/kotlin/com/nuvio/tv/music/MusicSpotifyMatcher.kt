@@ -19,6 +19,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
+import kotlin.math.abs
 
 /** YouTube Music couldn't be asked, which is not the same as having no such song. [tooMuch]: it refuses, being asked too much. */
 internal class SearchFailed(val tooMuch: Boolean) : IllegalStateException()
@@ -39,6 +40,8 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
     private val json = Json { ignoreUnknownKeys = true }
     private val fileLock = Mutex()
     private var known: MutableMap<String, StoredSong>? = null
+    /** The Spotify ids found before live versions were told apart, and not looked at since ([reopen]). */
+    private var unchecked = emptySet<String>()
 
     override suspend fun remembered(tracks: List<SpotifyTrack>): Map<String, Song> = withContext(Dispatchers.IO) {
         fileLock.withLock { load().let { known -> tracks.mapNotNull { t -> known[t.id]?.let { t.id to it.toSong() } }.toMap() } }
@@ -86,7 +89,10 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
         val queries = TrackMatcher.queries(target).ifEmpty { listOf("${track.title} ${track.artist}".trim()) }
         // Some songs are only there as a video.
         val searches = queries.take(2).map { it to SearchFilter.SONGS } + (queries.first() to SearchFilter.VIDEOS)
-        val match = searches.firstNotNullOfOrNull { (words, filter) -> sameSong(search(words, filter), target) } ?: return null
+        val seen = ArrayList<Song>()
+        val match = searches.firstNotNullOfOrNull { (words, filter) -> search(words, filter).let { seen += it; sameSong(it, target) } }
+            // Only on a live album, which is better than not at all.
+            ?: sameSong(seen, target, live = true) ?: return null
         // Spotify's names and cover stay, so a row doesn't change under you when its song is found.
         val song = match.named(track.toPendingSong())
         return if (track.id.isBlank()) song else withContext(Dispatchers.IO) {
@@ -99,6 +105,35 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
             }
         }
     }
+
+    /**
+     * Forgets what an earlier version found for those of [tracks] whose song isn't as long as Spotify's, mostly live versions:
+     * they are found again when they play. Each only once, and never one picked by hand. Answers what they were.
+     */
+    suspend fun reopen(tracks: List<SpotifyTrack>): Map<SpotifyTrack, StoredSong> = withContext(Dispatchers.IO) {
+        fileLock.withLock {
+            val known = load()
+            val now = tracks.filter { it.id in unchecked && it.durationMs > 0 }.distinctBy { it.id }
+            if (now.isEmpty()) return@withLock emptyMap()
+            val picked = library.musicLibrary.picks.value.mapTo(HashSet()) { it.track }
+            val again = now.filter { it.id !in picked }.mapNotNull { track ->
+                known[track.id]?.takeIf { song -> TrackMatcher.secondsOf(song.durationText)?.let { abs(it - track.durationMs / 1000) > SAME_LENGTH_S } == true }?.let { track to it }
+            }.toMap()
+            if (again.isNotEmpty()) {
+                again.keys.forEach { known.remove(it.id) }
+                save()
+            }
+            unchecked = unchecked - now.mapTo(HashSet()) { it.id }
+            saveUnchecked()
+            again
+        }
+    }
+
+    private fun saveUnchecked() {
+        if (!library.removed) runCatching { uncheckedFile().writeText(unchecked.joinToString("\n")) }
+    }
+
+    private fun uncheckedFile() = File(context.filesDir, library.name(UNCHECKED))
 
     private suspend fun search(query: String, filter: SearchFilter): List<Song> {
         repeat(2) { attempt ->
@@ -120,7 +155,14 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
 
     private fun load(): MutableMap<String, StoredSong> = known ?: (
         runCatching { json.decodeFromString<Map<String, StoredSong>>(file().readText()) }.getOrDefault(emptyMap()).toMutableMap()
-    ).also { known = it }
+    ).also {
+        known = it
+        if (uncheckedFile().exists()) unchecked = runCatching { uncheckedFile().readLines().toSet() }.getOrDefault(emptySet())
+        else {
+            unchecked = it.keys.toSet()
+            saveUnchecked()
+        }
+    }
 
     private fun file() = file(context, library)
 
@@ -128,8 +170,9 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
         /**
          * The one of [found] that is the song [target] names, or null. Never simply the first: it would play under the other
          * song's name and cover. A title that only contains the other one, or names another version, has to be as long too.
+         * Nor a live version, unless [target] is one or [live] says that will do.
          */
-        fun sameSong(found: List<Song>, target: TrackMatcher.Target): Song? {
+        fun sameSong(found: List<Song>, target: TrackMatcher.Target, live: Boolean = MusicLive.isLive(target.title, target.album)): Song? {
             fun title(title: String, artist: String) = TrackMatcher.parseTitle(title, artist).core
             val wanted = title(target.title, target.artist)
             fun sameTitle(song: Song) = title(song.title, song.artist) == wanted
@@ -137,12 +180,13 @@ internal class MusicSpotifyMatcher(private val library: MusicRuntime, private va
             // Another singer's song of the same name is not it. Names in two scripts can't be compared; the length then decides.
             fun sameArtist(song: Song) = TrackMatcher.sharesArtist(target.artist, song.artist) ||
                 sameLength(song) && listOf(target.artist, song.artist).any { name -> name.isBlank() || name.any { it.isLetter() && it > LAST_LATIN } }
-            val theirs = found.filter(::sameArtist)
+            val theirs = found.filter { sameArtist(it) && (live || !MusicLive.isLive(it)) }
             val ranked = TrackMatcher.ranked(theirs, target)
             return ranked.firstOrNull(::sameTitle) ?: ranked.firstOrNull(::sameLength) ?: theirs.firstOrNull { sameTitle(it) && sameLength(it) }
         }
 
         const val FILE = "music_spotify_matches.json"
+        const val UNCHECKED = "music_spotify_unchecked"
         /** Where a song's match is kept: also the sign that [MusicSpotifyStore.forgetGuesses] is done. */
         fun file(context: Context, library: MusicRuntime) = File(context.filesDir, library.name(FILE))
 

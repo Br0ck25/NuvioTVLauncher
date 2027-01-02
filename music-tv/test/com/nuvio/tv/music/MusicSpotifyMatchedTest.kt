@@ -197,4 +197,30 @@ class MusicSpotifyMatchedTest {
         until { MusicLibrary.liked.value.map { it.videoId } == listOf("right", "nine") }
         assertEquals("nine", MusicSpotify.known(songs[8]).videoId)
     }
+
+    @Test
+    fun `a match from before that isn't as long as Spotify's is found again once, but not one picked by hand`() {
+        val runtime = MusicRuntime(3, AccountScope.MUSIC)
+        fun found(n: Int, length: String) = StoredSong("live$n", "Song Number $n", "Artist $n", durationText = length)
+        MusicSpotifyMatcher.file(app, runtime).writeText(Json.encodeToString(mapOf("t2" to found(2, "4:10"), "t3" to found(3, "3:01"), "t4" to found(4, "4:10"))))
+        runtime.musicLibrary.init(app)
+        runtime.musicLibrary.changePicks { listOf(StoredPick("t4", found(4, "4:10"), 1)) }
+        val tracks = (2..4).map { SpotifyTrack("t$it", "Song Number $it", "Artist $it", durationMs = 180_000) }
+        kotlinx.coroutines.runBlocking {
+            val matcher = MusicSpotifyMatcher(runtime, app)
+            assertEquals(listOf("live2"), matcher.reopen(tracks).values.map { it.videoId })
+            assertEquals(setOf("t3", "t4"), matcher.all().keys)
+            matcher.keep(listOf("t2"), found(2, "4:10").toSong())
+            assertTrue("once", matcher.reopen(tracks).isEmpty())
+            assertTrue("also after a restart", MusicSpotifyMatcher(runtime, app).reopen(tracks).isEmpty())
+        }
+        // In the library it is Spotify's own again, and a song of another name with that video stays.
+        val own = StoredSong("live2", "My Concert Film", "Me")
+        runtime.musicLibrary.changeLiked { listOf(found(2, "4:10")) }
+        val list = runtime.musicLibrary.createPlaylist("Mine")
+        runtime.musicLibrary.addToPlaylist(list.id, own.toSong())
+        runtime.musicLibrary.replaceNamed(mapOf("live2" to tracks[0].toPendingSong()))
+        assertEquals("sp:t2", runtime.musicLibrary.liked.value.single().videoId)
+        assertEquals("live2", runtime.musicLibrary.playlists.value.single().songs.single().videoId)
+    }
 }

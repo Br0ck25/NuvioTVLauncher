@@ -75,6 +75,8 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
     private val looking = HashMap<String, Deferred<Song?>>()
     private var ahead: Job? = null
     private var aheadFrom = 0L
+    /** What the last sync of the likes read. */
+    private var likedTracks = emptyList<SpotifyTrack>()
     private val _found = MutableStateFlow<Map<String, Song>>(emptyMap())
     /** The YouTube Music songs found so far, by Spotify id. */
     internal val found: StateFlow<Map<String, Song>> = _found.asStateFlow()
@@ -118,6 +120,8 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
                     runCatching { spotify(app).accountName() }.getOrNull()?.let(library.musicSpotifyWebSession::setName)
                 }
                 val count = syncing.await().getOrThrow()
+                reopen(app, likedTracks)
+                likedTracks = emptyList()
                 readAt = System.currentTimeMillis()
                 _state.update { it.copy(loading = false, liked = count) }
                 save(app, Saved(readAt, playlists, count))
@@ -250,6 +254,16 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
         }
     }
 
+    /** Those of [tracks] an earlier version found a wrong, mostly live, version for are Spotify's own again ([MusicSpotifyMatcher.reopen]). */
+    private suspend fun reopen(app: Context, tracks: List<SpotifyTrack>) {
+        val again = matcher(app).reopen(tracks)
+        if (again.isEmpty()) return
+        val ids = again.keys.mapTo(HashSet()) { it.id }
+        _found.update { it - ids }
+        library.musicLibrary.replaceNamed(again.entries.associate { (track, was) -> was.videoId to track.toPendingSong() })
+        if (library.musicSpotifyWebSession.state.value.connected) likes(app).reopened(ids)
+    }
+
     private suspend fun swap(app: Context, old: Set<String>, tracks: List<String>, now: Song) {
         _missing.update { it - tracks.toSet() }
         _found.update { it + tracks.associateWith { now } }
@@ -334,7 +348,7 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
     }
 
     private inner class Account(private val app: Context) : MusicSpotifyLikes.Remote {
-        override suspend fun liked() = spotify(app).liked()
+        override suspend fun liked() = spotify(app).liked().also { likedTracks = it }
         override suspend fun setLiked(tracks: List<String>, liked: Boolean) = spotify(app).setLiked(tracks, liked)
         override suspend fun find(song: Song): String? {
             matcher(app).trackOf(song.videoId)?.let { return it }
@@ -402,7 +416,12 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
     internal fun open(context: Context, browseId: String): MusicSpotifyPage {
         val app = context.applicationContext
         val spotify = spotify(app)
-        return MusicSpotifyPage(scope, found, PlayerQueue(app)) { onPage -> spotify.tracks(browseId.removePrefix(SPOTIFY_PAGE_PREFIX), onPage) }
+        return MusicSpotifyPage(scope, found, PlayerQueue(app)) { onPage ->
+            spotify.tracks(browseId.removePrefix(SPOTIFY_PAGE_PREFIX)) { soFar ->
+                reopen(app, soFar)
+                onPage(soFar)
+            }
+        }
             .also { it.load() }
     }
 

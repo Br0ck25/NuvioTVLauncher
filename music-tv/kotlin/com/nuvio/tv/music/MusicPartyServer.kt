@@ -354,6 +354,7 @@ private class MusicPartyServer(
             }
             .filter { it.videoId.isNotBlank() }
             .distinctBy { it.videoId }
+            .let { MusicLive.last(it, q) }
             .take(24)
         songs.forEach { foundSongs[it.videoId] = it }
         return JSONObject().apply {

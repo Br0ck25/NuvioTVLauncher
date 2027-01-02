@@ -98,6 +98,12 @@ internal class MusicSpotifyLikes(
         save(record)
     }
 
+    /** The songs found for [tracks] were taken back: they are Spotify's own again in the library. */
+    suspend fun reopened(tracks: Set<String>) = working.withLock {
+        record = record.copy(links = record.links.mapValues { (track, id) -> if (track in tracks) pendingId(track) else id })
+        save(record)
+    }
+
     private fun SpotifyLikesRecord.Change.now() = renamed[song.videoId]?.let { copy(song = it.toStored()) } ?: this
 
     /** Tells Spotify what changed here. What fails is kept for the next time. */

@@ -94,7 +94,7 @@ internal object MusicFilters {
      */
     fun Song.isUsable(): Boolean {
         if (!isYouTubeTrack()) return false
-        if (isVariant(title) || looksLikeTalk(title)) return false
+        if (isVariant(title) || looksLikeTalk(title) || MusicLive.isLive(this)) return false
         val duration = durationMillis()
         return duration == 0L || duration in 45_000L..900_000L
     }

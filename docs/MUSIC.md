@@ -39,6 +39,8 @@ NuvioPlusIPTV's Music, taken whole in the 1.2.0 port (`UPSTREAM_BASE`). It is a 
   (`MusicSpotifyMatcher.sameSong`), never just the first result: that would play under the picked song's name. Never do it for a whole list: YouTube refuses that many searches.
   Playlists copied before 1.3.0-beta.4 are ordinary playlists with some wrong songs; `MusicSpotifyCopies.kt` corrects each once.
   Fix Song Match in a song's menu (`MusicFixMatch.kt`, `MusicSpotifyStore.fix`) corrects one by hand; the pick for a Spotify track (`StoredPick`) syncs with the library.
+  Live versions: `MusicLive.kt` tells them by their title or album. Radio, mixes and matches take the studio version unless the song itself is live;
+  `MusicSpotifyMatcher.reopen` finds older matches of the wrong length again, once.
   Library's Artists and Albums (`MusicLibraryGroups.kt`) group your songs by name, as Spotify's come without YouTube's ids;
   a page of your own songs has an id starting with `library:`.
   Lists can be thousands of songs: save them through `MusicSaver`, not on the main thread;

@@ -126,7 +126,8 @@ internal object MusicLinks {
 
     private suspend fun searched(words: String): Song? =
         YtMusicRepository.searchPage(words, SearchFilter.SONGS).getOrNull()?.rows
-            ?.firstNotNullOfOrNull { (it as? SearchResult.Track)?.song ?: (it as? SearchResult.TopTrack)?.song }
+            ?.mapNotNull { (it as? SearchResult.Track)?.song ?: (it as? SearchResult.TopTrack)?.song }
+            ?.let { MusicLive.last(it, words) }?.firstOrNull()
 
     /** The one of [all] called [name], ignoring case, spaces and punctuation; else the first with [name] in it. */
     internal fun <T> bestNamed(name: String, all: List<T>, nameOf: (T) -> String): T? {
