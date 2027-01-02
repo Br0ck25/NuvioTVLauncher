@@ -21,9 +21,21 @@ import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.launcher.SettingsCategoryLaunch
+import com.nuvio.tv.data.local.LayoutPreferenceDataStore
+import com.nuvio.tv.livetv.calendar.SideMenuPages
+import com.nuvio.tv.livetv.data.LiveTvRepository
+import com.nuvio.tv.livetv.data.pagesWithNothingToSet
 import com.nuvio.tv.livetv.thumbs.SeekThumbSettings
+import com.nuvio.tv.livetv.ui.HomeCardSizeEntryPoint
 import com.nuvio.tv.ui.components.picture
 import com.nuvio.tv.ui.testing.assertNothingCutOff
+import dagger.hilt.internal.GeneratedComponent
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -172,6 +184,67 @@ class SettingsScreenTest {
         compose.onNode(isFocused()).assert(hasText("Playback Webhooks", ignoreCase = true))
     }
 
+    private val hideUnused = MutableStateFlow(true)
+
+    /** Settings with these pages (of [SideMenuPages]) off and unused. */
+    private fun withPagesOff(pages: MutableStateFlow<Set<String>>, test: () -> Unit) {
+        mockkStatic("com.nuvio.tv.livetv.data.PagesInUseKt")
+        val app = ApplicationProvider.getApplicationContext<SettingsTestApp>()
+        val repository = mockk<LiveTvRepository>()
+        every { repository.pagesWithNothingToSet(any()) } returns pages
+        val layout = mockk<LayoutPreferenceDataStore>(relaxed = true) {
+            every { hideUnusedSettings } returns hideUnused
+            every { pageCards } returns flowOf(null)
+        }
+        app.otherComponent = mockk<GeneratedComponent>(moreInterfaces = arrayOf(SettingsPagesOffEntryPoint::class, HomeCardSizeEntryPoint::class)) {
+            every { (this@mockk as SettingsPagesOffEntryPoint).liveTvRepository() } returns repository
+            every { (this@mockk as SettingsPagesOffEntryPoint).layoutPreferences() } returns layout
+            every { (this@mockk as HomeCardSizeEntryPoint).layoutPreferences() } returns layout
+        }
+        try {
+            test()
+        } finally {
+            app.otherComponent = null
+            unmockkStatic("com.nuvio.tv.livetv.data.PagesInUseKt")
+        }
+    }
+
+    private fun section(name: String) = compose.onAllNodes(hasContentDescription(name) or hasText(name)).fetchSemanticsNodes().size
+
+    /** Waits until the rail has [name], or no longer has it. */
+    private fun awaitSection(name: String, there: Boolean) = compose.waitUntil(5_000) { (section(name) > 0) == there }
+
+    @Test fun `a page that is off takes its settings out of the list, and brings them back`() {
+        val pages = MutableStateFlow(setOf(SideMenuPages.DISCOVER, SideMenuPages.LIVE_TV, SideMenuPages.SPORTS, SideMenuPages.YOUTUBE))
+        withPagesOff(pages) {
+            open(SettingsCategory.PLAYBACK) // The pages' own settings are just under it in the list
+            awaitSection("Live TV", there = false)
+            awaitSection("Sports", there = false)
+            assertTrue("the next one moves up", section("Music") > 0)
+            assertTrue("Discover keeps its ratings", section("Discover") > 0)
+            compose.picture("pages-off")
+            hideUnused.value = false
+            awaitSection("Live TV", there = true)
+            compose.picture("switch-off")
+            hideUnused.value = true
+            awaitSection("Live TV", there = false)
+            pages.value = emptySet()
+            awaitSection("Live TV", there = true)
+            awaitSection("Sports", there = true)
+        }
+    }
+
+    @Test fun `All Settings on a page that is off still opens its settings`() {
+        withPagesOff(MutableStateFlow(setOf(SideMenuPages.ON_DEMAND, SideMenuPages.MUSIC))) {
+            open(SettingsCategory.MUSIC)
+            awaitSection("On Demand", there = false)
+            assertTrue(section("Music") > 0)
+            compose.picture("music-off")
+            compose.waitUntil(5_000) { compose.onAllNodes(isFocused()).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNode(isFocused()).assert(hasText("Integrations"))
+        }
+    }
+
     @Test fun `the Downloads page's All Settings lands on Downloads, opened`() {
         open(SettingsCategory.PLAYBACK, section = PlaybackSection.DOWNLOADS)
         compose.onNode(isFocused()).assert(hasText("Downloads"))
@@ -201,6 +274,14 @@ class SettingsScreenTest {
 
     @Test fun `nothing on Themes and Look is cut off`() {
         open(SettingsCategory.APPEARANCE)
+        nothingCutOff()
+    }
+
+    @Test fun `nothing on Advanced is cut off, with its switch for unused settings`() {
+        open(SettingsCategory.ADVANCED)
+        press(Key.DirectionDown)
+        compose.onNode(isFocused()).assert(hasText("Hide Unused Settings"))
+        compose.picture("advanced-switch")
         nothingCutOff()
     }
 

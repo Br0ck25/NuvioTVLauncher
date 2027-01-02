@@ -125,6 +125,13 @@ class SettingsCatalogTest {
         }
     }
 
+    @Test
+    fun `a page with nothing left to set is left out and the rest stays`() {
+        val off = setOf(SettingsCategory.SPORTS, SettingsCategory.MUSIC)
+        val all = visibleSettingsCategories(isEssentialMode = false, isDebugBuild = false)
+        assertEquals(all - off, visibleSettingsCategories(isEssentialMode = false, isDebugBuild = false, off = off))
+    }
+
     private fun allCombinations(): List<List<SettingsCategory>> =
         listOf(true, false).flatMap { essential ->
             listOf(true, false).flatMap { debug ->

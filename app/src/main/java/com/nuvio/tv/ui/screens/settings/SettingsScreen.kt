@@ -229,13 +229,19 @@ fun SettingsScreen(
 
     val mobileSettingsView = com.nuvio.tv.mobile.rememberIsMobileView()
     val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
-    val visibleCategories = remember(isEssentialMode, isWatchPartyAvailable, mobileSettingsView, phoneDevice) {
+    // A page that is off can still be open (a remote button, a link): its All Settings shows its settings on this visit.
+    val askedFor by com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.collectAsStateWithLifecycle()
+    var shownAnyway by rememberSaveable { mutableStateOf(askedFor) }
+    remember(askedFor) { askedFor?.let { shownAnyway = it } }
+    val pagesOff = rememberSettingsPagesOff()
+    val visibleCategories = remember(isEssentialMode, isWatchPartyAvailable, mobileSettingsView, phoneDevice, pagesOff, shownAnyway) {
         visibleSettingsCategories(
             isEssentialMode = isEssentialMode,
             isDebugBuild = BuildConfig.IS_DEBUG_BUILD,
             // On a TV it is in the gear panel, which the phone view does not have.
             isWatchPartyAvailable = isWatchPartyAvailable && mobileSettingsView,
-            isPhone = phoneDevice
+            isPhone = phoneDevice,
+            off = pagesOff - setOfNotNull(shownAnyway)
         ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.LAUNCHER_BUTTONS } // A phone has no launcher role or remote buttons
     }
     val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category) }
@@ -525,9 +531,8 @@ fun SettingsScreen(
     }
 
     // A page that sent the user here for one section (nuTube's gear): open on it.
-    val requestedCategory by com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.collectAsStateWithLifecycle()
-    LaunchedEffect(requestedCategory, visibleSections) {
-        val wanted = requestedCategory ?: return@LaunchedEffect
+    LaunchedEffect(askedFor, visibleSections) {
+        val wanted = askedFor ?: return@LaunchedEffect
         val section = com.nuvio.tv.launcher.SettingsCategoryLaunch.pendingSection
         com.nuvio.tv.launcher.SettingsCategoryLaunch.pendingSection = null
         if (visibleSections.any { it.category == wanted }) {
