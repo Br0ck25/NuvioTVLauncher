@@ -77,6 +77,9 @@
     <string name="home_rows_option_ok_plays_game_hint">Držite OK za stran tekme</string>
     <string name="home_rows_option_soon">Prikažite tekme, ki se kmalu začnejo</string>
     <string name="home_rows_option_soon_hint">Po tekmah v živo tekme, ki se začnejo v naslednje pol ure</string>
+    <string name="home_rows_option_days">"Dni vnaprej"</string>
+    <string name="home_rows_option_days_hint">"Koliko dni tekem naj se pokaže, ko trenutno ni nobene"</string>
+    <string name="home_rows_days_today">"Samo danes"</string>
     <string name="home_rows_option_limit">Največ kartic v vrstici</string>
     <string name="home_rows_option_shape">Oblika kartice</string>
     <string name="home_rows_shape_auto">Enako kot postavitev začetnega zaslona</string>

@@ -206,6 +206,8 @@ class MuiSportsNavigationTest {
             assertNull(finishedCardScore(state, sides, true))
             if (state != GameState.POST) assertNull(finishedCardScore(state, sides, false))
         }
+        assertEquals(listOf(null, true, null), listOf(GameState.PRE, GameState.LIVE, GameState.POST).map { s -> liveCardScore(s, sides, false)?.contains("–") })
+        assertNull(liveCardScore(GameState.LIVE, sides, true))
         assertNull(finishedCardScore(GameState.POST, sides.take(1), false))
         assertNull(finishedCardScore(GameState.POST, listOf(side(false, null), sides.last()), false))
         assertNull(finishedCardScore(GameState.POST, listOf(sides.first(), side(true, " ")), false))

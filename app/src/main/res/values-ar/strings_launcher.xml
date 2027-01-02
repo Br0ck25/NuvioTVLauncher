@@ -191,6 +191,8 @@
     <string name="iptv_gear_manual_zoom">"تكبير يدوي"</string>
     <string name="quick_settings_all_settings">"كل الإعدادات"</string>
     <string name="quick_settings_screensaver">"شاشة التوقف"</string>
+    <string name="quick_settings_screen_off">"إطفاء الشاشة"</string>
+    <string name="screen_off_hint">"اضغط أي زر لإعادة الصورة"</string>
     <string name="quick_settings_bluetooth">"البلوتوث"</string>
     <string name="quick_settings_audio_output">"إخراج الصوت"</string>
     <string name="quick_settings_accessibility">"إمكانية الوصول"</string>

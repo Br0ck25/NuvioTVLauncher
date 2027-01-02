@@ -702,6 +702,11 @@ fun HomeRowOptionsDialog(
         "several" -> { SportsRowMixDialog(sportsChoices, row.source, onPick = { save(row.copy(source = it)) }, onDismiss = { choosing = null }); return }
         "sort" -> { ChoiceDialog(stringResource(R.string.home_rows_option_sort), sortLabels, row.sort, { save(row.copy(sort = it)) }, { choosing = null }); return }
         "shape" -> { ChoiceDialog(stringResource(R.string.home_rows_option_shape), shapeLabels, row.shape, { save(row.copy(shape = it)) }, { choosing = null }); return }
+        "days" -> {
+            val days = HomeLiveRow.DAYS_AHEAD_CHOICES.map { it.toString() to daysAheadLabel(it) }
+            ChoiceDialog(stringResource(R.string.home_rows_option_days), days, row.daysAhead.toString(), { save(row.copy(daysAhead = it.toInt())) }, { choosing = null })
+            return
+        }
         "ok_game" -> {
             ChoiceDialog(
                 stringResource(R.string.home_rows_option_ok),
@@ -783,6 +788,14 @@ fun HomeRowOptionsDialog(
                         onToggle = { save(row.copy(startingSoon = !row.startingSoon)) }
                     )
                 }
+                item(key = "days") {
+                    SettingsActionRow(
+                        title = stringResource(R.string.home_rows_option_days),
+                        subtitle = stringResource(R.string.home_rows_option_days_hint),
+                        value = daysAheadLabel(row.daysAhead),
+                        onClick = { choosing = "days" }
+                    )
+                }
                 item(key = "ok") {
                     SettingsActionRow(
                         title = stringResource(R.string.home_rows_option_ok),
@@ -845,3 +858,7 @@ fun HomeRowOptionsDialog(
         }
     }
 }
+
+@Composable
+private fun daysAheadLabel(days: Int): String =
+    if (days == 0) stringResource(R.string.home_rows_days_today) else pluralStringResource(R.plurals.iptv_settings_days, days, days)

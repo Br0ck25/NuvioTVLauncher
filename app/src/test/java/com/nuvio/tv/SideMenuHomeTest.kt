@@ -26,7 +26,7 @@ class SideMenuHomeTest {
     @Before fun pages() {
         compose.setContent {
             nav = rememberNavController()
-            NavHost(nav, Screen.Home.route) { listOf(Screen.Home, Screen.LiveTv, Screen.Library).forEach { composable(it.route) {} } }
+            NavHost(nav, Screen.Home.route) { listOf(Screen.Home, Screen.LiveTv, Screen.Library, Screen.Search, Screen.Settings).forEach { composable(it.route) {} } }
         }
         compose.waitForIdle()
     }
@@ -37,6 +37,39 @@ class SideMenuHomeTest {
     fun `after a link opened Live TV over Home`() {
         compose.runOnUiThread { nav.navigate(Screen.LiveTv.route) }
         compose.waitForIdle()
+        pick(Screen.Home.route)
+        assertEquals(Screen.Home.route, page)
+    }
+
+    private fun back() { compose.runOnUiThread { nav.popBackStack() }; compose.waitForIdle() }
+
+    @Test
+    fun `back from Settings returns to the page it was picked on`() {
+        for (from in listOf(Screen.Library, Screen.LiveTv, Screen.Search)) {
+            pick(from.route)
+            pick(Screen.Settings.route)
+            assertEquals(Screen.Settings.route, page)
+            back()
+            assertEquals(from.route, page)
+        }
+        pick(Screen.Home.route)
+        pick(Screen.Settings.route)
+        back()
+        assertEquals(Screen.Home.route, page)
+    }
+
+    @Test
+    fun `another page picked in Settings opens, and neither brings Settings back`() {
+        pick(Screen.Library.route)
+        pick(Screen.Settings.route)
+        pick(Screen.LiveTv.route)
+        assertEquals(Screen.LiveTv.route, page)
+        pick(Screen.Library.route)
+        assertEquals(Screen.Library.route, page)
+        pick(Screen.Settings.route)
+        pick(Screen.Library.route)
+        assertEquals("the page under it", Screen.Library.route, page)
+        pick(Screen.Settings.route)
         pick(Screen.Home.route)
         assertEquals(Screen.Home.route, page)
     }

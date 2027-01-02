@@ -190,6 +190,8 @@
     <string name="iptv_gear_manual_zoom">"Elle yakınlaştırma"</string>
     <string name="quick_settings_all_settings">"Tüm Ayarlar"</string>
     <string name="quick_settings_screensaver">"Ekran Koruyucu"</string>
+    <string name="quick_settings_screen_off">"Ekranı Kapat"</string>
+    <string name="screen_off_hint">"Görüntüyü geri getirmek için herhangi bir tuşa basın"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Ses Çıkışı"</string>
     <string name="quick_settings_accessibility">"Erişilebilirlik"</string>

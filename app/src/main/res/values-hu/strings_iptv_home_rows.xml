@@ -75,6 +75,9 @@
     <string name="home_rows_option_ok_plays_game_hint">Tartsd lenyomva az OK-t a meccsoldalhoz</string>
     <string name="home_rows_option_soon">Hamarosan kezdődő meccsek mutatása</string>
     <string name="home_rows_option_soon_hint">Az élő meccsek után a következő fél órában kezdődő meccsek</string>
+    <string name="home_rows_option_days">"Napok előre"</string>
+    <string name="home_rows_option_days_hint">"Hány nap meccsei látszanak, ha éppen egy sem zajlik"</string>
+    <string name="home_rows_days_today">"Csak ma"</string>
     <string name="home_rows_option_limit">Kártyák maximális száma a sorban</string>
     <string name="home_rows_option_shape">Kártyaforma</string>
     <string name="home_rows_shape_auto">Ugyanaz, mint a kezdőlap-elrendezésed</string>

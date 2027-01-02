@@ -53,6 +53,9 @@
     <string name="home_rows_option_ok_plays_game_hint">"OK gedrückt halten für die Spielseite"</string>
     <string name="home_rows_option_soon">"Bald beginnende Spiele zeigen"</string>
     <string name="home_rows_option_soon_hint">"Nach den Live-Spielen die Spiele, die in der nächsten halben Stunde beginnen"</string>
+    <string name="home_rows_option_days">"Tage im Voraus"</string>
+    <string name="home_rows_option_days_hint">"Wie viele Tage an Spielen gezeigt werden, wenn gerade keines läuft"</string>
+    <string name="home_rows_days_today">"Nur heute"</string>
     <string name="home_rows_option_limit">"Höchstens so viele Karten in der Reihe"</string>
     <string name="home_rows_option_shape">"Kartenform"</string>
     <string name="home_rows_shape_auto">"Wie dein Startseiten-Layout"</string>

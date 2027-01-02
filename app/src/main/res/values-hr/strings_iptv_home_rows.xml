@@ -76,6 +76,9 @@
     <string name="home_rows_option_ok_plays_game_hint">Drži OK za stranicu utakmice</string>
     <string name="home_rows_option_soon">Prikaži utakmice koje uskoro počinju</string>
     <string name="home_rows_option_soon_hint">Nakon utakmica uživo, utakmice koje počinju u sljedećih pola sata</string>
+    <string name="home_rows_option_days">"Dana unaprijed"</string>
+    <string name="home_rows_option_days_hint">"Koliko dana utakmica prikazati kada nijedna nije u tijeku"</string>
+    <string name="home_rows_days_today">"Samo danas"</string>
     <string name="home_rows_option_limit">Najviše kartica u redu</string>
     <string name="home_rows_option_shape">Oblik kartice</string>
     <string name="home_rows_shape_auto">Isto kao tvoj izgled početne stranice</string>

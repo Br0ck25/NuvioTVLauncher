@@ -53,6 +53,9 @@
     <string name="home_rows_option_ok_plays_game_hint">"OK 長押しで試合ページ"</string>
     <string name="home_rows_option_soon">"まもなく始まる試合を表示"</string>
     <string name="home_rows_option_soon_hint">"ライブ中の試合のあと、30 分以内に始まる試合"</string>
+    <string name="home_rows_option_days">"何日先まで"</string>
+    <string name="home_rows_option_days_hint">"今行われている試合がないとき、何日分の試合を表示するか"</string>
+    <string name="home_rows_days_today">"今日のみ"</string>
     <string name="home_rows_option_limit">"行の最大カード数"</string>
     <string name="home_rows_option_shape">"カードの形"</string>
     <string name="home_rows_shape_auto">"ホームのレイアウトと同じ"</string>

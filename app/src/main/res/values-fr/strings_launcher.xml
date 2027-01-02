@@ -188,6 +188,8 @@
     <string name="iptv_gear_manual_zoom">"Zoom manuel"</string>
     <string name="quick_settings_all_settings">"Tous les paramètres"</string>
     <string name="quick_settings_screensaver">"Économiseur d\'écran"</string>
+    <string name="quick_settings_screen_off">"Éteindre l’écran"</string>
+    <string name="screen_off_hint">"Appuyez sur n’importe quelle touche pour retrouver l’image"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Sortie audio"</string>
     <string name="quick_settings_accessibility">"Accessibilité"</string>

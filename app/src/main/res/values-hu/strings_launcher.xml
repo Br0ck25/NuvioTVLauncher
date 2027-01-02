@@ -186,6 +186,8 @@
     <string name="iptv_gear_manual_zoom">"Kézi nagyítás"</string>
     <string name="quick_settings_all_settings">"Minden beállítás"</string>
     <string name="quick_settings_screensaver">"Képernyővédő"</string>
+    <string name="quick_settings_screen_off">"Képernyő ki"</string>
+    <string name="screen_off_hint">"Nyomj meg egy gombot a kép visszahozásához"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Hangkimenet"</string>
     <string name="quick_settings_accessibility">"Kisegítő lehetőségek"</string>

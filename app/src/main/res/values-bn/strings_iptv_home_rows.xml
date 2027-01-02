@@ -75,6 +75,9 @@
     <string name="home_rows_option_ok_plays_game_hint">গেমের পেজের জন্য OK ধরে রাখুন</string>
     <string name="home_rows_option_soon">শীঘ্রই শুরু হতে যাওয়া গেম দেখান</string>
     <string name="home_rows_option_soon_hint">লাইভ গেমগুলোর পরে, পরবর্তী আধ ঘণ্টায় শুরু হতে যাওয়া গেমগুলো</string>
+    <string name="home_rows_option_days">"কত দিন আগে"</string>
+    <string name="home_rows_option_days_hint">"এখন কোনো খেলা না চললে কত দিনের খেলা দেখানো হবে"</string>
+    <string name="home_rows_days_today">"শুধু আজ"</string>
     <string name="home_rows_option_limit">রোতে সবচেয়ে বেশি কার্ড</string>
     <string name="home_rows_option_shape">কার্ডের আকার</string>
     <string name="home_rows_shape_auto">আপনার হোম লেআউটের মতোই</string>

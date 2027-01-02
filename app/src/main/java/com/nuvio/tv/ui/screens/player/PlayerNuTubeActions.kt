@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
+import androidx.compose.material.icons.filled.TvOff
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -188,6 +189,11 @@ internal fun PlayerNuTubeActions(
                     downFocusRequester = down, onFocused = onResetHideTimer
                 )
             }
+            if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) ControlButton( // A phone has its own button for it
+                icon = Icons.Default.TvOff,
+                contentDescription = stringResource(R.string.quick_settings_screen_off),
+                onClick = com.nuvio.tv.launcher.ScreenOff::start, downFocusRequester = down, onFocused = onResetHideTimer
+            )
             if (!underVideo) onYouTubeChat?.let { chat ->
                 ControlButton(
                     icon = Icons.Default.Forum,

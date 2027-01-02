@@ -53,6 +53,9 @@
     <string name="home_rows_option_ok_plays_game_hint">"اضغط مطولًا على OK لصفحة المباراة"</string>
     <string name="home_rows_option_soon">"إظهار المباريات التي تبدأ قريبًا"</string>
     <string name="home_rows_option_soon_hint">"بعد المباريات المباشرة، المباريات التي تبدأ خلال نصف الساعة القادمة"</string>
+    <string name="home_rows_option_days">"عدد الأيام القادمة"</string>
+    <string name="home_rows_option_days_hint">"كم يومًا من المباريات يظهر عندما لا توجد مباراة الآن"</string>
+    <string name="home_rows_days_today">"اليوم فقط"</string>
     <string name="home_rows_option_limit">"أقصى عدد للبطاقات في الصف"</string>
     <string name="home_rows_option_shape">"شكل البطاقات"</string>
     <string name="home_rows_shape_auto">"مثل تخطيط الصفحة الرئيسية"</string>

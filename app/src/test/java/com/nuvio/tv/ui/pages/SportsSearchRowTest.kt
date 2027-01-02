@@ -33,7 +33,7 @@ class SportsSearchRowTest : EveryScreen("sports in search") {
     @Composable override fun Page() {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = NuvioTheme.spacing.lg)) {
             SportsSearchCards(
-                listOf(game("live", GameState.LIVE, "BYU", "Georgia"), game("soon", GameState.PRE, "Wolverhampton Wanderers", "Brighton & Hove Albion"), game("later", GameState.PRE, "Bills", "Jets")),
+                listOf(game("live", GameState.LIVE, "Comets", "Harbor"), game("soon", GameState.PRE, "Wolverhampton Wanderers", "Brighton & Hove Albion"), game("later", GameState.PRE, "Bills", "Jets")),
                 remember { FocusRequester() }, null, homePosterCardStyle(126, 12.dp), use24h = false, hideScores = false, reminders = setOf("later"), onOpen = {}, onInfo = {}
             )
         }

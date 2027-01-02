@@ -176,6 +176,8 @@
     <string name="iptv_gear_manual_zoom">"Zoom manual"</string>
     <string name="quick_settings_all_settings">"Todas as configurações"</string>
     <string name="quick_settings_screensaver">"Protetor de tela"</string>
+    <string name="quick_settings_screen_off">"Desligar ecrã"</string>
+    <string name="screen_off_hint">"Prima qualquer botão para voltar a ver a imagem"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Saída de áudio"</string>
     <string name="quick_settings_accessibility">"Acessibilidade"</string>

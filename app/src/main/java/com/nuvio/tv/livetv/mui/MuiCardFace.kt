@@ -1,5 +1,10 @@
 package com.nuvio.tv.livetv.mui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
 import android.graphics.Bitmap
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
@@ -70,6 +75,27 @@ internal fun faceFacts(ev: SportsEvent, sides: List<Side>, hideScores: Boolean):
     return FaceFacts(sides.map { it.team.name }, sides.map { it.team.abbr.ifBlank { it.team.name.trim().substringAfterLast(' ').take(3).uppercase() } }, scores, paler)
 }
 
+/** A finished game's score, in the same order as the two crests (some sports have the home side first). */
+internal fun finishedCardScore(state: GameState, sides: List<Side>, hideScores: Boolean): String? =
+    if (state == GameState.POST) cardScore(sides, hideScores) else null
+
+/** The score of a game that is on. */
+internal fun liveCardScore(state: GameState, sides: List<Side>, hideScores: Boolean): String? =
+    if (state == GameState.LIVE) cardScore(sides, hideScores) else null
+
+private fun cardScore(sides: List<Side>, hideScores: Boolean): String? {
+    if (hideScores || sides.size != 2) return null
+    val (left, right) = sides.map { it.score?.replace(OVERS, "") }
+    return if (left.isNullOrBlank() || right.isNullOrBlank()) null else "$left – $right"
+}
+
+/** The dark pill on a game's card: its time, or its score. */
+@Composable
+internal fun CardPill(text: String, modifier: Modifier) = MuiText(
+    text, size = 12, weight = FontWeight.Bold, color = INK, maxLines = 1,
+    modifier = modifier.clip(RoundedCornerShape(50)).background(PILL).padding(horizontal = 8.dp, vertical = 2.dp)
+)
+
 // ------------------------------------------------------------------ where everything goes
 
 internal class CrestSpot(val x: Float, val y: Float, val size: Float)
@@ -118,6 +144,7 @@ private fun rgb(c: Color) = doubleArrayOf(c.red.toDouble(), c.green.toDouble(), 
 
 private val FAINT = Color(0xFFAAB4C5) // theme-check: ok: on the teams' own colours
 private val BOX = Color(0x80000000) // theme-check: ok: behind a score, on the teams' own colours
+private val PILL = Color(0xAD000000) // theme-check: ok: behind words on the teams' own colours
 private val INK = Color(0xFFFFFFFF) // theme-check: ok: on the teams' own colours
 private const val FACE_PALE = 0.6f
 

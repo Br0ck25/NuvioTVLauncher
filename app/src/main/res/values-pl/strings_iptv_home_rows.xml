@@ -53,6 +53,9 @@
     <string name="home_rows_option_ok_plays_game_hint">"Przytrzymaj OK, aby otworzyć stronę meczu"</string>
     <string name="home_rows_option_soon">"Pokazuj mecze, które wkrótce się zaczną"</string>
     <string name="home_rows_option_soon_hint">"Po meczach na żywo mecze zaczynające się w ciągu pół godziny"</string>
+    <string name="home_rows_option_days">"Dni naprzód"</string>
+    <string name="home_rows_option_days_hint">"Z ilu dni pokazywać mecze, gdy żaden teraz nie trwa"</string>
+    <string name="home_rows_days_today">"Tylko dzisiaj"</string>
     <string name="home_rows_option_limit">"Najwięcej kart w rzędzie"</string>
     <string name="home_rows_option_shape">"Kształt kart"</string>
     <string name="home_rows_shape_auto">"Jak układ ekranu głównego"</string>

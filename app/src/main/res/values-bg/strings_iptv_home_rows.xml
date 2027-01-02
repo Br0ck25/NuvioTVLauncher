@@ -75,6 +75,9 @@
     <string name="home_rows_option_ok_plays_game_hint">Задръжте OK за страницата на мача</string>
     <string name="home_rows_option_soon">Показване на мачове, започващи скоро</string>
     <string name="home_rows_option_soon_hint">След мачовете на живо — мачове, започващи в следващия половин час</string>
+    <string name="home_rows_option_days">"Дни напред"</string>
+    <string name="home_rows_option_days_hint">"Колко дни с мачове да се показват, когато в момента няма мач"</string>
+    <string name="home_rows_days_today">"Само днес"</string>
     <string name="home_rows_option_limit">Максимален брой карти в реда</string>
     <string name="home_rows_option_shape">Форма на картите</string>
     <string name="home_rows_shape_auto">Същото като подредбата на началния Ви екран</string>

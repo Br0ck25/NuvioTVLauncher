@@ -1739,15 +1739,6 @@ private fun MyRows(
     }
 }
 
-/** Use the same order as the two crests, including home-first sports. */
-internal fun finishedCardScore(state: GameState, sides: List<Side>, hideScores: Boolean): String? {
-    if (hideScores || state != GameState.POST || sides.size != 2) return null
-    val left = sides[0].score
-    val right = sides[1].score
-    if (left.isNullOrBlank() || right.isNullOrBlank()) return null
-    return "$left – $right"
-}
-
 /**
  * A game as the design's card: both team colours blended across (taken from the crests), the white
  * league mark on top, both crests, a LIVE tag while it is on; the name and the time and channel sit
@@ -1800,6 +1791,7 @@ internal fun MuiMatchCard(
     val facts = if (crests && style.hasFace) remember(ev, hideScores) { faceFacts(ev, sides, hideScores) } else null
     val badge = (if (facts?.scores != null && ev.state == GameState.POST) displayStatus(LocalContext.current, ev) else finishedCardScore(ev.state, sides, hideScores))
         ?: if (ev.state != GameState.LIVE && !midnightFight) startLabel(LocalContext.current, ev, use24h) else null
+    val liveScore = if (facts?.scores == null) liveCardScore(ev.state, sides, hideScores) else null
     val day = remember(ev.startMs, midnightFight, dates) { dates.label(ev.startMs, midnightFight) }
     val tag = remember(channelName) { channelName?.let { shortChannelName(it) } }
     val spread = rememberSpread(ev, hideScores)
@@ -1855,8 +1847,7 @@ internal fun MuiMatchCard(
                 if (playing) MuiText(stringResource(R.string.iptv_sports_playing_badge), size = 12, weight = FontWeight.Black, color = Mui.onAccent, maxLines = 1,
                     modifier = Modifier.align(Alignment.TopStart).padding(ch * 0.07f).clip(RoundedCornerShape(50)).background(Mui.accent).padding(horizontal = 8.dp, vertical = 2.dp))
                 else if (ev.state == GameState.LIVE) MuiLiveTag(Modifier.align(Alignment.TopStart).padding(ch * 0.07f), pill = true)
-                else if (badge != null) MuiText(badge, size = 12, weight = FontWeight.Bold, color = Color.White, maxLines = 1,
-                    modifier = Modifier.align(Alignment.TopStart).padding(ch * 0.07f).clip(RoundedCornerShape(50)).background(Color(0xAD000000)).padding(horizontal = 8.dp, vertical = 2.dp))
+                else if (badge != null) CardPill(badge, Modifier.align(Alignment.TopStart).padding(ch * 0.07f))
                 if (reminded) Icon(Icons.Filled.NotificationsActive, null, tint = Color.White, modifier = Modifier.align(Alignment.TopEnd).padding(ch * 0.07f).size(ch * 0.14f))
                 if (league != null && imagesReady) GameLeagueBadge(league, rowArtwork.badges, ch, fullArt, if (ch > cw) 0.29f else 0.17f) // A tall card (Home): under the time, not beside it
                 if (showImage || (crests && !imagesReady)) Unit
@@ -1879,7 +1870,7 @@ internal fun MuiMatchCard(
                     Column(Modifier.fillMaxSize().padding(horizontal = 14.dp).padding(top = 28.dp), verticalArrangement = Arrangement.Center) {
                         if (two) {
                             MuiText(sides[0].team.name, size = 16, weight = FontWeight.Bold, maxLines = 1)
-                            MuiText(stringResource(R.string.iptv_calendar_vs), size = 12, color = Color(0xFFE6E8EC))
+                            MuiText(liveScore ?: stringResource(R.string.iptv_calendar_vs), size = 12, color = Color(0xFFE6E8EC))
                             MuiText(sides[1].team.name, size = 16, weight = FontWeight.Bold, maxLines = 1)
                         } else {
                             MuiText(ev.title, size = 17, weight = FontWeight.Bold, maxLines = 2)
@@ -1887,6 +1878,7 @@ internal fun MuiMatchCard(
                         }
                     }
                 }
+                if (liveScore != null && (crests || showImage)) CardPill(liveScore, Modifier.align(Alignment.BottomCenter).padding(bottom = ch * 0.04f))
             }
         }
         MuiText(caption, size = 16, strong = true, modifier = Modifier.padding(top = 8.dp), maxLines = 1)

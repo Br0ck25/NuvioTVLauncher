@@ -130,7 +130,7 @@ class LauncherSettingsSyncTest {
         "launcher_cameras", "local_playback_webhook", "nuvio_simkl_auth", "seekr", "simkl_auth_v2", "youtube_account_scopes_v3",
         "livetv_cloud_sync", "livetv_drive_folders", "livetv_drive_sync", "profile_keys", "setup_sync_vault",
         // Files on this device, history, and what is only remembered to save time
-        "addon_manifest_cache", "bad_stream_links", "calendar_home", "cloud_library_playback_progress",
+        "addon_manifest_cache", "bad_stream_links", "calendar_home", "crashed_since_asked", "cloud_library_playback_progress",
         "cloud_library_playback_sessions", "discover_ai_spend", "discover_rating_limit", "dismissed_signatures",
         "external_playback_pending", "launcher_recent_apps", "live_mpeg2_report", "live_tv_launcher_rows", "livetv_catchup_links", "livetv_crash_catcher",
         "livetv_network_folder_info", "livetv_once", "livetv_recording_about", "livetv_recording_art",

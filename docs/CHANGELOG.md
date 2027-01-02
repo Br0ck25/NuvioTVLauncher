@@ -37,6 +37,11 @@ Everything since 1.3.0-beta.4.
 - Music: signing in to Last.fm works again. Scan a code with your phone and allow it on Last.fm's page; the phone app opens the page itself.
 - Continue Watching: leaving a finished episode with the Home button shows the next one. The row stayed on the finished episode until the app restarted.
 - Live TV: with Keep Live TV Playing on Home on, Play It in a Small Window lets the channel play on in the small window on every page, where you can move it or close it. It is off until you turn it on. (Asked for by panda.)
+- Settings: Back returns to the page you opened it from, such as Sports or Live TV. It used to go to the start page. (GitHub issue 152.)
+- Home: a Sports row has Days Ahead, for how many days of games it shows when none is on now: Today Only, or 1, 2, 3 or 7 days. (GitHub issue 136.)
+- Sports: a game that is on shows its score on the tile in every design, on Home and on the Sports page. Hide Scores still hides it.
+- Screen Off: a new button in Music and nuTube, and a tile in Quick Settings. The picture goes black, the sound plays on, and any button brings it back. (GitHub issue 126.)
+- nuTube: Save to Playlist is with the other buttons under the video instead of behind the arrow.
 - Collections with tabs: a highlighted title's logo, genres and description stay as they first show, and only what is missing is filled in. A description in the language you chose for TMDB still takes the catalog's place. (Thanks to dondarrion.)
 - Quick Settings on TCL TVs: Display opens the TV's display settings and Audio Output its sound settings. (Thanks to dondarrion.)
 - Discover set to Off takes away only its page: its rows on Home stay, as they did before beta 4. To hide the rows too, turn them off in Settings › Discover.

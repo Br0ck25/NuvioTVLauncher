@@ -187,6 +187,8 @@
     <string name="iptv_gear_manual_zoom">"Ruční zvětšení"</string>
     <string name="quick_settings_all_settings">"Všechna nastavení"</string>
     <string name="quick_settings_screensaver">"Spořič obrazovky"</string>
+    <string name="quick_settings_screen_off">"Vypnout obrazovku"</string>
+    <string name="screen_off_hint">"Stisknutím libovolného tlačítka obraz vrátíte"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Zvukový výstup"</string>
     <string name="quick_settings_accessibility">"Usnadnění"</string>

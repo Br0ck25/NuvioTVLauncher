@@ -4,6 +4,9 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.youtube.AccountScope
 import fi.iki.elonen.NanoHTTPD
+import io.mockk.every
+import io.mockk.mockkObject
+import io.mockk.unmockkAll
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -21,8 +24,8 @@ import java.security.MessageDigest
 @Config(sdk = [34], application = android.app.Application::class)
 class LastFmSignInTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
-    private val lastFm = MusicRuntime(1, AccountScope.MUSIC).musicScrobbler
-    private val before = lastFm.credentials to lastFm.endpoint
+    private lateinit var lastFm: MusicScrobblerStore
+    private lateinit var before: Pair<Pair<String, String>, String>
     private val asked = ArrayList<Map<String, String>>()
     private var session = """{"error":14,"message":"This token has not been authorized"}"""
 
@@ -37,6 +40,11 @@ class LastFmSignInTest {
     }
 
     @Before fun start() {
+        mockkObject(MusicSecurePreferencesStore.Companion)
+        every { MusicSecurePreferencesStore.create(any(), any()) } answers { context.getSharedPreferences(secondArg(), Context.MODE_PRIVATE) }
+        runBlocking { MusicRuntime.attach(1, AccountScope.MUSIC) {} }
+        lastFm = MusicScrobbler
+        before = lastFm.credentials to lastFm.endpoint
         server.start(NanoHTTPD.SOCKET_READ_TIMEOUT, true)
         lastFm.credentials = "key" to "secret"
         lastFm.endpoint = "http://127.0.0.1:${server.listeningPort}/2.0/"
@@ -47,6 +55,8 @@ class LastFmSignInTest {
         lastFm.credentials = before.first
         lastFm.endpoint = before.second
         server.stop()
+        MusicRuntime.current?.close(context)
+        unmockkAll()
     }
 
     @Test fun `it waits until the app is allowed, then signs in and turns on scrobbling`() = runBlocking {

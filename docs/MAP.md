@@ -606,7 +606,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GuideFocusTargets.kt`: GuideFocusTargets
 - `GuideRowCells.kt`: guideRenderWindow(), archiveRenderWindow(), guideKeptShows(), guideCellShows()
 - `GuideTitlePace.kt`: GuideTitlePace
-- `MuiCardFace.kt`: hasFace, labelRes, FaceFacts, faceFacts(), CrestSpot, FaceFrame, faceTurned(), MuiCardFace(), FaceCrests()
+- `MuiCardFace.kt`: hasFace, labelRes, FaceFacts, faceFacts(), finishedCardScore(), liveCardScore(), CardPill(), CrestSpot, FaceFrame, faceTurned(), +2
 - `MuiCardSize.kt`: rememberMuiWideCardSize(), rememberMuiPosterSize(), muiFactor(), MuiPartScale()
 - `MuiCrestEdge.kt`: drawCrest(), CrestEdge(), MovingCrests()
 - `MuiFullScreenExit.kt`: MuiFullScreenExit
@@ -4017,7 +4017,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiRecordGame.kt`: muiLengthLabel(), MuiRecordGameDialog()
 - `MuiScheduleRecording.kt`: MuiScheduleRecording(), recordingStartMs()
 - `MuiSearch.kt`: MuiSearchTab, tabsFor(), muiSearchStartTab(), MuiSearchModel, rememberMuiSearch(), MuiSearchFilter(), MuiSearchSettingsPanel(), after()
-- `MuiSports.kt`: CARD_W, CARD_H, MuiSportsScreen(), latestCopy(), rightEdgeFade(), Note(), sportVector(), LeagueDisc(), rememberLeagueLogo(), rememberTeamLogoUrl(), +28
+- `MuiSports.kt`: CARD_W, CARD_H, MuiSportsScreen(), latestCopy(), rightEdgeFade(), Note(), sportVector(), LeagueDisc(), rememberLeagueLogo(), rememberTeamLogoUrl(), +27
 - `MuiSportsPanel.kt`: MuiSportsSidePanel(), shortScore(), PanelScoreBand()
 - `MuiTheme.kt`: MuiSyncColors(), MuiTheme(), MuiSound, muiKeySound(), MuiPlayingBars(), MuiMarks, MuiLeagueMark(), officialLeagueColor(), lighter(), deepen(), +12
 - `MuiTitleHero.kt`: MuiTitleHero()

@@ -62,6 +62,8 @@ data class HomeLiveRow(
     val playsGame: Boolean = false,
     /** Sports: fill the row with games starting soon (always after the live ones). */
     val startingSoon: Boolean = true,
+    /** Sports: how many days after today its next games may be, when none is on now; 0 = today only. */
+    val daysAhead: Int = DAYS_AHEAD,
     /** [SHAPE_AUTO] (as the Home layout's cards), [SHAPE_PORTRAIT] or [SHAPE_LANDSCAPE]. */
     val shape: String = SHAPE_AUTO,
     /**
@@ -119,6 +121,10 @@ data class HomeLiveRow(
         fun isKey(key: String): Boolean = key.startsWith(KEY_PREFIX)
         fun idOf(key: String): String? = key.takeIf(::isKey)?.removePrefix(KEY_PREFIX)
 
+        /** The furthest a Sports row looks, and how far it does until changed. */
+        const val DAYS_AHEAD = 7
+        val DAYS_AHEAD_CHOICES = listOf(0, 1, 2, 3, DAYS_AHEAD)
+
         fun channels(group: String) = HomeLiveRow(newId(), KIND_CHANNELS, group)
         fun sports(source: String = "") = HomeLiveRow(newId(), KIND_SPORTS, source)
         fun vod(source: String, label: String = "") = HomeLiveRow(newId(), KIND_VOD, source, label = label)
@@ -154,6 +160,7 @@ data class HomeLiveRow(
                         opensGuide = o.optBoolean("opensGuide", false),
                         playsGame = o.optBoolean("playsGame", false),
                         startingSoon = o.optBoolean("startingSoon", true),
+                        daysAhead = o.optInt("daysAhead", DAYS_AHEAD).coerceIn(0, DAYS_AHEAD),
                         shape = o.optString("shape", SHAPE_AUTO),
                         after = o.optString("after"),
                         label = o.optString("label")
@@ -176,6 +183,7 @@ data class HomeLiveRow(
                     put("opensGuide", r.opensGuide)
                     put("playsGame", r.playsGame)
                     put("startingSoon", r.startingSoon)
+                    put("daysAhead", r.daysAhead)
                     put("shape", r.shape)
                     put("after", r.after)
                     put("label", r.label)

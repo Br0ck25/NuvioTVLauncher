@@ -151,6 +151,10 @@ internal object LiveRowsWebPage {
             put("okPlays", s(R.string.home_rows_option_ok_plays_game))
             put("optSoon", s(R.string.home_rows_option_soon))
             put("optSoonHint", s(R.string.home_rows_option_soon_hint))
+            put("optDays", s(R.string.home_rows_option_days))
+            put("days", org.json.JSONArray(com.nuvio.tv.livetv.home.HomeLiveRow.DAYS_AHEAD_CHOICES.map { d ->
+                org.json.JSONArray(listOf(d.toString(), if (d == 0) s(R.string.home_rows_days_today) else res.getQuantityString(R.plurals.iptv_settings_days, d, d)))
+            }))
             put("optLimit", s(R.string.home_rows_option_limit))
             put("optShape", s(R.string.home_rows_option_shape))
             put("shapeAuto", s(R.string.home_rows_shape_auto))
@@ -379,7 +383,7 @@ function addLiveRow(kind, source, label) {
   var r = {
     id: newLiveId(), kind: kind, source: source, title: '', name: '',
     sort: 'yours', limit: kind === 'ondemand' ? 30 : 20,
-    showNext: false, hidePlaceholders: false, opensGuide: false, playsGame: false, startingSoon: true,
+    showNext: false, hidePlaceholders: false, opensGuide: false, playsGame: false, startingSoon: true, daysAhead: 7,
     shape: 'auto', after: '', label: label || '', hiddenEmpty: false
   };
   r.key = LIVE_KEY_PREFIX + r.id;
@@ -438,6 +442,7 @@ function openEditRow(index) {
   if (!saved) h += liveField(r.kind === 'ondemand' ? liveI18n.optVod : (r.kind === 'sports' ? liveI18n.optSports : liveI18n.optChannels), liveSelect('liveSource', r.source, sources));
   if (r.kind === 'sports') {
     h += liveSwitch('liveSoon', r.startingSoon, liveI18n.optSoon, liveI18n.optSoonHint) +
+      liveField(liveI18n.optDays, liveSelect('liveDays', String(r.daysAhead), liveI18n.days)) +
       liveField(liveI18n.optOk, liveSelect('liveOk', r.playsGame ? 'play' : 'page', [['page', liveI18n.okPage], ['play', liveI18n.okPlays]]));
   } else if (r.kind === 'channels') {
     h += liveField(liveI18n.optSort, liveSelect('liveSort', r.sort, [['yours', liveI18n.sortYours], ['number', liveI18n.sortNumber], ['ending', liveI18n.sortEnding]])) +
@@ -472,6 +477,7 @@ function liveEditChanged() {
   r.title = (liveVal('liveName') || '').trim();
   if (r.kind === 'sports') {
     r.startingSoon = liveChecked('liveSoon', r.startingSoon);
+    r.daysAhead = Number(liveVal('liveDays') || r.daysAhead);
     r.playsGame = liveVal('liveOk') === 'play';
   } else if (r.kind === 'channels') {
     r.sort = liveVal('liveSort') || r.sort;

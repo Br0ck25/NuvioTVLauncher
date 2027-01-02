@@ -187,6 +187,8 @@
     <string name="iptv_gear_manual_zoom">"Thu phóng thủ công"</string>
     <string name="quick_settings_all_settings">"Tất cả cài đặt"</string>
     <string name="quick_settings_screensaver">"Trình bảo vệ màn hình"</string>
+    <string name="quick_settings_screen_off">"Tắt màn hình"</string>
+    <string name="screen_off_hint">"Nhấn nút bất kỳ để hiện lại hình"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Đầu ra âm thanh"</string>
     <string name="quick_settings_accessibility">"Trợ năng"</string>

@@ -166,6 +166,7 @@ data class LiveRowInfo(
     val opensGuide: Boolean,
     val playsGame: Boolean,
     val startingSoon: Boolean,
+    val daysAhead: Int,
     val shape: String,
     val after: String,
     val label: String,

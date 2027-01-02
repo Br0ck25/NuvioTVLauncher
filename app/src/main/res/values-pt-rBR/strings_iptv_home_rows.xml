@@ -153,6 +153,9 @@
     </plurals>
     <string name="home_rows_option_hide_empty_hint">"Deixa de fora canais que mostram \"Sem informações\""</string>
     <string name="home_rows_option_soon_hint">"Depois dos jogos ao vivo, os jogos que começam na próxima meia hora"</string>
+    <string name="home_rows_option_days">"Dias à frente"</string>
+    <string name="home_rows_option_days_hint">"Quantos dias de jogos mostrar quando nenhum está acontecendo"</string>
+    <string name="home_rows_days_today">"Só hoje"</string>
     <string name="home_rows_pick_sports_one_hint">"Somente os jogos do esporte ou liga que você escolher"</string>
     <string name="home_rows_pick_vod_group_hint">"Uma categoria de filmes ou séries do seu provedor"</string>
     <string name="home_rows_pick_vod_continue_hint">"Filmes e episódios que você começou, os assistidos por último primeiro"</string>

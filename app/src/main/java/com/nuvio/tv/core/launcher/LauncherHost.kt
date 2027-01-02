@@ -82,6 +82,7 @@ class LauncherHost(
 
     /** The gear panel over another app asked for the screensaver: it starts once Nuvio is in front. */
     private var pendingScreensaver = false
+    private var pendingScreenOff = false
 
     /** Single vs. double tap detection for Home pressed while the launcher is in front. */
     private val homeKeyGesture = HomeKeyGesture.shared
@@ -126,6 +127,10 @@ class LauncherHost(
             pendingScreensaver = false
             // Not at once: coming back to the front (and to Home) ends a screensaver.
             activity.window?.decorView?.postDelayed({ ambient().show() }, SCREENSAVER_DELAY_MS)
+        }
+        if (pendingScreenOff) {
+            pendingScreenOff = false
+            activity.window?.decorView?.postDelayed(com.nuvio.tv.launcher.ScreenOff::start, SCREENSAVER_DELAY_MS) // As the screensaver
         }
         // After the first frame, so the Button Mapper is never built on the way to the launcher showing.
         activity.window?.decorView?.post {
@@ -357,6 +362,7 @@ class LauncherHost(
                 pendingParty.value = EntryPointAccessors.fromApplication(activity.applicationContext, LauncherHostEntryPoint::class.java)
                     .partyRepository().state.value.party
             GearPanelTarget.SCREENSAVER -> { openMappedRoute(Screen.Home.route); pendingScreensaver = true }
+            GearPanelTarget.SCREEN_OFF -> pendingScreenOff = true
             null -> Unit
         }
     }

@@ -589,6 +589,17 @@ internal fun PlayerControlsOverlay(
                         )
                     }
 
+                    if (showYouTubeButton && !com.nuvio.tv.youtube.LocalNuTubeUpright.current) onYouTubeSavePlaylist?.let { savePlaylist ->
+                        ControlButton(
+                            icon = Icons.Default.PlaylistAdd,
+                            contentDescription = stringResource(R.string.nutube_save_to_playlist),
+                            onClick = savePlaylist,
+                            upFocusRequester = progressUpTarget,
+                            onDownKey = onButtonsDown,
+                            onFocused = onResetHideTimer
+                        )
+                    }
+
                     if (!partyActive) MoveVideoButton(progressUpTarget, onButtonsDown, onResetHideTimer)
 
                     // TV: the small window, to look around while this plays on (a phone has its own way there; nuTube its own button).
@@ -642,16 +653,6 @@ internal fun PlayerControlsOverlay(
                                 onDownKey = onButtonsDown,
                                 onFocused = onResetHideTimer
                             )
-                            if (showYouTubeButton && !com.nuvio.tv.youtube.LocalNuTubeUpright.current) onYouTubeSavePlaylist?.let { savePlaylist ->
-                                ControlButton(
-                                    icon = Icons.Default.PlaylistAdd,
-                                    contentDescription = stringResource(R.string.nutube_save_to_playlist),
-                                    onClick = savePlaylist,
-                                    upFocusRequester = progressUpTarget,
-                                    onDownKey = onButtonsDown,
-                                    onFocused = onResetHideTimer
-                                )
-                            }
                             // Manual zoom (width, height, position) on top of the aspect mode.
                             ControlButton(
                                 icon = Icons.Default.ZoomIn,

@@ -75,6 +75,9 @@
     <string name="home_rows_option_ok_plays_game_hint">Hold OK for kampsiden</string>
     <string name="home_rows_option_soon">Vis kampe, der starter snart</string>
     <string name="home_rows_option_soon_hint">Efter livekampene, kampe der starter inden for den næste halve time</string>
+    <string name="home_rows_option_days">"Dage frem"</string>
+    <string name="home_rows_option_days_hint">"Hvor mange dages kampe der vises, når ingen er i gang"</string>
+    <string name="home_rows_days_today">"Kun i dag"</string>
     <string name="home_rows_option_limit">Maks. kort i rækken</string>
     <string name="home_rows_option_shape">Kortform</string>
     <string name="home_rows_shape_auto">Samme som dit Home-layout</string>

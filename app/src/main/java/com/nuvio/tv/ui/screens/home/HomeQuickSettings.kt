@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.material.icons.filled.TvOff
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.layout.onSizeChanged
 import android.content.ActivityNotFoundException
@@ -120,7 +121,8 @@ internal fun HomeQuickSettingsPanel(
     /** The tile being carried (hold OK, Move), as the apps are; the drawer leaves Back to it meanwhile. */
     move: AppMoveState = rememberAppMoveState(),
     /** The tile whose page Back just left: it has the highlight again. */
-    cameFrom: HomeQuickTile? = null
+    cameFrom: HomeQuickTile? = null,
+    onScreenOff: () -> Unit = com.nuvio.tv.launcher.ScreenOff::start
 ) {
     val context = LocalContext.current
     val ambient = com.nuvio.tv.ui.screens.ambient.LocalAmbientIdleController.current
@@ -213,7 +215,8 @@ internal fun HomeQuickSettingsPanel(
 
     // Scrolls once the notifications below the tiles outgrow the panel; focus carries the scroll.
     val scroll = rememberScrollState()
-    Column(modifier.listEdgeFade(scroll).verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    // Keeps some room round the highlighted tile, which grows past its own edge.
+    com.nuvio.tv.livetv.mui.MuiStillScroll { Column(modifier.listEdgeFade(scroll).verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 // The weather to the right of the time, split by a thin divider; the date under both, as wide as they are.
@@ -301,6 +304,7 @@ internal fun HomeQuickSettingsPanel(
                     onOpenNuvioSettings()
                 }
             },
+            QuickTile(HomeQuickTile.SCREEN_OFF, Icons.Default.TvOff, null) { onDismiss(); onScreenOff() },
             QuickTile(HomeQuickTile.NETWORK, Icons.Default.SettingsEthernet, null) { openSystem(Settings.ACTION_WIFI_SETTINGS) },
             QuickTile(HomeQuickTile.BLUETOOTH, Icons.Default.Bluetooth, null) { openSystem(Settings.ACTION_BLUETOOTH_SETTINGS, BLUETOOTH_PAGES) },
             QuickTile(HomeQuickTile.DISPLAY, Icons.Default.Tv, null) { openSystem(Settings.ACTION_DISPLAY_SETTINGS, DISPLAY_PAGES, ownFirst = isTcl) },
@@ -408,7 +412,7 @@ internal fun HomeQuickSettingsPanel(
             )
         }
         if (LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in hiddenInBar) QuickSettingsNotifications(firstFocus, onDismissPanel = onDismiss)
-    }
+    } }
 }
 
 private const val TV_SETTINGS_PACKAGE = "com.android.tv.settings"

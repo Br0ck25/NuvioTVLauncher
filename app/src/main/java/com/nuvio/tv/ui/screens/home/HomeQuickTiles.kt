@@ -21,6 +21,8 @@ internal enum class HomeQuickTile(@StringRes val labelRes: Int) {
     /** Only while Watch Party is available. */
     WATCH_PARTY(R.string.party_title),
     SCREENSAVER(R.string.quick_settings_screensaver),
+    /** A black picture with the sound playing on ([com.nuvio.tv.launcher.ScreenOff]). */
+    SCREEN_OFF(R.string.quick_settings_screen_off),
     NETWORK(R.string.quick_settings_network),
     BLUETOOTH(R.string.quick_settings_bluetooth),
     DISPLAY(R.string.quick_settings_display),

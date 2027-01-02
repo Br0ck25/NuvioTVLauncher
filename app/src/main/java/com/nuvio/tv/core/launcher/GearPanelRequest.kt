@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /** What a tile of the gear panel over another app opens in Nuvio (GearPanelActivity asks, LauncherHost opens it). */
-enum class GearPanelTarget { SETTINGS, LIBRARY, WATCH_PARTY, SCREENSAVER }
+enum class GearPanelTarget { SETTINGS, LIBRARY, WATCH_PARTY, SCREENSAVER, SCREEN_OFF }
 
 /**
  * A remote button mapped to "Open Apps" opens the gear panel straight to its installed apps, over Home.

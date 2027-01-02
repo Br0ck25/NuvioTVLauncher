@@ -523,7 +523,7 @@ internal fun homeRowGames(all: List<SportsWatchGame>, row: HomeLiveRow): List<Sp
 
 /**
  * A Sports row's games for when none with a channel is on now or about to start: its sport or
- * league's games on now (with a channel or not) and those starting in the next week, live first
+ * league's games on now (with a channel or not) and those starting in the row's days ahead, live first
  * and then soonest first. Empty only when there's nothing at all coming up.
  */
 internal fun homeRowFallbackEvents(
@@ -534,7 +534,7 @@ internal fun homeRowFallbackEvents(
 ): List<com.nuvio.tv.livetv.sports.SportsEvent> {
     if (!settings.inUse) return emptyList()
     val source = row.source
-    val until = now + UPCOMING_DAYS * 24 * 3_600_000L
+    val until = lastMoment(now, row.daysAhead)
     return events.asSequence()
         .filter { !com.nuvio.tv.livetv.sports.SportsCatalog.takenOff(it.leagueId, settings) }
         .filter { ev -> SportsRowSource.matches(source, ev.leagueId) }
@@ -548,5 +548,10 @@ internal fun homeRowFallbackEvents(
         .toList()
 }
 
-/** How far ahead a Sports row looks for its next games. */
-private const val UPCOMING_DAYS = 7
+/** The end of the day [days] after today; for the longest choice, a whole week from now. */
+private fun lastMoment(now: Long, days: Int): Long {
+    if (days >= HomeLiveRow.DAYS_AHEAD) return now + days * 24 * 3_600_000L
+    val zone = java.time.ZoneId.systemDefault()
+    val today = java.time.Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
+    return today.plusDays(days + 1L).atStartOfDay(zone).toInstant().toEpochMilli() - 1
+}

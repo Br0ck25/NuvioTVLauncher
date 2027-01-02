@@ -189,6 +189,8 @@
     <string name="iptv_gear_manual_zoom">"Ręczny zoom"</string>
     <string name="quick_settings_all_settings">"Wszystkie ustawienia"</string>
     <string name="quick_settings_screensaver">"Wygaszacz ekranu"</string>
+    <string name="quick_settings_screen_off">"Wyłącz ekran"</string>
+    <string name="screen_off_hint">"Naciśnij dowolny przycisk, aby przywrócić obraz"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Wyjście dźwięku"</string>
     <string name="quick_settings_accessibility">"Ułatwienia dostępu"</string>

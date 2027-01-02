@@ -186,6 +186,8 @@
     <string name="iptv_gear_manual_zoom">"Χειροκίνητο ζουμ"</string>
     <string name="quick_settings_all_settings">"Όλες οι ρυθμίσεις"</string>
     <string name="quick_settings_screensaver">"Προφύλαξη οθόνης"</string>
+    <string name="quick_settings_screen_off">"Σβήσιμο οθόνης"</string>
+    <string name="screen_off_hint">"Πάτησε οποιοδήποτε κουμπί για να επιστρέψει η εικόνα"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Έξοδος ήχου"</string>
     <string name="quick_settings_accessibility">"Προσβασιμότητα"</string>

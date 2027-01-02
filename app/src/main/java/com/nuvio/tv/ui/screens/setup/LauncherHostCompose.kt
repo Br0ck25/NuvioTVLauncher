@@ -202,6 +202,7 @@ fun LauncherNavigationEffects(
         host.pendingMappedRouteRequest.value = null
         if (navController.currentDestination?.route == targetRoute) return@LaunchedEffect
         if (!navController.popBackStack(targetRoute, inclusive = false)) {
+            if (targetRoute == Screen.Settings.route && com.nuvio.tv.launcher.SettingsCategoryLaunch.openFromMenu(navController)) return@LaunchedEffect
             navController.navigate(targetRoute) {
                 popUpTo(navController.graph.startDestinationId) { saveState = true }
                 launchSingleTop = true

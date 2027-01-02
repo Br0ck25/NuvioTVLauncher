@@ -30,6 +30,7 @@ class AmbientIdleController {
     }
 
     fun dismiss() {
+        com.nuvio.tv.launcher.ScreenOff.end()
         _isShowing.value = false
         onInteraction()
     }

@@ -339,6 +339,8 @@
     <string name="iptv_gear_manual_zoom">Manual zoom</string>
     <string name="quick_settings_all_settings">All Settings</string>
     <string name="quick_settings_screensaver">Screensaver</string>
+    <string name="quick_settings_screen_off">Screen Off</string>
+    <string name="screen_off_hint">Press any button to bring the picture back</string>
     <string name="quick_settings_network">Network</string>
     <string name="quick_settings_bluetooth">Bluetooth</string>
     <string name="quick_settings_display">Display</string>

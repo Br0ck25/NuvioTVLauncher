@@ -185,6 +185,8 @@
     <string name="iptv_gear_manual_zoom">"Zoom manual"</string>
     <string name="quick_settings_all_settings">"Toate setările"</string>
     <string name="quick_settings_screensaver">"Economizor de ecran"</string>
+    <string name="quick_settings_screen_off">"Oprește ecranul"</string>
+    <string name="screen_off_hint">"Apasă orice buton pentru a readuce imaginea"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Ieșire audio"</string>
     <string name="quick_settings_accessibility">"Accesibilitate"</string>

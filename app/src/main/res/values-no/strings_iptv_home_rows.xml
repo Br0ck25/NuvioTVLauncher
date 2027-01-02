@@ -75,6 +75,9 @@
     <string name="home_rows_option_ok_plays_game_hint">Hold OK inne for kampsiden</string>
     <string name="home_rows_option_soon">Vis kamper som starter snart</string>
     <string name="home_rows_option_soon_hint">Etter direktesendte kamper, kamper som starter i løpet av neste halvtime</string>
+    <string name="home_rows_option_days">"Dager fremover"</string>
+    <string name="home_rows_option_days_hint">"Hvor mange dager med kamper som vises når ingen pågår"</string>
+    <string name="home_rows_days_today">"Bare i dag"</string>
     <string name="home_rows_option_limit">Maksimalt antall kort i raden</string>
     <string name="home_rows_option_shape">Kortform</string>
     <string name="home_rows_shape_auto">Samme som Hjem-oppsettet ditt</string>

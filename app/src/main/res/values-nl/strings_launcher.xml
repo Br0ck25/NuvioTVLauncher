@@ -190,6 +190,8 @@
     <string name="iptv_gear_manual_zoom">"Handmatige zoom"</string>
     <string name="quick_settings_all_settings">"Alle instellingen"</string>
     <string name="quick_settings_screensaver">"Screensaver"</string>
+    <string name="quick_settings_screen_off">"Scherm uit"</string>
+    <string name="screen_off_hint">"Druk op een knop om het beeld terug te halen"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Audio-uitvoer"</string>
     <string name="quick_settings_accessibility">"Toegankelijkheid"</string>

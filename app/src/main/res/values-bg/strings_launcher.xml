@@ -184,6 +184,8 @@
     <string name="iptv_gear_manual_zoom">"Ръчно мащабиране"</string>
     <string name="quick_settings_all_settings">"Всички настройки"</string>
     <string name="quick_settings_screensaver">"Скрийнсейвър"</string>
+    <string name="quick_settings_screen_off">"Изключване на екрана"</string>
+    <string name="screen_off_hint">"Натиснете произволен бутон, за да върнете картината"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Аудио изход"</string>
     <string name="quick_settings_accessibility">"Достъпност"</string>

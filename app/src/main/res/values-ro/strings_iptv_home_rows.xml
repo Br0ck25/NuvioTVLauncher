@@ -76,6 +76,9 @@
     <string name="home_rows_option_ok_plays_game_hint">Ține apăsat OK pentru pagina meciului</string>
     <string name="home_rows_option_soon">Afișează meciurile care încep în curând</string>
     <string name="home_rows_option_soon_hint">După meciurile live, meciurile care încep în următoarea jumătate de oră</string>
+    <string name="home_rows_option_days">"Zile în avans"</string>
+    <string name="home_rows_option_days_hint">"Câte zile de meciuri să apară când niciunul nu se joacă acum"</string>
+    <string name="home_rows_days_today">"Doar azi"</string>
     <string name="home_rows_option_limit">Număr maxim de carduri în rând</string>
     <string name="home_rows_option_shape">Forma cardului</string>
     <string name="home_rows_shape_auto">Ca aranjamentul tău de pe Acasă</string>

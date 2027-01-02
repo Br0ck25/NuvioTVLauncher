@@ -183,6 +183,8 @@
     <string name="iptv_gear_manual_zoom">"Manuell zoom"</string>
     <string name="quick_settings_all_settings">"Alla inställningar"</string>
     <string name="quick_settings_screensaver">"Skärmsläckare"</string>
+    <string name="quick_settings_screen_off">"Släck skärmen"</string>
+    <string name="screen_off_hint">"Tryck på valfri knapp för att få tillbaka bilden"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Ljudutgång"</string>
     <string name="quick_settings_accessibility">"Tillgänglighet"</string>

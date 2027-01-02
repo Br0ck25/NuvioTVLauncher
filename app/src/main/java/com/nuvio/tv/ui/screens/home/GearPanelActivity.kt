@@ -97,7 +97,8 @@ class GearPanelActivity : ComponentActivity() {
                         onDismiss = ::close,
                         onOpenNuvioSettings = { openNuvio(GearPanelTarget.SETTINGS) },
                         onOpenLibrary = { openNuvio(GearPanelTarget.LIBRARY) },
-                        onOpenWatchParty = { openNuvio(GearPanelTarget.WATCH_PARTY) }
+                        onOpenWatchParty = { openNuvio(GearPanelTarget.WATCH_PARTY) },
+                        onScreenOff = { openNuvio(GearPanelTarget.SCREEN_OFF) }
                     )
                 }
             }

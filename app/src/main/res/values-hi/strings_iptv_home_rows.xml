@@ -75,6 +75,9 @@
     <string name="home_rows_option_ok_plays_game_hint">गेम पेज के लिए OK दबाए रखें</string>
     <string name="home_rows_option_soon">जल्द शुरू होने वाले गेम दिखाएँ</string>
     <string name="home_rows_option_soon_hint">लाइव गेम के बाद, अगले आधे घंटे में शुरू होने वाले गेम</string>
+    <string name="home_rows_option_days">"कितने दिन आगे"</string>
+    <string name="home_rows_option_days_hint">"जब अभी कोई मैच न चल रहा हो, तब कितने दिनों के मैच दिखाएँ"</string>
+    <string name="home_rows_days_today">"सिर्फ़ आज"</string>
     <string name="home_rows_option_limit">रो में सबसे ज़्यादा कार्ड</string>
     <string name="home_rows_option_shape">कार्ड आकार</string>
     <string name="home_rows_shape_auto">आपके होम लेआउट जैसा ही</string>

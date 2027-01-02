@@ -77,6 +77,9 @@
     <string name="home_rows_option_ok_plays_game_hint">"Podržením OK otevřete stránku zápasu"</string>
     <string name="home_rows_option_soon">"Ukázat brzy začínající zápasy"</string>
     <string name="home_rows_option_soon_hint">"Po živých zápasech ty, které začnou během další půlhodiny"</string>
+    <string name="home_rows_option_days">"Dní dopředu"</string>
+    <string name="home_rows_option_days_hint">"Kolik dní zápasů zobrazit, když se zrovna žádný nehraje"</string>
+    <string name="home_rows_days_today">"Jen dnes"</string>
     <string name="home_rows_option_limit">"Nejvíce karet v řadě"</string>
     <string name="home_rows_option_shape">"Tvar karet"</string>
     <string name="home_rows_shape_auto">"Stejně jako rozvržení Domů"</string>

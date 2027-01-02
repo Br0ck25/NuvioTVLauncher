@@ -184,6 +184,8 @@
     <string name="iptv_gear_manual_zoom">"Zoom manual"</string>
     <string name="quick_settings_all_settings">"Semua Pengaturan"</string>
     <string name="quick_settings_screensaver">"Screensaver"</string>
+    <string name="quick_settings_screen_off">"Matikan Layar"</string>
+    <string name="screen_off_hint">"Tekan tombol apa saja untuk menampilkan gambar lagi"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Output Audio"</string>
     <string name="quick_settings_accessibility">"Aksesibilitas"</string>

@@ -183,6 +183,8 @@
     <string name="iptv_gear_manual_zoom">"Manuel zoom"</string>
     <string name="quick_settings_all_settings">"Alle indstillinger"</string>
     <string name="quick_settings_screensaver">"Pauseskærm"</string>
+    <string name="quick_settings_screen_off">"Sluk skærmen"</string>
+    <string name="screen_off_hint">"Tryk på en vilkårlig knap for at få billedet tilbage"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Lydudgang"</string>
     <string name="quick_settings_accessibility">"Tilgængelighed"</string>

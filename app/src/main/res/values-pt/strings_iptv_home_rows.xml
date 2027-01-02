@@ -53,6 +53,9 @@
     <string name="home_rows_option_ok_plays_game_hint">"Segure OK para a página do jogo"</string>
     <string name="home_rows_option_soon">"Mostrar jogos que começam em breve"</string>
     <string name="home_rows_option_soon_hint">"Depois dos jogos ao vivo, os que começam na próxima meia hora"</string>
+    <string name="home_rows_option_days">"Dias seguintes"</string>
+    <string name="home_rows_option_days_hint">"Quantos dias de jogos mostrar quando nenhum está a decorrer"</string>
+    <string name="home_rows_days_today">"Só hoje"</string>
     <string name="home_rows_option_limit">"Máximo de cards na fileira"</string>
     <string name="home_rows_option_shape">"Formato dos cards"</string>
     <string name="home_rows_shape_auto">"Igual ao layout do Início"</string>

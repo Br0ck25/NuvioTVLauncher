@@ -53,6 +53,9 @@
     <string name="home_rows_option_ok_plays_game_hint">"Удерживайте OK, чтобы открыть страницу матча"</string>
     <string name="home_rows_option_soon">"Показывать скоро начинающиеся матчи"</string>
     <string name="home_rows_option_soon_hint">"После матчей в эфире — матчи, которые начнутся в ближайшие полчаса"</string>
+    <string name="home_rows_option_days">"Дней вперёд"</string>
+    <string name="home_rows_option_days_hint">"За сколько дней показывать матчи, когда сейчас ни один не идёт"</string>
+    <string name="home_rows_days_today">"Только сегодня"</string>
     <string name="home_rows_option_limit">"Наибольшее число карточек в ряду"</string>
     <string name="home_rows_option_shape">"Форма карточек"</string>
     <string name="home_rows_shape_auto">"Как в макете Главной"</string>

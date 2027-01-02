@@ -53,6 +53,9 @@
     <string name="home_rows_option_ok_plays_game_hint">"Tahan OK untuk halaman pertandingan"</string>
     <string name="home_rows_option_soon">"Tampilkan pertandingan yang segera dimulai"</string>
     <string name="home_rows_option_soon_hint">"Setelah pertandingan live, pertandingan yang dimulai dalam setengah jam ke depan"</string>
+    <string name="home_rows_option_days">"Hari ke Depan"</string>
+    <string name="home_rows_option_days_hint">"Berapa hari pertandingan yang ditampilkan saat tidak ada yang berlangsung"</string>
+    <string name="home_rows_days_today">"Hanya Hari Ini"</string>
     <string name="home_rows_option_limit">"Kartu terbanyak dalam baris"</string>
     <string name="home_rows_option_shape">"Bentuk kartu"</string>
     <string name="home_rows_shape_auto">"Sama seperti tata letak Beranda"</string>

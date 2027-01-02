@@ -180,6 +180,8 @@
     <string name="iptv_gear_manual_zoom">"Manuell zoom"</string>
     <string name="quick_settings_all_settings">"Alle innstillinger"</string>
     <string name="quick_settings_screensaver">"Skjermsparer"</string>
+    <string name="quick_settings_screen_off">"Slå av skjermen"</string>
+    <string name="screen_off_hint">"Trykk på en knapp for å få bildet tilbake"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Lydutgang"</string>
     <string name="quick_settings_accessibility">"Tilgjengelighet"</string>

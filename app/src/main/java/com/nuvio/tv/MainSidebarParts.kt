@@ -106,6 +106,13 @@ internal fun navigateToDrawerRoute(
         }
         return
     }
+    if (targetRoute == Screen.Settings.route && com.nuvio.tv.launcher.SettingsCategoryLaunch.openFromMenu(navController)) return
+    if (com.nuvio.tv.launcher.SettingsCategoryLaunch.leaveSettingsOpenedOverPage(navController)) {
+        // On from the page Settings was over, which may be the one picked.
+        val under = navController.currentDestination?.route
+        if (under != targetRoute) navigateToDrawerRoute(navController, under, targetRoute)
+        return
+    }
     // Live TV fork: leaving from a search that was opened on top of a page (On Demand, the guide) puts the search
     // away first. The menu saves the page's whole stack, so the search would otherwise come back with the page
     // instead of the page itself.
@@ -121,7 +128,6 @@ internal fun navigateToDrawerRoute(
             navController.popBackStack(currentRoute, inclusive = true)
         }
     }
-    com.nuvio.tv.launcher.SettingsCategoryLaunch.leaveSettingsOpenedOverPage(navController)
     try {
         // The page is already open, under one opened from it (Search from Live TV): back to it. Restoring it, as below,
         // brought that other page straight back, so Live TV couldn't be reached from its own Search.

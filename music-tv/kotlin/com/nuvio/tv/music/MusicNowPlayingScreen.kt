@@ -6,6 +6,7 @@
  */
 package com.nuvio.tv.music
 
+import androidx.compose.material.icons.filled.TvOff
 import androidx.tv.material3.LocalTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.foundation.layout.heightIn
@@ -282,6 +283,7 @@ internal fun MusicNowPlayingScreen(
                 enabled = !noLyrics,
                 onClick = { panels.lyricsExpanded = true }
             )
+            if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) MusicRoundButton(Icons.Default.TvOff, stringResource(R.string.quick_settings_screen_off), com.nuvio.tv.launcher.ScreenOff::start)
             Box(Modifier.onGloballyPositioned { settingsAt = Rect(it.positionOnScreen(), it.size.toSize()) }) { settingsButton() }
         } } }
     }

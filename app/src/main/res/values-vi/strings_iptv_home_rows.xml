@@ -53,6 +53,9 @@
     <string name="home_rows_option_ok_plays_game_hint">"Giữ OK để mở trang trận đấu"</string>
     <string name="home_rows_option_soon">"Hiện trận sắp bắt đầu"</string>
     <string name="home_rows_option_soon_hint">"Sau các trận đang trực tiếp, các trận bắt đầu trong nửa giờ tới"</string>
+    <string name="home_rows_option_days">"Số ngày tới"</string>
+    <string name="home_rows_option_days_hint">"Hiện các trận của bao nhiêu ngày khi không có trận nào đang diễn ra"</string>
+    <string name="home_rows_days_today">"Chỉ hôm nay"</string>
     <string name="home_rows_option_limit">"Số thẻ tối đa trong hàng"</string>
     <string name="home_rows_option_shape">"Kiểu thẻ"</string>
     <string name="home_rows_shape_auto">"Giống bố cục Trang chủ"</string>

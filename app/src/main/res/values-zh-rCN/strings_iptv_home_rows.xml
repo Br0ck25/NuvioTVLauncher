@@ -53,6 +53,9 @@
     <string name="home_rows_option_ok_plays_game_hint">"长按 OK 打开比赛页面"</string>
     <string name="home_rows_option_soon">"显示即将开始的比赛"</string>
     <string name="home_rows_option_soon_hint">"在直播比赛之后，显示未来半小时内开始的比赛"</string>
+    <string name="home_rows_option_days">"提前天数"</string>
+    <string name="home_rows_option_days_hint">"当前没有比赛时，显示未来几天的比赛"</string>
+    <string name="home_rows_days_today">"仅今天"</string>
     <string name="home_rows_option_limit">"一行最多卡片数"</string>
     <string name="home_rows_option_shape">"卡片形状"</string>
     <string name="home_rows_shape_auto">"与主页布局相同"</string>

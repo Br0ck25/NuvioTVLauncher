@@ -186,6 +186,8 @@
     <string name="iptv_gear_manual_zoom">"கைமுறை பெரிதாக்கம்"</string>
     <string name="quick_settings_all_settings">"அனைத்து அமைப்புகள்"</string>
     <string name="quick_settings_screensaver">"ஸ்கிரீன்சேவர்"</string>
+    <string name="quick_settings_screen_off">"திரையை அணை"</string>
+    <string name="screen_off_hint">"படத்தை மீண்டும் காண ஏதாவது ஒரு பொத்தானை அழுத்தவும்"</string>
     <string name="quick_settings_bluetooth">"புளூடூத்"</string>
     <string name="quick_settings_audio_output">"ஆடியோ வெளியீடு"</string>
     <string name="quick_settings_accessibility">"அணுகல்தன்மை"</string>

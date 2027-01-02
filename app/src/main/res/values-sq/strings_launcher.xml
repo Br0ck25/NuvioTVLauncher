@@ -184,6 +184,8 @@
     <string name="iptv_gear_manual_zoom">"Zmadhim manual"</string>
     <string name="quick_settings_all_settings">"Të gjitha cilësimet"</string>
     <string name="quick_settings_screensaver">"Mbrojtësi i ekranit"</string>
+    <string name="quick_settings_screen_off">"Fik ekranin"</string>
+    <string name="screen_off_hint">"Shtyp cilindo buton për ta rikthyer figurën"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Dalja e audios"</string>
     <string name="quick_settings_accessibility">"Qasshmëria"</string>

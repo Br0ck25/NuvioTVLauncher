@@ -82,6 +82,7 @@ fun HomeSettingsDrawer(
     startInApps: Boolean = false,
     /** Watch with the party, from Watch Party in the panel. */
     onOpenWatchParty: (ActiveParty) -> Unit = {},
+    onScreenOff: () -> Unit = com.nuvio.tv.launcher.ScreenOff::start,
     /** Opened on Home, whose top bar already has the Now Playing card. */
     onHome: Boolean = false,
     appsViewModel: InstalledAppsViewModel = hiltViewModel(),
@@ -138,6 +139,7 @@ fun HomeSettingsDrawer(
                         onOpenCameras = { cameFrom = HomeQuickTile.CAMERAS; mode = DrawerMode.CAMERAS },
                         onOpenNuvioSettings = onOpenNuvioSettings,
                         onOpenLibrary = onOpenLibrary,
+                        onScreenOff = onScreenOff,
                         onOpenWatchParty = { cameFrom = HomeQuickTile.WATCH_PARTY; mode = DrawerMode.PARTY },
                         showNowPlaying = !onHome,
                         partyAvailable = partyAvailable,

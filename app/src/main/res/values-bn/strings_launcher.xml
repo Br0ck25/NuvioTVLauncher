@@ -185,6 +185,8 @@
     <string name="iptv_gear_manual_zoom">"ম্যানুয়াল জুম"</string>
     <string name="quick_settings_all_settings">"সব সেটিংস"</string>
     <string name="quick_settings_screensaver">"স্ক্রিনসেভার"</string>
+    <string name="quick_settings_screen_off">"স্ক্রিন বন্ধ"</string>
+    <string name="screen_off_hint">"ছবি ফিরিয়ে আনতে যেকোনো বোতাম চাপুন"</string>
     <string name="quick_settings_bluetooth">"ব্লুটুথ"</string>
     <string name="quick_settings_audio_output">"অডিও আউটপুট"</string>
     <string name="quick_settings_accessibility">"অ্যাক্সেসিবিলিটি"</string>

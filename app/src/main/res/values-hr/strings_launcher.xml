@@ -185,6 +185,8 @@
     <string name="iptv_gear_manual_zoom">"Ručni zum"</string>
     <string name="quick_settings_all_settings">"Sve postavke"</string>
     <string name="quick_settings_screensaver">"Čuvar zaslona"</string>
+    <string name="quick_settings_screen_off">"Isključi zaslon"</string>
+    <string name="screen_off_hint">"Pritisnite bilo koji gumb za povratak slike"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"Izlaz zvuka"</string>
     <string name="quick_settings_accessibility">"Pristupačnost"</string>

@@ -75,6 +75,9 @@
     <string name="home_rows_option_ok_plays_game_hint">Håll OK för matchsidan</string>
     <string name="home_rows_option_soon">Visa matcher som börjar snart</string>
     <string name="home_rows_option_soon_hint">Efter livematcherna, matcher som börjar inom nästa halvtimme</string>
+    <string name="home_rows_option_days">"Dagar framåt"</string>
+    <string name="home_rows_option_days_hint">"Hur många dagars matcher som visas när ingen pågår"</string>
+    <string name="home_rows_days_today">"Endast idag"</string>
     <string name="home_rows_option_limit">Flest kort i raden</string>
     <string name="home_rows_option_shape">Kortform</string>
     <string name="home_rows_shape_auto">Samma som din Hem-layout</string>

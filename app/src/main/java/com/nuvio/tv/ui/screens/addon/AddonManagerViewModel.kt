@@ -569,7 +569,7 @@ class AddonManagerViewModel @Inject constructor(
                     id = r.id, key = r.key, kind = r.kind, source = r.source, title = r.title,
                     name = liveNames[r.id] ?: r.title, sort = r.sort, limit = r.limit,
                     showNext = r.showNext, hidePlaceholders = r.hidePlaceholders, opensGuide = r.opensGuide,
-                    playsGame = r.playsGame, startingSoon = r.startingSoon, shape = r.shape,
+                    playsGame = r.playsGame, startingSoon = r.startingSoon, daysAhead = r.daysAhead, shape = r.shape,
                     after = r.after, label = r.label, hiddenEmpty = r.id in empty
                 )
             },

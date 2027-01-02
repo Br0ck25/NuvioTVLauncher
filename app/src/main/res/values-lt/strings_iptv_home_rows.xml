@@ -77,6 +77,9 @@
     <string name="home_rows_option_ok_plays_game_hint">Laikykite OK rungtynių puslapiui</string>
     <string name="home_rows_option_soon">Rodyti netrukus prasidėsiančias rungtynes</string>
     <string name="home_rows_option_soon_hint">Po tiesioginių rungtynių – rungtynės, prasidėsiančios per artimiausią pusvalandį</string>
+    <string name="home_rows_option_days">"Dienų į priekį"</string>
+    <string name="home_rows_option_days_hint">"Kiek dienų rungtynių rodyti, kai dabar nevyksta nė vienos"</string>
+    <string name="home_rows_days_today">"Tik šiandien"</string>
     <string name="home_rows_option_limit">Daugiausia kortelių eilutėje</string>
     <string name="home_rows_option_shape">Kortelės forma</string>
     <string name="home_rows_shape_auto">Kaip jūsų pagrindinio ekrano maketas</string>

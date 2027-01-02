@@ -186,6 +186,8 @@
     <string name="iptv_gear_manual_zoom">"手动缩放"</string>
     <string name="quick_settings_all_settings">"所有设置"</string>
     <string name="quick_settings_screensaver">"屏幕保护程序"</string>
+    <string name="quick_settings_screen_off">"关闭屏幕"</string>
+    <string name="screen_off_hint">"按任意键恢复画面"</string>
     <string name="quick_settings_bluetooth">"蓝牙"</string>
     <string name="quick_settings_audio_output">"音频输出"</string>
     <string name="quick_settings_accessibility">"无障碍"</string>

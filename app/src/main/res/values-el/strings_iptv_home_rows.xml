@@ -75,6 +75,9 @@
     <string name="home_rows_option_ok_plays_game_hint">Κρατήστε πατημένο το OK για τη σελίδα αγώνα</string>
     <string name="home_rows_option_soon">Εμφάνιση αγώνων που ξεκινούν σύντομα</string>
     <string name="home_rows_option_soon_hint">Μετά τους ζωντανούς αγώνες, αγώνες που ξεκινούν μέσα στην επόμενη μισή ώρα</string>
+    <string name="home_rows_option_days">"Ημέρες μπροστά"</string>
+    <string name="home_rows_option_days_hint">"Πόσων ημερών αγώνες εμφανίζονται όταν δεν παίζεται κανένας τώρα"</string>
+    <string name="home_rows_days_today">"Μόνο σήμερα"</string>
     <string name="home_rows_option_limit">Μέγιστος αριθμός καρτών στη σειρά</string>
     <string name="home_rows_option_shape">Σχήμα κάρτας</string>
     <string name="home_rows_shape_auto">Ίδιο με τη διάταξη της Αρχικής σας</string>

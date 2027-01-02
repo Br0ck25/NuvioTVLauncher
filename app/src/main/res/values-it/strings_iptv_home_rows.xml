@@ -53,6 +53,9 @@
     <string name="home_rows_option_ok_plays_game_hint">"Tieni premuto OK per la pagina della partita"</string>
     <string name="home_rows_option_soon">"Mostra le partite in arrivo"</string>
     <string name="home_rows_option_soon_hint">"Dopo le partite in diretta, quelle che iniziano nella prossima mezz’ora"</string>
+    <string name="home_rows_option_days">"Giorni in anticipo"</string>
+    <string name="home_rows_option_days_hint">"Quanti giorni di partite mostrare quando non ce n’è nessuna in corso"</string>
+    <string name="home_rows_days_today">"Solo oggi"</string>
     <string name="home_rows_option_limit">"Numero massimo di schede"</string>
     <string name="home_rows_option_shape">"Forma delle schede"</string>
     <string name="home_rows_shape_auto">"Come il layout della Home"</string>

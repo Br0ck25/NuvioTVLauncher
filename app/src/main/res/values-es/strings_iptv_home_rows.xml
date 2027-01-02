@@ -53,6 +53,9 @@
     <string name="home_rows_option_ok_plays_game_hint">"Mantén OK para la página del partido"</string>
     <string name="home_rows_option_soon">"Mostrar partidos que empiezan pronto"</string>
     <string name="home_rows_option_soon_hint">"Después de los partidos en directo, los que empiezan en la próxima media hora"</string>
+    <string name="home_rows_option_days">"Días por adelantado"</string>
+    <string name="home_rows_option_days_hint">"Cuántos días de partidos mostrar cuando no hay ninguno en directo"</string>
+    <string name="home_rows_days_today">"Solo hoy"</string>
     <string name="home_rows_option_limit">"Máximo de tarjetas en la fila"</string>
     <string name="home_rows_option_shape">"Forma de las tarjetas"</string>
     <string name="home_rows_shape_auto">"Igual que el diseño de Inicio"</string>

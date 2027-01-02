@@ -53,6 +53,9 @@
     <string name="home_rows_option_ok_plays_game_hint">"Maç sayfası için OK'a basılı tut"</string>
     <string name="home_rows_option_soon">"Yakında başlayan maçları göster"</string>
     <string name="home_rows_option_soon_hint">"Canlı maçlardan sonra, önümüzdeki yarım saatte başlayanlar"</string>
+    <string name="home_rows_option_days">"Kaç Gün İleri"</string>
+    <string name="home_rows_option_days_hint">"Şu anda maç yokken kaç günlük maçın gösterileceği"</string>
+    <string name="home_rows_days_today">"Yalnızca Bugün"</string>
     <string name="home_rows_option_limit">"Satırdaki en fazla kart"</string>
     <string name="home_rows_option_shape">"Kart şekli"</string>
     <string name="home_rows_shape_auto">"Ana Sayfa düzeninle aynı"</string>

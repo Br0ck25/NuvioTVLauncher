@@ -53,6 +53,9 @@
     <string name="home_rows_option_ok_plays_game_hint">"החזיקו OK לדף המשחק"</string>
     <string name="home_rows_option_soon">"הצגת משחקים שמתחילים בקרוב"</string>
     <string name="home_rows_option_soon_hint">"אחרי המשחקים החיים, משחקים שמתחילים בחצי השעה הקרובה"</string>
+    <string name="home_rows_option_days">"ימים קדימה"</string>
+    <string name="home_rows_option_days_hint">"כמה ימים של משחקים להציג כשאין משחק כרגע"</string>
+    <string name="home_rows_days_today">"היום בלבד"</string>
     <string name="home_rows_option_limit">"מספר כרטיסים מרבי בשורה"</string>
     <string name="home_rows_option_shape">"צורת הכרטיסים"</string>
     <string name="home_rows_shape_auto">"כמו פריסת דף הבית"</string>

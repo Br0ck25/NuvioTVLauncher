@@ -75,6 +75,9 @@
     <string name="home_rows_option_ok_plays_game_hint">விளையாட்டுப் பக்கத்திற்கு OK ஐ அழுத்திப் பிடிக்கவும்</string>
     <string name="home_rows_option_soon">விரைவில் தொடங்கும் விளையாட்டுகளைக் காட்டவும்</string>
     <string name="home_rows_option_soon_hint">நேரலை விளையாட்டுகளுக்குப் பிறகு, அடுத்த அரை மணி நேரத்தில் தொடங்கும் விளையாட்டுகள்</string>
+    <string name="home_rows_option_days">"எத்தனை நாட்கள் முன்"</string>
+    <string name="home_rows_option_days_hint">"இப்போது எந்தப் போட்டியும் இல்லாதபோது எத்தனை நாள் போட்டிகளைக் காட்ட வேண்டும்"</string>
+    <string name="home_rows_days_today">"இன்று மட்டும்"</string>
     <string name="home_rows_option_limit">வரிசையில் அதிகபட்ச அட்டைகள்</string>
     <string name="home_rows_option_shape">அட்டை வடிவம்</string>
     <string name="home_rows_shape_auto">உங்கள் முகப்பு அமைப்பைப் போலவே</string>

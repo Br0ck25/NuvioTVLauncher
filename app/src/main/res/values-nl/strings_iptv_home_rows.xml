@@ -53,6 +53,9 @@
     <string name="home_rows_option_ok_plays_game_hint">"Houd OK ingedrukt voor de wedstrijdpagina"</string>
     <string name="home_rows_option_soon">"Wedstrijden die binnenkort beginnen tonen"</string>
     <string name="home_rows_option_soon_hint">"Na de live wedstrijden, wedstrijden die binnen een half uur beginnen"</string>
+    <string name="home_rows_option_days">"Dagen vooruit"</string>
+    <string name="home_rows_option_days_hint">"Hoeveel dagen aan wedstrijden je ziet als er nu geen bezig is"</string>
+    <string name="home_rows_days_today">"Alleen vandaag"</string>
     <string name="home_rows_option_limit">"Maximaal aantal kaarten"</string>
     <string name="home_rows_option_shape">"Kaartvorm"</string>
     <string name="home_rows_shape_auto">"Zoals je Home-indeling"</string>

@@ -189,6 +189,8 @@
     <string name="iptv_gear_manual_zoom">"זום ידני"</string>
     <string name="quick_settings_all_settings">"כל ההגדרות"</string>
     <string name="quick_settings_screensaver">"שומר מסך"</string>
+    <string name="quick_settings_screen_off">"כיבוי המסך"</string>
+    <string name="screen_off_hint">"לחצו על כפתור כלשהו כדי להחזיר את התמונה"</string>
     <string name="quick_settings_bluetooth">"Bluetooth"</string>
     <string name="quick_settings_audio_output">"פלט שמע"</string>
     <string name="quick_settings_accessibility">"נגישות"</string>

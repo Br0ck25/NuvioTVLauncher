@@ -77,6 +77,9 @@
     <string name="home_rows_option_ok_plays_game_hint">Podržte OK pre stránku zápasu</string>
     <string name="home_rows_option_soon">Zobraziť čoskoro začínajúce zápasy</string>
     <string name="home_rows_option_soon_hint">Po živých zápasoch zápasy začínajúce v nasledujúcej polhodine</string>
+    <string name="home_rows_option_days">"Dní dopredu"</string>
+    <string name="home_rows_option_days_hint">"Koľko dní zápasov zobraziť, keď sa práve žiadny nehrá"</string>
+    <string name="home_rows_days_today">"Len dnes"</string>
     <string name="home_rows_option_limit">Maximálny počet kariet v riadku</string>
     <string name="home_rows_option_shape">Tvar karty</string>
     <string name="home_rows_shape_auto">Rovnaký ako vaše rozloženie sekcie Domov</string>

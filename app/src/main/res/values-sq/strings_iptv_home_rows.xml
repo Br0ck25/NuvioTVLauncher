@@ -75,6 +75,9 @@
     <string name="home_rows_option_ok_plays_game_hint">Mbaj OK për faqen e ndeshjes</string>
     <string name="home_rows_option_soon">Shfaq ndeshjet që fillojnë së shpejti</string>
     <string name="home_rows_option_soon_hint">Pas ndeshjeve live, ndeshjet që fillojnë në gjysmën e ardhshme të orës</string>
+    <string name="home_rows_option_days">"Ditë përpara"</string>
+    <string name="home_rows_option_days_hint">"Sa ditë ndeshjesh të shfaqen kur asnjë s’po luhet tani"</string>
+    <string name="home_rows_days_today">"Vetëm sot"</string>
     <string name="home_rows_option_limit">Numri maksimal i kartave në rresht</string>
     <string name="home_rows_option_shape">Forma e kartës</string>
     <string name="home_rows_shape_auto">Njësoj si paraqitja e faqes tënde kryesore</string>
