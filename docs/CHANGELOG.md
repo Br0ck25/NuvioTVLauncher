@@ -2,13 +2,6 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
-## 1.3.0-beta.5
-
-Everything since 1.3.0-beta.4.
-
-- Apps page and Home's Apps row: tall Banner tiles show each app's icon, whole, as the circle and square styles do. Before, they showed the middle of a wide banner with its name cut off.
-- Themes & Look: the picture of the Apps page shows tall or wide tiles as you chose, with the names under them.
-
 ## 1.3.0-beta.4
 
 Everything since 1.3.0-beta.3.
@@ -698,6 +691,8 @@ Everything since 1.3.0-beta.3.
 - Settings: a page you turn off in Sidebar takes its settings out of the Settings menu too, unless something still on uses them. They come back when you turn the page on again.
 - Settings: Hide Unused Settings, in Advanced, decides that. Turn it off to always see the settings of every page.
 - Home: with Interface Size under 100% and the Material or Glass sidebar, a playing trailer no longer shows as a bright strip at the screen's left edge. (Thanks to Arti.)
+- Apps page and Home's Apps row: tall Banner tiles show each app's icon, whole, as the circle and square styles do. Before, they showed the middle of a wide banner with its name cut off. (Thanks to Arti.)
+- Themes & Look: the picture of the Apps page shows tall or wide tiles as you chose, with the names under them.
 
 ## 1.3.0-beta.3
 
