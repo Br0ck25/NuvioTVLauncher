@@ -43,7 +43,9 @@ internal fun visibleSettingsCategories(
     isEssentialMode: Boolean,
     isDebugBuild: Boolean,
     isWatchPartyAvailable: Boolean = false,
-    isPhone: Boolean = false
+    isPhone: Boolean = false,
+    /** Pages that are off, with nothing left to set ([rememberSettingsPagesOff]). */
+    off: Set<SettingsCategory> = emptySet()
 ): List<SettingsCategory> = SettingsCategory.entries.filter { category ->
     when (category) {
         SettingsCategory.DISCOVER -> com.nuvio.tv.domain.model.DiscoverFeature.available
@@ -52,7 +54,7 @@ internal fun visibleSettingsCategories(
         SettingsCategory.LAYOUT -> !isEssentialMode // Its layouts are on Themes & Look's Home
         SettingsCategory.DEBUG -> isDebugBuild && !isEssentialMode
         SettingsCategory.EXPERIENCE -> false
-        else -> true
+        else -> category !in off
     }
 }
 

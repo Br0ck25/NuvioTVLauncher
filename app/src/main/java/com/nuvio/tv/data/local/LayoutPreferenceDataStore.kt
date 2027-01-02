@@ -145,6 +145,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val hideUnreleasedContentKey = booleanPreferencesKey("hide_unreleased_content")
     private val showFullReleaseDateKey = booleanPreferencesKey("show_full_release_date")
     private val memoryOnlyVerticalScrollKey = booleanPreferencesKey("memory_only_vertical_scroll")
+    private val hideUnusedSettingsKey = booleanPreferencesKey("hide_unused_settings")
     private val smoothBringIntoViewEnabledKey = booleanPreferencesKey("smooth_bring_into_view_enabled")
     private val fastHorizontalNavigationEnabledKey = booleanPreferencesKey("fast_horizontal_navigation_enabled")
     private val followAddonsOrderKey = booleanPreferencesKey("follow_addons_order")
@@ -515,6 +516,9 @@ class LayoutPreferenceDataStore @Inject constructor(
         prefs[memoryOnlyVerticalScrollKey] ?: true
     }
 
+    /** Settings leaves out the settings of pages that are off and that nothing else uses. */
+    val hideUnusedSettings: Flow<Boolean> = profileFlow { prefs -> prefs[hideUnusedSettingsKey] ?: true }
+
     val smoothBringIntoViewEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[smoothBringIntoViewEnabledKey] ?: true
     }
@@ -544,6 +548,10 @@ class LayoutPreferenceDataStore @Inject constructor(
         store().edit { prefs ->
             prefs[memoryOnlyVerticalScrollKey] = enabled
         }
+    }
+
+    suspend fun setHideUnusedSettings(enabled: Boolean) {
+        store().edit { prefs -> prefs[hideUnusedSettingsKey] = enabled }
     }
 
     suspend fun setSmoothBringIntoViewEnabled(enabled: Boolean) {

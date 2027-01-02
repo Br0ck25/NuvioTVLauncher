@@ -640,6 +640,8 @@
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Fast Horizontal Navigation</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Increase D-pad repeat speed in rows while keeping repeat throttling enabled.</string>
+    <string name="advanced_hide_unused_settings">Hide Unused Settings</string>
+    <string name="advanced_hide_unused_settings_subtitle">Hides the settings of pages you\'ve turned off, unless something still uses them.</string>
     <string name="advanced_nuvio_focus_scroll">Nuvio Focus Scrolling</string>
     <string name="advanced_nuvio_focus_scroll_subtitle">Use Nuvio\'s custom global focus scroll animation and positioning.</string>
     <string name="advanced_rgb565">RGB565 Image Decoding</string>

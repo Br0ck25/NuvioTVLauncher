@@ -44,6 +44,8 @@ import kotlinx.coroutines.flow.flowOf
 /** Stands in for the app where a settings row reaches past its view model for the profile and its downloads. */
 class SettingsTestApp : Application(), GeneratedComponentManager<Any> {
     private val profiles = mockk<ProfileManager>(relaxed = true) {
+        every { rememberLastProfileEnabled } returns MutableStateFlow(false)
+        every { startupSplashEnabled } returns MutableStateFlow(true)
         every { activeProfileId } returns MutableStateFlow(1)
         every { activeProfileReady } returns MutableStateFlow(true)
     }
@@ -54,14 +56,18 @@ class SettingsTestApp : Application(), GeneratedComponentManager<Any> {
     }
     private val layout = mockk<LayoutPreferenceDataStore>(relaxed = true) { every { pageCards } returns flowOf(null) }
     private val component = mockk<GeneratedComponent>(
-        moreInterfaces = arrayOf(LiveTvStartupEntryPoint::class, VodDownloadsEntryPoint::class, HomeCardSizeEntryPoint::class)
+        moreInterfaces = arrayOf(LiveTvStartupEntryPoint::class, VodDownloadsEntryPoint::class, HomeCardSizeEntryPoint::class, ProfileManagerEntryPoint::class)
     ) {
         every { (this@mockk as HomeCardSizeEntryPoint).layoutPreferences() } returns layout
         every { (this@mockk as LiveTvStartupEntryPoint).profileManager() } returns profiles
+        every { (this@mockk as ProfileManagerEntryPoint).profileManager() } returns profiles
         every { (this@mockk as VodDownloadsEntryPoint).vodDownloads() } returns downloads
     }
 
-    override fun generatedComponent(): Any = component
+    /** In place of the one above, for a test about more of the app. */
+    var otherComponent: GeneratedComponent? = null
+
+    override fun generatedComponent(): Any = otherComponent ?: component
 }
 
 /** The whole Settings screen, with its rail and pages, on made-up view models. */
@@ -116,6 +122,7 @@ internal class SettingsScreenHarness(
         put(mockk<AmbientModeSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(ambient) })
         put(mockk<PlaybackSettingsViewModel>(relaxed = true) {
             every { playerSettings } returns flowOf(PlayerSettings())
+            every { lastPlaybackDiagnostics } returns flowOf(com.nuvio.tv.core.player.LastPlaybackDiagnostics.EMPTY)
             every { transparentLetterbox } returns flowOf(false)
             every { zeroDoviLevel5 } returns flowOf(false)
             every { releaseDecoderOnBackground } returns flowOf(false)
@@ -125,6 +132,7 @@ internal class SettingsScreenHarness(
             every { installedAddonNames } returns flowOf(emptyList())
             every { enabledPluginNames } returns flowOf(emptyList())
         })
+        put(mockk<AdvancedSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(AdvancedSettingsUiState()) })
         put(mockk<TraktViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(TraktUiState()) })
         put(mockk<SimklSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(SimklSettingsUiState()) })
         put(mockk<MdbListTrackerViewModel>(relaxed = true) {
