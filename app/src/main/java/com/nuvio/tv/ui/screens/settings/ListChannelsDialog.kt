@@ -96,8 +96,7 @@ internal fun ListChannelsDialog(onDismiss: () -> Unit) {
             items(channels, key = { it.id }) { channel ->
                 SettingsActionRow(
                     title = channel.name,
-                    subtitle = null,
-                    value = stringResource(R.string.live_tv_list_channel_summary, channel.refs.size),
+                    subtitle = stringResource(R.string.live_tv_list_channel_summary, channel.refs.size), // Under the name: beside it, a phone broke the name mid-word
                     onClick = { editing = channel },
                     modifier = jumps.item(first = false)
                 )

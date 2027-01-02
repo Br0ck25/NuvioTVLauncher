@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -181,7 +182,7 @@ internal fun ButtonMapperSettingsContent(
                 )
             }
 
-            persistedState.mappings.forEachIndexed { i, mapping ->
+            persistedState.mappings.forEachIndexed { i, mapping -> key(mapping.keyCode) { // Each row its own button's, so the highlight stays on it as one above leaves
                 val effectiveMapping = if (mapping.isHomeButton() && !persistedState.homeCustomizationEnabled) {
                     ButtonMapping.defaultHomeMapping()
                 } else {
@@ -223,7 +224,7 @@ internal fun ButtonMapperSettingsContent(
                         editingButtonKeyCode = effectiveMapping.keyCode
                     }
                 )
-            }
+            } }
         }
 
         // Reset & Maintenance Card
