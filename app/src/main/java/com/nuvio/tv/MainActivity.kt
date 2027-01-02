@@ -1,10 +1,8 @@
 package com.nuvio.tv
 
 import com.nuvio.tv.domain.model.SidebarGlass
-import androidx.compose.foundation.Image
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.material.icons.filled.Explore
@@ -61,6 +59,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.mobile.escapeIsBack
 import com.nuvio.tv.mobile.hiddenWhileTurning
+import com.nuvio.tv.core.launcher.KeepReturnToHome
+import com.nuvio.tv.core.launcher.ReturnToHome
 import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.core.performance.unlessPerformanceMode
 import com.nuvio.tv.ui.screens.ambient.AmbientIdleController
@@ -172,8 +172,6 @@ import android.view.ViewTreeObserver
 import com.nuvio.tv.livetv.record.LiveTvRecordingService
 import com.nuvio.tv.mediaextras.LocalMediaAccess
 import com.nuvio.tv.mediaextras.rememberMediaAccess
-import androidx.compose.ui.res.colorResource
-import com.nuvio.tv.ui.components.StartupSplashScreen
 import androidx.core.view.doOnAttach
 import androidx.lifecycle.Lifecycle
 
@@ -387,14 +385,15 @@ open class MainActivity : ComponentActivity() {
 
         PluginRuntimeHooks.onActivityCreate(this)
 
-
         // Extract extras set by the Continue Watching launcher channel preview programs.
         val isFreshLaunch = isFreshLaunchIntent(
             hasSavedInstanceState = savedInstanceState != null,
             intentFlags = intent?.flags ?: 0
         )
         val launchContentId = intent?.getStringExtra("contentId")?.takeIf { isFreshLaunch }
-        if (isFreshLaunch && launchContentId == null && animationRes != 0 &&
+        val returning = ReturnToHome.read(this, restored = savedInstanceState != null) // From another app: straight to Home
+        if (returning != null) splashScreen.setOnExitAnimationListener { it.remove() }
+        if (returning == null && isFreshLaunch && launchContentId == null && animationRes != 0 &&
             intent?.action != Intent.ACTION_VIEW && intent?.data == null
         ) {
             launchAnimation = com.nuvio.tv.launcher.AppIconSplash.launchAnimation(this) // The chosen icon colour's.
@@ -416,27 +415,10 @@ open class MainActivity : ComponentActivity() {
 
         com.nuvio.tv.core.launcher.setLauncherContent(this) { // No accessibility tree while nothing reads it
             if (!appContentReady) {
-                // This first frame uses bundled assets and does not compose the navigation tree.
-                // On a cold open it matches the launch animation's first look (its icon on the
-                // splash colour), so the animation then starts without a different screen between.
-                val firstIntro = launchAnimation
-                if (firstIntro != null) {
-                    Box(
-                        modifier = Modifier.fillMaxSize().background(colorResource(R.color.splash_background)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Image(
-                            painter = painterResource(firstIntro.icon),
-                            contentDescription = null,
-                            modifier = Modifier.size(288.dp)
-                        )
-                    }
-                } else {
-                    StartupSplashScreen(profileColorHex = null, profileBackgroundUrl = null, skipGradient = true)
-                }
+                StartupFirstFrame(launchAnimation, returning)
                 return@setLauncherContent
             }
-            var hasSelectedProfileThisSession by rememberSaveable { mutableStateOf(false) }
+            var hasSelectedProfileThisSession by rememberSaveable { mutableStateOf(returning?.picked == true) }
             var startupSession by remember { mutableIntStateOf(0) }
             // Triggered immediately on profile click (before system confirms selection).
             var splashTriggered by remember { mutableStateOf(false) }
@@ -916,7 +898,8 @@ open class MainActivity : ComponentActivity() {
                     // "Open the App On": that page is the first screen, in place of
                     // Home (read once, so the first screen never changes underneath).
                     val openOnRoute = remember {
-                        com.nuvio.tv.livetv.startup.StartPage.cachedRoute(this@MainActivity, profileManager.activeProfileId.value)
+                        if (returning != null && launcher.homeWasPressed) null // Home, as when the app was still running
+                        else com.nuvio.tv.livetv.startup.StartPage.cachedRoute(this@MainActivity, profileManager.activeProfileId.value)
                     }
                     val startDestination = when {
                         needsExperienceSelection -> Screen.ExperienceModeSelection.route
@@ -1558,11 +1541,12 @@ open class MainActivity : ComponentActivity() {
                     if (guideReady && intro?.playing == true) {
                         androidx.compose.runtime.SideEffect { intro.playing = false }
                     }
+                    KeepReturnToHome(picked = hasSelectedProfileThisSession && !activeProfileHasPin)
                     StartupSplashOverlay(
                         showSplash = showSplash && !arrival.active || (!guideReady && intro?.playing == true),
                         intro = intro, onCovering = { splashCovering = it },
                         startupDestination = startupDestination,
-                        splashBackground = splashBackground,
+                        splashBackground = splashBackground, returning = returning?.takeIf { !profileSwitchedManually },
                         onSplashHidden = {
                             focusSplash(null, null, null)
                         }

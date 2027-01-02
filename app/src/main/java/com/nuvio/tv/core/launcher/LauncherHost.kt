@@ -64,6 +64,10 @@ class LauncherHost(
     /** Fork: the Home request last acted on, so rebuilding the screens (a profile switch) doesn't repeat it. */
     internal var handledHomeRequestNonce = 0
 
+    /** Fork: this start came from a press of Home not acted on yet, not from the launcher bringing itself up. */
+    internal val homeWasPressed: Boolean
+        get() = pendingHomeRequestNonce.value != handledHomeRequestNonce && !StartPageReturn.pending.value
+
     /** Set when Home is double-tapped; consumed once the profile switcher is shown. */
     internal val pendingProfileSwitchRequest = MutableStateFlow(false)
 

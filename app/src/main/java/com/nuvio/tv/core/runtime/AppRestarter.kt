@@ -27,6 +27,7 @@ class AppRestarter @Inject constructor(
             launchIntent,
             PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
+        com.nuvio.tv.core.launcher.ReturnToHome.forget(context)
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         alarmManager.set(
             AlarmManager.ELAPSED_REALTIME,

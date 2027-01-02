@@ -395,6 +395,7 @@ private fun AppIconRows(viewModel: ThemeSettingsViewModel) {
             onConfirm = {
                 confirming = null
                 if (viewModel.selectAppIcon(option)) {
+                    com.nuvio.tv.core.launcher.ReturnToHome.forget(context)
                     context.findActivity()?.finishAffinity()
                     Process.killProcess(Process.myPid())
                 }

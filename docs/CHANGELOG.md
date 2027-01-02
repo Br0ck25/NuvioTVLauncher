@@ -14,6 +14,7 @@ Everything since 1.3.0-beta.4.
 - Notifications for recordings and for playing in another app now show the Nuvio Ultra symbol.
 - After you pick a profile, the start-up animation no longer plays again: a loading ring runs around your picture while light passes over the logo.
 - On a TV, the profile page then zooms into Home while your picture flies to its place in the top bar. On a phone, it fades through to Home.
+- On a TV, coming back from another app goes straight to Home with the same profile, without the start-up animation, even when Android had closed Nuvio to free memory. A PIN, "Return to Profile Picker on Standby" and Time Limits still count.
 - The start-up animation and the loading ring are built to keep moving smoothly while the app loads, instead of skipping or freezing.
 - The profile colors behind "Who's watching?" are about twice as bright.
 - The version label under the logo is larger on TVs, and lines up with the end of ULTRA.

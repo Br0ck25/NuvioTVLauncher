@@ -59,7 +59,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ModernSidebarOpenScroll.kt`: ModernSidebarOpenScroll()
 - `NuTubeLabel.kt`: NUTUBE_LABEL, sidebarLabelText(), sidebarLabelInline()
 - `SidebarGlassEffect.kt`: LIGHT_GLASS_DIM, LIGHT_GLASS_LIMIT, applySidebarGlass(), sidebarPanelBlur(), sidebarGlassColor()
-- `StartupSplashOverlay.kt`: StartupSplashOverlay()
+- `StartupSplashOverlay.kt`: StartupSplashOverlay(), StartupFirstFrame()
 
 ## tv/alerts
 
@@ -256,6 +256,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PhonePairingSession.kt`: PhonePairingSession, friendlyError()
 - `PhoneSetupExtras.kt`: PhoneSetupHost, PhoneSignInBridge, PhoneSetupChecks
 - `PreviousChannelButton.kt`: PreviousChannelButton
+- `ReturnToHome.kt`: ReturnToHome, KeepReturnToHome(), ReturningScreen()
 - `StandbyRestart.kt`: StandbyRestart, StandbyRestartReceiver
 - `StartPageReturn.kt`: StartPageReturn
 - `StartupTiming.kt`: StartupTiming
@@ -1722,6 +1723,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSetupCommandsTest.kt`: LauncherSetupCommandsTest, AppOrderTest, AppCustomisationTest, AppForceStopTest
 - `LauncherSetupTest.kt`: LauncherSetupTest
 - `PreviousChannelButtonTest.kt`: PreviousChannelButtonTest
+- `ReturnToHomeTest.kt`: ReturnToHomeTest
 - `StandbyRestartTest.kt`: StandbyRestartTest
 - `StockLauncherSwitchTest.kt`: StockLauncherSwitchTest
 
