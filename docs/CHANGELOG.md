@@ -675,6 +675,7 @@ Everything since 1.3.0-beta.3.
 - TV Guide: Guide Tools opens straight onto its choices, without "Live TV" and "Tools" above them.
 - Sports and On Demand: the menus for sorting a game's channels, picking a region and picking a movie's copy have less explaining above their choices.
 - Menus: the last names still in sentence case are in Title Case, such as Rename Channel, Change Logo, Family Night and the lengths in Discover.
+- Settings: Integrations under Music opens on a page of its own in Settings, and Back returns to Settings. It used to take you to the Music page.
 - nuTube: Honest Titles and Real Thumbnails (DeArrow) are off until you turn them on, so videos show their own titles and pictures. If you switched either one yourself, your choice stays.
 - Settings: a page you turn off in Sidebar takes its settings out of the Settings menu too, unless something still on uses them. They come back when you turn the page on again.
 - Settings: Hide Unused Settings, in Advanced, decides that. Turn it off to always see the settings of every page.

@@ -162,6 +162,17 @@ class SettingsScreenTest {
         assertTrue(harness.opened.single().startsWith("look_piece/TITLE_PAGES?title="))
     }
 
+    @Test fun `Music's Integrations opens over Settings, not in the Music page`() {
+        val harness = SettingsScreenHarness()
+        open(SettingsCategory.MUSIC, harness)
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.picture("tv settings music")
+        compose.onNode(isFocused()).assert(hasText("Integrations"))
+        press(Key.DirectionCenter)
+        assertEquals(listOf("music_integrations"), harness.opened)
+    }
+
     @Test fun `Integrations opens on tracking and comes back to the service that was opened`() {
         open(SettingsCategory.INTEGRATION)
         compose.onNode(isFocused()).assert(hasText("Trakt"))

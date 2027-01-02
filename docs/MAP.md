@@ -2670,6 +2670,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicHomeRowSettings.kt`: MusicHomeRowSettings()
 - `MusicHomeRows.kt`: MusicHomeRow, MusicHomeRowConfig, MusicHomeRows
 - `MusicImport.kt`: MusicImport
+- `MusicIntegrationsPages.kt`: MusicServicePage, MusicIntegrationsPages(), MusicIntegrationsInSettings()
 - `MusicItemMenu.kt`: MusicItemMenu, MusicItemMenuHost(), MusicPinRow(), MusicPlaylistPicker()
 - `MusicLibraryGroups.kt`: isLibraryPage(), MusicGroup, yourSongs(), byArtist(), byAlbum(), libraryPage()
 - `MusicLibrarySync.kt`: MusicLibrarySync, inOrder()
@@ -2753,6 +2754,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicFixMatchTest.kt`: MusicFixMatchTest, MusicFixMatchGermanTest
 - `MusicGeminiClientTest.kt`: MusicGeminiClientTest
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest
+- `MusicIntegrationsOnEveryScreenTest.kt`: MusicIntegrationsOnEveryScreenTest
 - `MusicIntegrationsPhoneTest.kt`: MusicScreenTestApp, MusicIntegrationsPhoneTest
 - `MusicLibraryGroupsTest.kt`: MusicLibraryGroupsTest
 - `MusicLibrarySyncTest.kt`: MusicLibrarySyncTest
@@ -4342,8 +4344,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/mediaextras
 
-- `FullMusicScreen.kt`: FullMusicScreen(), MusicPages
-- `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), musicPlaysOn(), livePlayback(), MusicDestination()
+- `FullMusicScreen.kt`: FullMusicScreen(), WithMusicOpen(), MusicPages
+- `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), musicPlaysOn(), livePlayback(), MusicDestination(), MusicIntegrationsDestination()
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 

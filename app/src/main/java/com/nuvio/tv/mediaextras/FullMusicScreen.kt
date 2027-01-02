@@ -32,6 +32,22 @@ import kotlinx.coroutines.*
 @Composable
 internal fun FullMusicScreen(session: MusicSession, onOpenVideo: (Song) -> Unit) {
     val app = LocalContext.current.applicationContext
+    // Kept while a music video plays over the page, so Back finds the tab, album or search that was open.
+    val pages = viewModel<MusicPages>()
+    val owner = remember(session) { pages.ownerFor(session) }
+    WithMusicOpen(session) {
+        CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
+            val vm = viewModel<MusicViewModel> { MusicViewModel(app) }
+            val account = viewModel<YouTubeAccountViewModel> { YouTubeAccountViewModel(app) }
+            com.nuvio.tv.music.MusicScreen(vm, account, onOpenVideo)
+        }
+    }
+}
+
+/** [content] once [session]'s Music is open, which it opens when nothing has yet. */
+@Composable
+internal fun WithMusicOpen(session: MusicSession, content: @Composable () -> Unit) {
+    val app = LocalContext.current.applicationContext
     var failed by remember(session) { mutableStateOf(false) }
     var ready by remember(session) { mutableStateOf(false) }
     var attempt by remember(session) { mutableIntStateOf(0) }
@@ -47,9 +63,6 @@ internal fun FullMusicScreen(session: MusicSession, onOpenVideo: (Song) -> Unit)
             failed = true
         }
     }
-    // Kept while a music video plays over the page, so Back finds the tab, album or search that was open.
-    val pages = viewModel<MusicPages>()
-    val owner = remember(session) { pages.ownerFor(session) }
     if (failed) {
         MusicErrorState(stringResource(R.string.media_music_open_failed), onRetry = { attempt++ })
         return
@@ -61,11 +74,7 @@ internal fun FullMusicScreen(session: MusicSession, onOpenVideo: (Song) -> Unit)
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { if (slow) com.nuvio.tv.ui.components.LoadingIndicator() }
         return
     }
-    CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
-        val vm = viewModel<MusicViewModel> { MusicViewModel(app) }
-        val account = viewModel<YouTubeAccountViewModel> { YouTubeAccountViewModel(app) }
-        com.nuvio.tv.music.MusicScreen(vm, account, onOpenVideo)
-    }
+    content()
 }
 
 /** The Music page's view models, one profile's at a time, for as long as the page is open or under another one. */

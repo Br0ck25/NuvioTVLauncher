@@ -18,6 +18,7 @@ import androidx.navigation.NavHostController
 import com.nuvio.tv.livetv.calendar.CalendarEntryPoint
 import com.nuvio.tv.mobile.MobileMode
 import com.nuvio.tv.music.InAppMusic
+import com.nuvio.tv.music.MusicIntegrationsInSettings
 import com.nuvio.tv.music.MusicRuntime
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.navigation.musicVideoRoute
@@ -31,8 +32,10 @@ internal val LocalMediaAccess = compositionLocalOf<MediaAccess?> { null }
 
 internal class MediaAccess(
     val profile: Int, val music: MusicSession, val openVideos: () -> Unit,
-    /** Opens the Music page; Settings › Music uses it for Integrations, which live on the page. */
+    /** Opens the Music page. */
     val openMusic: () -> Unit = {},
+    /** Opens Music's Integrations over Settings. */
+    val openMusicIntegrations: () -> Unit = {},
     /** Opens a song's music video in nuTube's player (MusicVideoSession). */
     val openMusicVideo: (Song) -> Unit = {},
 )
@@ -70,6 +73,7 @@ internal fun rememberMediaAccess(profile: Int, route: String?, nav: NavHostContr
             profile, music,
             openVideos = { nav.navigate(Screen.YouTube.route) { launchSingleTop = true } },
             openMusic = { nav.navigate(Screen.Music.route) { launchSingleTop = true } },
+            openMusicIntegrations = { nav.navigate(Screen.MusicIntegrations.route) { launchSingleTop = true } },
             openMusicVideo = { nav.openPlayer(musicVideoRoute(it)) },
         )
     }
@@ -94,4 +98,12 @@ internal fun MusicDestination() {
     // Music highlights in the Appearance accent colour, like the Modern pages.
     com.nuvio.tv.livetv.mui.MuiSyncColors()
     key(access.profile) { FullMusicScreen(access.music, access.openMusicVideo) }
+}
+
+/** Settings › Music › Integrations. */
+@Composable
+internal fun MusicIntegrationsDestination(onBack: () -> Unit) {
+    val access = LocalMediaAccess.current ?: return
+    com.nuvio.tv.livetv.mui.MuiSyncColors()
+    key(access.profile) { WithMusicOpen(access.music) { MusicIntegrationsInSettings(onBack, access.openMusic) } }
 }

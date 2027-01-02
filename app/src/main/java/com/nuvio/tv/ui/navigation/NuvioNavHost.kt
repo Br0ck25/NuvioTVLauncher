@@ -1274,6 +1274,10 @@ private fun PlaybackNavHost(
 
         lookPages(navController)
 
+        settingsComposable(Screen.MusicIntegrations.route) {
+            com.nuvio.tv.mediaextras.MusicIntegrationsDestination(onBack = { navController.popBackStack() })
+        }
+
         settingsComposable(Screen.PlaybackSettings.route) {
             PlaybackSettingsScreen(
                 onBackPress = { navController.popBackStack() }
