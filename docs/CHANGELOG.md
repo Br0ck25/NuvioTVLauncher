@@ -8,6 +8,9 @@ Everything since 1.3.0-beta.4.
 
 - The app is now called Nuvio Ultra, everywhere and in every language, with a new app icon, TV banner and logo in all six icon colors.
 - A new start-up animation: the logo spins open, NUVIO writes itself out, and ULTRA rolls out from its V, with the version on a small glass label. Then the logo zooms past you and "Who's watching?" floats in.
+- The app icon is now the symbol alone on a deep purple background (or your icon color's), and the TV banners share that background.
+- On phones that tint app icons to match the wallpaper, the Nuvio Ultra icon now follows along.
+- Notifications for recordings and for playing in another app now show the Nuvio Ultra symbol.
 - After you pick a profile, the start-up animation no longer plays again: a loading ring runs around your picture while light passes over the logo.
 - On a TV, the profile page then zooms into Home while your picture flies to its place in the top bar. On a phone, it fades through to Home.
 - App Icon: the word ULTRA in the start-up animation takes the icon's colors, or stays white if you turn that off.
