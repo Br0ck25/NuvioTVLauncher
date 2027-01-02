@@ -19,6 +19,7 @@ import com.nuvio.tv.livetv.mui.MuiMargin
 import com.nuvio.tv.livetv.mui.NuvioSize
 import com.nuvio.tv.livetv.mui.MuiRoundButton
 import com.nuvio.tv.ui.theme.faded
+import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.mui.muiScreenBackground
 import com.nuvio.tv.livetv.mui.MuiRowScroll
@@ -429,7 +430,7 @@ private fun MuiChannelChip(e: CalendarEntry, modifier: Modifier, height: android
     }
 }
 
-/** A picture card: the art with its pill and marks, the title and one line under it. */
+/** A picture tile, as nuTube's: the art with its pill and marks is what lights up, and the title and one line stand under it on the page. */
 @Composable
 internal fun MuiCalCard(
     e: CalendarEntry,
@@ -446,21 +447,17 @@ internal fun MuiCalCard(
 ) {
     val shape = com.nuvio.tv.ui.components.pageCardShape(12.dp)
     MuiFocusBox(
-        modifier, shape = shape, scale = 1f, card = true,
+        modifier, shape = shape, scale = 1f, ring = false,
         onFocusChange = { if (it) onFocused() }, onClick = onOpen, onLong = onLong,
     ) { focused ->
-        Column(
-            Modifier.fillMaxWidth().skinCard(shape, if (focused) Mui.Focus else Mui.Card),
-            verticalArrangement = Arrangement.spacedBy(5.dp),
-        ) {
-            // The picture is the card's full width, as on the other pages' cards.
-            Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(shape)) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).nuvioTileLook(focused, shape)) {
                 MuiCalArt(e, Modifier.fillMaxSize(), logoWidth)
                 if (pill != null) MuiArtPill(pill, Modifier.align(Alignment.TopStart).padding(6.dp), on = pillOn)
                 MuiArtMarks(e, st, now, Modifier.align(Alignment.TopEnd).padding(6.dp))
                 MuiChannelChip(e, Modifier.align(Alignment.BottomEnd).padding(6.dp))
             }
-            Column(Modifier.padding(horizontal = 8.dp).padding(bottom = 7.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(Modifier.padding(start = 2.dp, end = 2.dp, bottom = 2.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 MuiText(muiGameTitle(e), size = titleSize, strong = true, marquee = focused)
                 val line = if (st.recording || st.series) stringResource(R.string.iptv_gear_recording) else muiCardLine(e)
                 if (line != null) MuiText(line, size = titleSize - 2, color = if (st.recording || st.series) Mui.Live else Mui.Dim, marquee = focused)
