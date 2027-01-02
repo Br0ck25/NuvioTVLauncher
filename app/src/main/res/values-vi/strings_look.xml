@@ -12,11 +12,12 @@
     <string name="look_modern">Hiện đại</string>
     <string name="look_hide_until_opened">Ẩn thanh bên</string>
     <string name="look_hide_until_opened_sub">Nhấn Trái để mở</string>
+    <string name="look_hide_pill">Ẩn thanh điều hướng nổi</string>
+    <string name="look_hide_pill_sub">Nhấn Trái để mở thanh bên</string>
     <string name="look_divider_lines">Đường phân cách</string>
     <string name="look_divider_lines_sub">Các đường mảnh giữa các nhóm trang</string>
     <string name="look_reset">Đặt lại %1$s</string>
     <string name="look_reset_sub">Đưa các cài đặt này về như ban đầu</string>
-    <string name="look_darkness_sub">Độ tối của lịch phát sóng và thanh phát</string>
     <string name="look_phone_tablet">Điện thoại &amp; Máy tính bảng</string>
     <string name="look_same_as_tv">Giống TV</string>
     <string name="look_same_as_tv_sub">Tắt để điện thoại và máy tính bảng có chủ đề riêng</string>
@@ -28,4 +29,6 @@
     <string name="look_about_classic">Bảng tối, đặc</string>
     <string name="look_about_glass">Bảng trong suốt với hiệu ứng mờ nhẹ</string>
     <string name="look_about_material">Màu pastel dịu và hình dạng tròn hơn</string>
+    <string name="launcher_settings_section_clock">Đồng hồ và thời tiết</string>
+    <string name="launcher_settings_section_clock_desc">Cách hiển thị giờ và thời tiết</string>
 </resources>

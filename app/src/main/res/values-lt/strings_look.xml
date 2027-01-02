@@ -12,11 +12,12 @@
     <string name="look_modern">Modernus</string>
     <string name="look_hide_until_opened">Slėpti šoninę juostą</string>
     <string name="look_hide_until_opened_sub">Paspauskite Kairėn, kad atidarytumėte</string>
+    <string name="look_hide_pill">Slėpti slankųjį indikatorių</string>
+    <string name="look_hide_pill_sub">Paspauskite Kairėn, kad atidarytumėte šoninę juostą</string>
     <string name="look_divider_lines">Skiriamosios linijos</string>
     <string name="look_divider_lines_sub">Plonos linijos tarp puslapių grupių</string>
     <string name="look_reset">Atkurti: %1$s</string>
     <string name="look_reset_sub">Grąžina šiuos nustatymus į pradinius</string>
-    <string name="look_darkness_sub">Kiek tamsūs yra programų gidas ir leidimo juosta</string>
     <string name="look_phone_tablet">Telefonas ir planšetė</string>
     <string name="look_same_as_tv">Kaip televizoriuje</string>
     <string name="look_same_as_tv_sub">Išjunkite, kad telefonai ir planšetės turėtų savo temą</string>
@@ -28,4 +29,6 @@
     <string name="look_about_classic">Vientisi, tamsūs skydeliai</string>
     <string name="look_about_glass">Permatomi skydeliai su švelniu suliejimu</string>
     <string name="look_about_material">Švelnios pastelinės spalvos ir apvalesnės formos</string>
+    <string name="launcher_settings_section_clock">Laikrodis ir orai</string>
+    <string name="launcher_settings_section_clock_desc">Kaip rodomas laikas ir orai</string>
 </resources>

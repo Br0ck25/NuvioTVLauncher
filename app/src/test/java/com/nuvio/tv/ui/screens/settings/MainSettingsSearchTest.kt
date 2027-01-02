@@ -52,7 +52,7 @@ class MainSettingsSearchTest {
         assertEquals(listOf("resource ${R.string.iptv_side_menu_put_back_the_usual_order}"), found("Put Back the Usual Order"))
         assertEquals(listOf("resource ${R.string.iptv_settings_open_the_app_on}"), found("When the App Starts"))
         assertTrue("resource ${R.string.look_divider_lines}" in found("Line Above nuTube"))
-        assertTrue("resource ${R.string.look_hide_until_opened}" in found("Hide Floating Pill"))
+        assertTrue("resource ${R.string.look_hide_pill}" in found("Hide Floating Pill"))
         assertTrue("resource ${R.string.look_black_background}" in found("AMOLED Mode"))
     }
 

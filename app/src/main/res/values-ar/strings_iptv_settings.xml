@@ -1031,4 +1031,6 @@
     <string name="phone_bar_expanded_about">"عائم، مع الأسماء دائمًا"</string>
     <string name="phone_bar_compact_about">"عائم، أيقونات فقط"</string>
     <string name="phone_bar_classic_about">"بعرض الشاشة، أيقونات فقط"</string>
+    <string name="iptv_settings_play_bar_background">"خلفية شريط التشغيل"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"مدى قتامة شريط التشغيل. العادي أو الداكن يجعل النص أسهل قراءة فوق الصور الساطعة والمزدحمة."</string>
 </resources>

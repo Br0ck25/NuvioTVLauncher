@@ -1024,4 +1024,6 @@
     <string name="phone_bar_expanded_about">"ভাসমান, সবসময় নামসহ"</string>
     <string name="phone_bar_compact_about">"ভাসমান, শুধু আইকন"</string>
     <string name="phone_bar_classic_about">"পুরো প্রস্থ, শুধু আইকন"</string>
+    <string name="iptv_settings_play_bar_background">"প্লে বার ব্যাকগ্রাউন্ড"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"প্লে বার কতটা গাঢ়। স্ট্যান্ডার্ড বা ডার্ক উজ্জ্বল, ব্যস্ত ছবির উপর লেখা পড়া সহজ করে।"</string>
 </resources>

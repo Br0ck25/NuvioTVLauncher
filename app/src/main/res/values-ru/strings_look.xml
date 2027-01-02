@@ -12,11 +12,12 @@
     <string name="look_modern">Современный</string>
     <string name="look_hide_until_opened">Скрыть боковую панель</string>
     <string name="look_hide_until_opened_sub">Нажмите «Влево», чтобы открыть её</string>
+    <string name="look_hide_pill">Скрыть плавающий индикатор</string>
+    <string name="look_hide_pill_sub">Нажмите «Влево», чтобы открыть боковую панель</string>
     <string name="look_divider_lines">Разделительные линии</string>
     <string name="look_divider_lines_sub">Тонкие линии между группами страниц</string>
     <string name="look_reset">Сбросить: %1$s</string>
     <string name="look_reset_sub">Возвращает эти настройки к исходным</string>
-    <string name="look_darkness_sub">Насколько тёмные программа передач и панель воспроизведения</string>
     <string name="look_phone_tablet">Телефон и планшет</string>
     <string name="look_same_as_tv">Как на ТВ</string>
     <string name="look_same_as_tv_sub">Выключите, чтобы у телефонов и планшетов была своя тема</string>
@@ -28,4 +29,6 @@
     <string name="look_about_classic">Сплошные тёмные панели</string>
     <string name="look_about_glass">Прозрачные панели с мягким размытием</string>
     <string name="look_about_material">Мягкие пастельные цвета и более округлые формы</string>
+    <string name="launcher_settings_section_clock">Часы и погода</string>
+    <string name="launcher_settings_section_clock_desc">Как показываются время и погода</string>
 </resources>

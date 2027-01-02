@@ -102,7 +102,7 @@ class TopBarEditorTest {
     }
 
     @Test fun `Ambient Mode's one setting slides through both, clock, weather and none`() {
-        compose.setContent { NuvioTheme { Column { LauncherClockWeatherSettings() } } }
+        compose.setContent { NuvioTheme { Column { ScreensaverInfoRow() } } }
         val row = hasText("Show Info in Ambient Mode") and hasClickAction()
         listOf("Show Both" to 2, "Show Clock Only" to 1, "Show Weather Only" to 1, "Hide Both" to 0, "Show Both" to 2).forEach { (label, shown) ->
             compose.onNode(row and hasText(label, substring = true)).assertExists()

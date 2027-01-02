@@ -81,6 +81,7 @@ import com.nuvio.tv.ui.util.rememberRawSvgPainter
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeInputScale
 import dev.chrisbanes.haze.hazeEffect
+import androidx.compose.runtime.LaunchedEffect
 
 private val SidebarLeadingVisualSize = NuvioComponents.tokens.sidebar.leadingVisual
 private val SidebarContentGap = NuvioComponents.tokens.sidebar.contentGap
@@ -90,21 +91,26 @@ private const val SIDEBAR_ITEM_SHARE = 0.92f
 internal val SidebarPanelStart = NuvioSpacing.tokens.lg - NuvioSpacing.tokens.xxs
 internal val SidebarPanelEnd = NuvioSpacing.tokens.sm
 
-/** The open menu's width: the longest of [labels] has as much room after it as the icons have before them. Never wider than the theme's. */
+/** How wide the longest of the open menu's [labels] is. */
 @Composable
-internal fun modernSidebarOpenWidth(labels: List<String>): Dp {
+internal fun longestMenuLabel(labels: List<String>): Dp {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     val style = LocalTextStyle.current
+    LaunchedEffect(labels) { SidebarLabelSizes.keepOnly(labels) }
+    return remember(labels, density, style) {
+        with(density) { (labels.maxOfOrNull { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width } ?: 0).toDp() }
+    }
+}
+
+/** The open menu's width: the longest of [labels] has as much room after it as the icons have before them. Never wider than the theme's. */
+@Composable
+internal fun modernSidebarOpenWidth(labels: List<String>): Dp {
     val tokens = NuvioComponents.tokens.sidebar
     val itemEdge = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs
-    val panelEdge = NuvioTheme.spacing.md
-    return remember(labels, density, style, tokens, itemEdge, panelEdge) {
-        val longest = with(density) { (labels.maxOfOrNull { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width } ?: 0).toDp() }
-        // An icon stands in the middle of its room, so it has some of that before it too.
-        val item = itemEdge * 2 + tokens.leadingVisual + tokens.contentGap + longest + (tokens.leadingVisual - tokens.iconSize) / 2
-        (item / SIDEBAR_ITEM_SHARE + panelEdge * 2 + SidebarPanelStart + SidebarPanelEnd).coerceAtMost(tokens.expandedWidth)
-    }
+    // An icon stands in the middle of its room, so it has some of that before it too.
+    val item = itemEdge * 2 + tokens.leadingVisual + tokens.contentGap + longestMenuLabel(labels) + (tokens.leadingVisual - tokens.iconSize) / 2
+    return (item / SIDEBAR_ITEM_SHARE + NuvioTheme.spacing.md * 2 + SidebarPanelStart + SidebarPanelEnd).coerceAtMost(tokens.expandedWidth)
 }
 
 @Composable
@@ -454,7 +460,7 @@ private fun SidebarNavigationItem(
         SidebarLabel(
             text = label,
             color = contentColor,
-            key = label + if (trailingIcon != null) "|arrow" else "",
+            key = label + if (trailingIcon != null) ARROW else "",
             sharesSize = !isApp, // App names don't shrink the menu
             modifier = Modifier
                 .weight(1f)

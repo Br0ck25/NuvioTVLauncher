@@ -80,7 +80,7 @@ internal fun GuidePreview(live: LiveTvSettings, phone: Boolean, modifier: Modifi
     )
     val hidden = BarPart.parse(live.guideInfoHidden)
     val change = rememberLastChange(
-        "background" to live.guideBackdrop, "dark" to live.guideInfoBackground, "size" to live.modernSize, "bar" to live.modernFullBar,
+        "background" to live.guideBackdrop, "dark" to live.guideInfoBackground, "play" to live.panelBackground, "size" to live.modernSize, "bar" to live.modernFullBar,
         "flags" to live.modernFlags, "shape" to live.launcherCardShape, "info" to live.showProgramDetails, "video" to live.showPreview,
         "small" to live.smallHeader, "posters" to live.showPosters, "playlist" to live.showPlaylistInInfo, "names" to live.showChannelNames,
         "detailed" to live.detailedGuideRows, "lines" to live.twoLineChannelNames, "numbers" to live.showChannelNumbers, "logos" to live.showChannelLogos,
@@ -90,7 +90,11 @@ internal fun GuidePreview(live: LiveTvSettings, phone: Boolean, modifier: Modifi
     val look = GuideLook(live, change, phone)
     PreviewWindow(modifier, phone) {
         when (change.key) {
-            "bar", "rate", "dark" -> PlayBar(look)
+            "bar", "rate", "play" -> PlayBar(look)
+            "dark" -> { // Over a picture, as over the guide's own, where the difference shows
+                Scenery(ThemeColors.Crimson, ThemeColors.Rose, ThemeColors.Amber, Modifier.fillMaxSize())
+                Column(Modifier.padding(NuvioTheme.spacing.lg).pointsTo(change, "dark").background(guideInfoGlass(live.guideInfoBackground), RoundedCornerShape(NuvioTheme.radii.xl)).padding(NuvioTheme.spacing.md).height(176.dp)) { InfoPanel(look) }
+            }
             "flags" -> Page(look) { Categories(look) }
             "shape" -> LauncherRow(look)
             else -> Page(look) {
@@ -290,12 +294,12 @@ private fun PhoneList(look: GuideLook) = Column(Modifier.fillMaxWidth().wrapCont
 private fun BoxScope.PlayBar(look: GuideLook) {
     Scenery(ThemeColors.Crimson, ThemeColors.Rose, ThemeColors.Amber, Modifier.fillMaxSize())
     val panel = look.live.modernFullBar == "panel"
-    val glass = guideInfoGlass(look.live.guideInfoBackground)
+    val glass = guideInfoGlass(look.live.panelBackground)
     val shape = RoundedCornerShape(if (panel) NuvioTheme.radii.xl else 0.dp)
     Column(
         Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(if (panel) NuvioTheme.spacing.lg else 0.dp)
             .then(if (panel) Modifier.background(glass, shape) else Modifier.background(Brush.verticalGradient(0f to Color.Transparent, 0.45f to glass, 1f to glass)).padding(NuvioTheme.spacing.sm))
-            .pointsTo(look.change, "bar", "dark", shape = RoundedCornerShape(NuvioTheme.radii.xl)).padding(NuvioTheme.spacing.lg).padding(top = if (panel) 0.dp else 24.dp),
+            .pointsTo(look.change, "bar", "play", shape = RoundedCornerShape(NuvioTheme.radii.xl)).padding(NuvioTheme.spacing.lg).padding(top = if (panel) 0.dp else 24.dp),
         Arrangement.spacedBy(NuvioTheme.spacing.sm)
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {

@@ -45,8 +45,7 @@ internal fun LookLiveTv(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSe
         onSelect = { picked -> update { it.copy(guideBackdrop = picked) } }
     )
     PageChoice(
-        label = stringResource(R.string.mui_disp_darkness),
-        description = stringResource(R.string.look_darkness_sub),
+        label = stringResource(R.string.iptv_guide_gear_guide_darkness),
         options = DARKNESS,
         selected = s.guideInfoBackground.takeIf { it in DARKNESS } ?: DARKNESS.first(),
         optionLabel = { guideDarknessLabel(it) },
@@ -67,6 +66,14 @@ internal fun LookLiveTv(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSe
         selected = if (s.modernFullBar == "full") "fade" else s.modernFullBar,
         optionLabel = { modernOptionLabel(context, it) },
         onSelect = { picked -> update { it.copy(modernFullBar = picked) } }
+    )
+    PageChoice(
+        label = stringResource(R.string.iptv_settings_play_bar_background),
+        description = stringResource(R.string.iptv_settings_how_dark_the_play_bar_is_standard_or),
+        options = DARKNESS,
+        selected = s.panelBackground.takeIf { it in DARKNESS } ?: DARKNESS.first(),
+        optionLabel = { guideDarknessLabel(it) },
+        onSelect = { picked -> update { it.copy(panelBackground = picked) } }
     )
     if (!upright) {
         SettingsToggleRow(
@@ -231,6 +238,7 @@ internal fun LiveTvSettings.withStockLook(): LiveTvSettings {
         guideInfoHidden = stock.guideInfoHidden,
         guideBackdrop = stock.guideBackdrop,
         guideInfoBackground = stock.guideInfoBackground,
+        panelBackground = stock.panelBackground,
         modernSize = stock.modernSize,
         modernFullBar = stock.modernFullBar,
         modernFlags = stock.modernFlags,

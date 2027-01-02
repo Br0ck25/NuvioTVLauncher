@@ -1028,4 +1028,6 @@
     <string name="phone_bar_expanded_about">"Flotte, toujours avec les noms"</string>
     <string name="phone_bar_compact_about">"Flotte, icônes seules"</string>
     <string name="phone_bar_classic_about">"Pleine largeur, icônes seules"</string>
+    <string name="iptv_settings_play_bar_background">"Arrière-plan de la barre de lecture"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Le niveau d’assombrissement de la barre de lecture. Standard ou Le plus sombre rend le texte plus lisible sur des images claires et chargées."</string>
 </resources>

@@ -12,11 +12,12 @@
     <string name="look_modern">Moderne</string>
     <string name="look_hide_until_opened">Fshih shiritin anësor</string>
     <string name="look_hide_until_opened_sub">Shtypni Majtas për ta hapur</string>
+    <string name="look_hide_pill">Fshih treguesin pluskues</string>
+    <string name="look_hide_pill_sub">Shtypni Majtas për të hapur shiritin anësor</string>
     <string name="look_divider_lines">Vija ndarëse</string>
     <string name="look_divider_lines_sub">Vija të holla mes grupeve të faqeve</string>
     <string name="look_reset">Rivendos: %1$s</string>
     <string name="look_reset_sub">I kthen këto cilësime siç ishin në fillim</string>
-    <string name="look_darkness_sub">Sa të errët janë udhërrëfyesi dhe shiriti i luajtjes</string>
     <string name="look_phone_tablet">Telefoni dhe tableti</string>
     <string name="look_same_as_tv">Njësoj si në TV</string>
     <string name="look_same_as_tv_sub">Çaktivizojeni që telefonat dhe tabletët të kenë temën e tyre</string>
@@ -28,4 +29,6 @@
     <string name="look_about_classic">Panele të errëta, të plota</string>
     <string name="look_about_glass">Panele të tejdukshme me turbullim të lehtë</string>
     <string name="look_about_material">Ngjyra pastel të buta dhe forma më të rrumbullakëta</string>
+    <string name="launcher_settings_section_clock">Ora dhe moti</string>
+    <string name="launcher_settings_section_clock_desc">Si shfaqen ora dhe moti</string>
 </resources>

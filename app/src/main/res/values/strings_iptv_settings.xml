@@ -790,7 +790,7 @@
     <string name="iptv_side_menu_look_up_all_shows_again">"Look Up All Shows Again"</string>
     <string name="iptv_guide_gear_guide_display">"Guide display"</string>
     <string name="iptv_guide_gear_the_guide_changes_as_you_go">"The guide changes as you go"</string>
-    <string name="iptv_guide_gear_guide_darkness">"Guide darkness"</string>
+    <string name="iptv_guide_gear_guide_darkness">"Guide Darkness"</string>
     <string name="iptv_guide_gear_background_color">"Background color"</string>
     <string name="iptv_guide_gear_behind_the_guide_and_sports">"Behind the guide and Sports"</string>
     <string name="iptv_guide_gear_all_live_tv_settings">"All Live TV Settings"</string>
@@ -1031,4 +1031,6 @@
     <string name="phone_bar_expanded_about">"Floats, always with names"</string>
     <string name="phone_bar_compact_about">"Floats, icons only"</string>
     <string name="phone_bar_classic_about">"Full width, icons only"</string>
+    <string name="iptv_settings_play_bar_background">"Play Bar Background"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"How dark the play bar is. Standard or Dark makes the text easier to read over bright, busy pictures."</string>
 </resources>

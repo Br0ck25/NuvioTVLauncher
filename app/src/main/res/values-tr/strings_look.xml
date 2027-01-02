@@ -12,11 +12,12 @@
     <string name="look_modern">Modern</string>
     <string name="look_hide_until_opened">Kenar Çubuğunu Gizle</string>
     <string name="look_hide_until_opened_sub">Açmak için Sol tuşuna basın</string>
+    <string name="look_hide_pill">Yüzen Göstergeyi Gizle</string>
+    <string name="look_hide_pill_sub">Kenar çubuğunu açmak için Sol tuşuna basın</string>
     <string name="look_divider_lines">Ayırıcı Çizgiler</string>
     <string name="look_divider_lines_sub">Sayfa grupları arasındaki ince çizgiler</string>
     <string name="look_reset">Sıfırla: %1$s</string>
     <string name="look_reset_sub">Bu ayarları ilk hâline döndürür</string>
-    <string name="look_darkness_sub">Rehberin ve oynatma çubuğunun ne kadar koyu olduğu</string>
     <string name="look_phone_tablet">Telefon ve Tablet</string>
     <string name="look_same_as_tv">TV ile Aynı</string>
     <string name="look_same_as_tv_sub">Telefon ve tabletlere kendi temalarını vermek için kapatın</string>
@@ -28,4 +29,6 @@
     <string name="look_about_classic">Düz, koyu paneller</string>
     <string name="look_about_glass">Hafif bulanık, saydam paneller</string>
     <string name="look_about_material">Yumuşak pastel renkler ve daha yuvarlak şekiller</string>
+    <string name="launcher_settings_section_clock">Saat ve Hava Durumu</string>
+    <string name="launcher_settings_section_clock_desc">Saatin ve hava durumunun nasıl gösterildiği</string>
 </resources>

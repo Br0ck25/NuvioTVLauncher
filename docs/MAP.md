@@ -1364,7 +1364,7 @@ shared helpers: `docs/HELPERS.md`.
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
 - `IconPackSettingsSection.kt`: IconPackSettingsUiState, IconPackSettingsViewModel
 - `LatestSource.kt`: latest()
-- `LauncherClockWeatherSettings.kt`: LauncherClockWeatherSettings()
+- `LauncherClockWeatherSettings.kt`: QuickSettingsRows(), ScreensaverInfoRow(), LauncherClockWeatherSettings()
 - `LauncherDeviceTools.kt`: LauncherDeviceTools(), runDeviceTool()
 - `ListChannelsDialog.kt`: ListChannelsDialog()
 - `LiveTvPrivatePlaylistsSettings.kt`: PrivatePlaylistsRow(), PrivatePlaylistsDialog()
@@ -1393,7 +1393,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PreviewGuide.kt`: GuidePreview(), Badge(), Progress()
 - `PreviewHome.kt`: HomePreview(), PageTint(), PageCardsLook, CardsPreview(), SCORES
 - `PreviewKit.kt`: LastChange, rememberLastChange(), PreviewMarks, PreviewMark, LocalPreviewMarks, pointsTo(), drawsMarks(), Part(), PreviewWindow(), PreviewText(), +4
-- `PreviewMenus.kt`: SidebarPreview(), MenuBarPreview(), QuickSettingsPreview(), SettingsPreview(), MiniRow(), AppsPreview()
+- `PreviewMenus.kt`: SidebarPreview(), MenuBarPreview(), QuickSettingsPreview(), Weather(), SettingsPreview(), MiniRow(), AppsPreview()
 - `PreviewPages.kt`: TitlePreview(), PlayerPreview(), previewTime(), TextPreview(), IconPreview(), ScreensaverPreview(), ADDON
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
 - `RecordingsSettingsSection.kt`: RecordingsSettingsSection()
@@ -1414,7 +1414,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ThemePickerSettings.kt`: shownName(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
 - `ThemeUploadPage.kt`: ThemeUploadPage()
-- `TopBarEditor.kt`: TopBarEditor(), movedTo()
+- `TopBarEditor.kt`: TopBarEditor(), rememberInfoBarPieces(), movedTo(), InfoBarPiece()
 - `VolumeButtonsRow.kt`: VolumeButtonsRow()
 - `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
 - `VpnPhoneDialog.kt`: VpnPhoneDialog()
@@ -3024,9 +3024,9 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LaunchIntentReplay.kt`: isFreshLaunchIntent()
 - `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, MAX_SUPPORTED_FONT_SCALE, +4
-- `ModernSidebarBlurPanel.kt`: SidebarPanelStart, SidebarPanelEnd, modernSidebarOpenWidth(), ModernSidebarBlurPanel()
+- `ModernSidebarBlurPanel.kt`: SidebarPanelStart, SidebarPanelEnd, longestMenuLabel(), modernSidebarOpenWidth(), ModernSidebarBlurPanel()
 - `NuvioApplication.kt`: NuvioApplication
-- `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
+- `SidebarLabels.kt`: SidebarLabelSizes, ARROW, SidebarLabel()
 
 ## tv/core/auth
 

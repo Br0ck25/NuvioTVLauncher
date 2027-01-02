@@ -266,7 +266,10 @@ internal fun settingsSearchCatalogue(
     look(LookPiece.SIDEBAR) {
         if (!phone) row(string(R.string.layout_modern_sidebar), string(R.string.look_modern) + " " + string(R.string.theme_classic))
         row(string(R.string.look_theme), string(R.string.layout_modern_sidebar_blur) + " Sidebar Glass, Dark Glass, Light Glass")
-        if (!phone) row(string(R.string.look_hide_until_opened), string(R.string.look_hide_until_opened_sub) + " Hide Until Opened, Hide Floating Pill, Collapse Sidebar")
+        if (!phone) { // The modern sidebar has the one, Classic the other
+            row(string(R.string.look_hide_pill), string(R.string.look_hide_pill_sub) + " Hide Floating Pill", or = string(R.string.look_hide_until_opened))
+            row(string(R.string.look_hide_until_opened), string(R.string.look_hide_until_opened_sub) + " Hide Until Opened, Collapse Sidebar", or = string(R.string.look_hide_pill))
+        }
         if (!phone) row(R.string.side_menu_logo, R.string.side_menu_logo_desc)
         row(string(R.string.look_divider_lines), string(R.string.look_divider_lines_sub) + " Line Above Live TV, Line Above nuTube")
     }
@@ -279,10 +282,6 @@ internal fun settingsSearchCatalogue(
         row(R.string.look_theme)
         row(R.string.launcher_settings_top_bar_order)
         row(R.string.launcher_settings_hidden_tiles, R.string.launcher_settings_hidden_tiles_desc)
-        row(R.string.launcher_settings_ambient_info, R.string.launcher_settings_ambient_info_desc)
-        row(R.string.launcher_settings_clock_format, R.string.launcher_settings_clock_format_desc)
-        row(R.string.launcher_settings_weather_units, R.string.launcher_settings_weather_units_desc)
-        row(R.string.launcher_settings_weather_location)
     }
     look(LookPiece.HOME) {
         row(string(R.string.layout_section_home), listOf(R.string.layout_modern, R.string.layout_grid, R.string.layout_classic).joinToString(" ", transform = string))
@@ -355,7 +354,8 @@ internal fun settingsSearchCatalogue(
     }
     look(LookPiece.LIVE_TV) {
         row(R.string.iptv_settings_guide_sports_background, R.string.iptv_settings_the_backdrop_behind_the_tv_guide_and_the)
-        row(string(R.string.mui_disp_darkness), string(R.string.look_darkness_sub) + " Guide Darkness, Play Bar Background")
+        row(R.string.iptv_guide_gear_guide_darkness)
+        row(R.string.iptv_settings_play_bar_background, R.string.iptv_settings_how_dark_the_play_bar_is_standard_or)
         if (!upright) row(R.string.iptv_settings_card_shape, R.string.iptv_settings_match_your_launcher_s_row_wide_for_google)
         if (!upright) row(R.string.iptv_settings_show_info_panel, R.string.iptv_settings_the_panel_with_the_highlighted_show_s_poster)
         row(R.string.iptv_settings_show_preview_window, R.string.iptv_settings_the_small_video_of_the_highlighted_channel_in)
@@ -432,6 +432,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.ambient_mode_catalogs, R.string.ambient_mode_catalogs_subtitle)
         row(R.string.ambient_allow_tv_sleep, R.string.ambient_allow_tv_sleep_subtitle)
         row(R.string.ambient_slide_duration, R.string.ambient_slide_duration_subtitle)
+        if (!upright) row(R.string.launcher_settings_ambient_info, R.string.launcher_settings_ambient_info_desc, or = R.string.ambient_mode_title)
         row(R.string.ambient_artwork_from, R.string.ambient_artwork_from_subtitle)
     }
     pages.launcher()

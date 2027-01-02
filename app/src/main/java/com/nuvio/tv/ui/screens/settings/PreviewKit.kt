@@ -20,6 +20,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.neverEqualPolicy
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -48,12 +49,10 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
-/** The setting that was changed last on a page of Themes & Look, how strongly the line round it shows, and how much is left of what it switched off. */
+/** The setting that was changed last on a page of Themes & Look, and how much is left of the line round it and of what it switched off: both go together. */
 internal class LastChange {
     var key by mutableStateOf<String?>(null)
-    val line = Animatable(0f)
     val ghost = Animatable(0f)
     internal var seen: Map<String, Any?>? = null
     internal var armed = false
@@ -63,14 +62,19 @@ internal class LastChange {
     fun fading(setting: String): Boolean = remember(this, setting) { derivedStateOf { key == setting && ghost.value > 0f } }.value
 }
 
-/** Watches a page's [settings] by name: the preview shows the part the last change is about and draws a line round it ([pointsTo]). */
+/** Watches a page's [settings] by name: the preview shows the part the last change is about and draws a line round it ([pointsTo]). [just]: the one changed as the page was drawn anew. [held]: the line stays until the next change. */
 @Composable
-internal fun rememberLastChange(vararg settings: Pair<String, Any?>): LastChange {
-    val change = remember { LastChange() }
+internal fun rememberLastChange(vararg settings: Pair<String, Any?>, just: String? = null, held: Boolean = false): LastChange {
+    val change = remember { LastChange().apply { key = just; armed = just != null } }
     val now = settings.toMap()
     LaunchedEffect(Unit) { // The saved settings arrive just after the page opens: nobody changed those
         delay(SETTLE_MS)
         change.armed = true
+    }
+    LaunchedEffect(Unit) {
+        if (just == null) return@LaunchedEffect
+        change.ghost.snapTo(1f)
+        change.ghost.animateTo(0f, tween(FADE_MS, GHOST_MS))
     }
     LaunchedEffect(now) {
         val before = change.seen
@@ -78,10 +82,9 @@ internal fun rememberLastChange(vararg settings: Pair<String, Any?>): LastChange
         val moved = now.keys.filter { before != null && now[it] != before[it] }
         if (!change.armed || moved.size != 1) return@LaunchedEffect // Several at once: a reset
         change.ghost.snapTo(1f)
-        change.line.snapTo(1f)
         change.key = moved.first()
-        launch { change.ghost.animateTo(0f, tween(FADE_MS, GHOST_MS)) }
-        change.line.animateTo(0f, tween(FADE_MS, HOLD_MS))
+        if (held) return@LaunchedEffect
+        change.ghost.animateTo(0f, tween(FADE_MS, GHOST_MS))
     }
     return change
 }
@@ -93,10 +96,11 @@ internal class PreviewMarks {
 }
 
 internal class PreviewMark {
-    var place: LayoutCoordinates? = null
+    /** New each time the part is laid out, so the line is drawn where it is now. */
+    var place by mutableStateOf<LayoutCoordinates?>(null, neverEqualPolicy())
     var change: LastChange? = null
     var keys: Array<out String> = emptyArray()
-    var shape: Shape = RectangleShape
+    var shape by mutableStateOf<Shape>(RectangleShape)
     var density: Density = Density(1f)
 }
 
@@ -128,7 +132,7 @@ internal fun Modifier.drawsMarks(marks: PreviewMarks, frame: Shape): Modifier {
         val window = marks.window?.takeIf { it.isAttached } ?: return@drawBehind
         marks.marks.forEach { mark ->
             val change = mark.change ?: return@forEach
-            val strength = change.line.value
+            val strength = change.ghost.value
             if (strength <= 0f || change.key !in mark.keys) return@forEach
             val place = mark.place?.takeIf { it.isAttached } ?: return@forEach
             val seen = window.localBoundingBoxOf(place, clipBounds = false).intersect(size.toRect())
@@ -183,7 +187,6 @@ internal fun FilmCard(
 
 private const val GHOST = 0.4f
 private const val SETTLE_MS = 700L
-private const val HOLD_MS = 1_400
 private const val GHOST_MS = 250
 private const val FADE_MS = 350
 private const val PHONE_WINDOW = 232f

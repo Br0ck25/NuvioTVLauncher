@@ -312,6 +312,7 @@ class LiveTvPreferences @Inject internal constructor(
         val clockOpacity = intPreferencesKey("clock_opacity")
         val clockBackground = booleanPreferencesKey("clock_background")
         val guideInfoBackground = stringPreferencesKey("guide_info_background")
+        val panelBackground = stringPreferencesKey("panel_background")
         val guideBackdrop = stringPreferencesKey("guide_backdrop")
         val recentInPanel = booleanPreferencesKey("recent_in_panel")
         val panelRow = stringPreferencesKey("panel_row")

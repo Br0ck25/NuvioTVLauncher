@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SportsScore
 import androidx.compose.material.icons.filled.VolumeUp
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
@@ -194,6 +195,8 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             onToggle = { LauncherNowPlayingSettings.setPlayingAppInMenu(context, !playingInMenu) }
         )
         }
+
+        Section("clock", R.string.launcher_settings_section_clock, R.string.launcher_settings_section_clock_desc, Icons.Default.Schedule) { LauncherClockWeatherSettings() }
 
         Section("troubleshooting", R.string.launcher_settings_troubleshooting, R.string.launcher_settings_troubleshooting_desc, Icons.Default.Build) {
             PageToggle(

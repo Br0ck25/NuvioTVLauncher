@@ -1024,4 +1024,6 @@
     <string name="phone_bar_expanded_about">"மிதக்கும், எப்போதும் பெயர்களுடன்"</string>
     <string name="phone_bar_compact_about">"மிதக்கும், ஐகான்கள் மட்டும்"</string>
     <string name="phone_bar_classic_about">"முழு அகலம், ஐகான்கள் மட்டும்"</string>
+    <string name="iptv_settings_play_bar_background">"இயக்குப் பட்டை பின்னணி"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"இயக்குப் பட்டை எவ்வளவு இருட்டாக உள்ளது. நிலையானது அல்லது இருட்டு பிரகாசமான, பரபரப்பான படங்களின் மேல் உரையைப் படிக்க எளிதாக்குகிறது."</string>
 </resources>

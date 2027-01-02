@@ -12,11 +12,12 @@
     <string name="look_modern">Moderno</string>
     <string name="look_hide_until_opened">Ocultar barra lateral</string>
     <string name="look_hide_until_opened_sub">Presiona Izquierda para abrirla</string>
+    <string name="look_hide_pill">Ocultar indicador flotante</string>
+    <string name="look_hide_pill_sub">Presiona Izquierda para abrir la barra lateral</string>
     <string name="look_divider_lines">Líneas divisorias</string>
     <string name="look_divider_lines_sub">Líneas finas entre los grupos de páginas</string>
     <string name="look_reset">Restablecer %1$s</string>
     <string name="look_reset_sub">Devuelve estos ajustes a como venían</string>
-    <string name="look_darkness_sub">Qué tan oscuras son la guía y la barra de reproducción</string>
     <string name="look_phone_tablet">Teléfono y tablet</string>
     <string name="look_same_as_tv">Igual que la TV</string>
     <string name="look_same_as_tv_sub">Desactívalo para que los teléfonos y tablets tengan su propio tema</string>
@@ -29,4 +30,6 @@
     <string name="look_about_classic">Paneles oscuros y sólidos</string>
     <string name="look_about_glass">Paneles translúcidos con un desenfoque suave</string>
     <string name="look_about_material">Colores pastel suaves y formas más redondeadas</string>
+    <string name="launcher_settings_section_clock">Reloj y clima</string>
+    <string name="launcher_settings_section_clock_desc">Cómo se muestran la hora y el clima</string>
 </resources>

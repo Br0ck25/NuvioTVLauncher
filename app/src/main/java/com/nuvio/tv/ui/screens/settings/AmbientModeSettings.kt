@@ -74,6 +74,7 @@ internal fun AmbientModeRows(
             optionLabel = { stringResource(R.string.ambient_slide_seconds, it) },
             onSelect = viewModel::setSlideHoldSeconds
         )
+        if (!com.nuvio.tv.mobile.rememberIsMobileView()) ScreensaverInfoRow()
         PageChoice(
             label = stringResource(R.string.ambient_mode_source),
             description = stringResource(if (denied) R.string.picture_browser_denied else R.string.ambient_mode_source_subtitle),

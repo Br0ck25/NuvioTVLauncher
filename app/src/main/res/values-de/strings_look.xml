@@ -12,11 +12,12 @@
     <string name="look_modern">Modern</string>
     <string name="look_hide_until_opened">Seitenleiste ausblenden</string>
     <string name="look_hide_until_opened_sub">Zum Öffnen Links drücken</string>
+    <string name="look_hide_pill">Pille ausblenden</string>
+    <string name="look_hide_pill_sub">Links drücken, um die Seitenleiste zu öffnen</string>
     <string name="look_divider_lines">Trennlinien</string>
     <string name="look_divider_lines_sub">Dünne Linien zwischen den Seitengruppen</string>
     <string name="look_reset">%1$s zurücksetzen</string>
     <string name="look_reset_sub">Setzt diese Einstellungen auf den Ausgangszustand zurück</string>
-    <string name="look_darkness_sub">Wie dunkel die Programmübersicht und die Wiedergabeleiste sind</string>
     <string name="look_phone_tablet">Handy &amp; Tablet</string>
     <string name="look_same_as_tv">Wie auf dem TV</string>
     <string name="look_same_as_tv_sub">Ausschalten, damit Handys und Tablets ein eigenes Design haben</string>
@@ -28,4 +29,6 @@
     <string name="look_about_classic">Deckende, dunkle Flächen</string>
     <string name="look_about_glass">Durchsichtige Flächen mit sanfter Unschärfe</string>
     <string name="look_about_material">Sanfte Pastellfarben und rundere Formen</string>
+    <string name="launcher_settings_section_clock">Uhr &amp; Wetter</string>
+    <string name="launcher_settings_section_clock_desc">Wie Uhrzeit und Wetter angezeigt werden</string>
 </resources>

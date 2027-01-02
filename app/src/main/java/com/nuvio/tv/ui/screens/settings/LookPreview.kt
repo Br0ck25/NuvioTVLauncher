@@ -15,13 +15,13 @@ import com.nuvio.tv.ui.theme.SkinPreview
 
 /** The [piece] as its settings make it, in the theme it wears: close up, and turned to what the setting changed last is about ([rememberLastChange]). */
 @Composable
-internal fun LookPreview(piece: LookPiece, layout: LayoutSettingsUiState, theme: ThemeSettingsUiState, live: LiveTvSettings, modifier: Modifier = Modifier) {
+internal fun LookPreview(piece: LookPiece, layout: LayoutSettingsUiState, theme: ThemeSettingsUiState, live: LiveTvSettings, modifier: Modifier = Modifier, restyled: Boolean = false, arranging: Boolean = false) {
     val phone = rememberIsMobileView()
     SkinPreview(if (piece == LookPiece.SETTINGS) theme.skinOf(SkinPiece.SETTINGS) else theme.launcherSkin) {
         when (piece) {
-            LookPiece.SIDEBAR -> SidebarPreview(theme.launcherSkin.shownName(), layout, theme, live, modifier)
+            LookPiece.SIDEBAR -> SidebarPreview(theme.launcherSkin.shownName(), layout, theme, live, modifier, restyled)
             LookPiece.MENU_BAR -> MenuBarPreview(theme, modifier)
-            LookPiece.QUICK_SETTINGS -> QuickSettingsPreview(theme, modifier)
+            LookPiece.QUICK_SETTINGS -> QuickSettingsPreview(theme, modifier, arranging)
             LookPiece.HOME -> HomePreview(layout, phone, modifier)
             LookPiece.POSTERS -> {
                 val look = hiltViewModel<LookViewModel>()

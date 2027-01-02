@@ -7,6 +7,14 @@ One plain line per change, added in the commit that makes it. This is the source
 Everything since 1.3.0-beta.4.
 
 - Setup Sync: a Live TV setting changed just as sync starts is no longer left behind until your next change.
+- Themes & Look: Hide Pill is back for the Modern sidebar, apart from Classic's Hide Sidebar. Each keeps its own choice, and the preview shows the pill.
+- Settings: the clock, the weather's units and its location are in Launcher, under Clock & Weather. What the screensaver shows of them is with the screensaver.
+- Live TV: the play bar has its own darkness again (Play Bar Background), apart from the guide's.
+- Themes & Look: Down lands on the accent color and the theme in use, and then on the first tile, Sidebar.
+- Themes & Look: picking Modern or Classic keeps the highlight on it, and the preview shows that sidebar even when it is set to hide.
+- Arrange Your Info Bar: the preview behind the window stands still, and shows your own bar once you are done, with the profile and settings as one button or two.
+- The Classic sidebar is only as wide as its longest name when it opens, as the Modern one is.
+- Themes & Look: the line round what changed in a preview moves with it, and goes as fast as the rest.
 
 ## 1.3.0-beta.4
 

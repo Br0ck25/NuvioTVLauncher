@@ -1029,4 +1029,6 @@
     <string name="phone_bar_expanded_about">"Парит, всегда с названиями"</string>
     <string name="phone_bar_compact_about">"Парит, только значки"</string>
     <string name="phone_bar_classic_about">"Во всю ширину, только значки"</string>
+    <string name="iptv_settings_play_bar_background">"Фон панели воспроизведения"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Насколько темна панель воспроизведения. «Стандартное» или «Самое тёмное» облегчают чтение текста на ярком и пёстром изображении."</string>
 </resources>

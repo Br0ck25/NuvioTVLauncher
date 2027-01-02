@@ -58,6 +58,8 @@ import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.ThemeColors
 import com.nuvio.tv.ui.theme.accentBrush
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 
 @Composable
 fun ThemeSettingsScreen(viewModel: ThemeSettingsViewModel = hiltViewModel(), onBackPress: () -> Unit, onOpenRoute: (String) -> Unit = {}) {
@@ -116,14 +118,15 @@ fun ThemeSettingsContent(
                 LookTile(title, summaries(piece), { open(piece) }, room.settingsSearchTarget(title, enabled = true))
             }
             val blackTitle = stringResource(R.string.look_black_background)
-            LookTile(blackTitle, stringResource(uiState.blackBackground.label), { showBlackDialog = true }, Modifier.fillMaxWidth().settingsSearchTarget(blackTitle, enabled = true))
+            val firstPiece = remember { FocusRequester() }
+            LookTile(blackTitle, stringResource(uiState.blackBackground.label), { showBlackDialog = true }, Modifier.fillMaxWidth().focusProperties { down = firstPiece }.settingsSearchTarget(blackTitle, enabled = true))
 
             SettingsSectionLabel(stringResource(R.string.look_piece_by_piece))
             val lines = LookPiece.shown(upright, essentialMode).chunked(if (upright) 2 else 3)
             val built = rememberPartsBuilt(first = 1, total = lines.size, whole = remember { scroll.value > 0 })
             lines.take(built).forEach { line ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-                    line.forEach { pieceTile(it, Modifier.weight(1f)) }
+                    line.forEach { pieceTile(it, Modifier.weight(1f).then(if (it == lines[0][0]) Modifier.focusRequester(firstPiece) else Modifier)) } // Down from the wide row above went to the middle
                     repeat((if (upright) 2 else 3) - line.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
