@@ -74,7 +74,7 @@ internal fun LookPieceScreen(name: String?, jumpTo: String, fallback: String = "
     }
     CompositionLocalProvider(LocalSettingsSearchJump provides jump) {
         SettingsStandaloneScaffold(
-            title = stringResource(piece.title), subtitle = "", sides = if (rememberIsMobileView()) NuvioTheme.spacing.xs else NuvioTheme.spacing.xxl
+            title = stringResource(piece.titleFor(rememberIsMobileView())), subtitle = "", sides = if (rememberIsMobileView()) NuvioTheme.spacing.xs else NuvioTheme.spacing.xxl
         ) { LookPieceContent(piece) }
     }
 }
@@ -97,12 +97,16 @@ private fun LookPieceContent(piece: LookPiece) {
 
     val first = remember { FocusRequester() }
     val styleFocus = remember { SettingsUiStyle.entries.associateWith { FocusRequester() } }
+    val sidebarFocus = remember { listOf(true, false).associateWith { FocusRequester() } }
+    val pickedSidebar = remember { lookModel.consumePickedSidebar() }
+    var arranging by remember { mutableStateOf(false) }
     val appliedStyle = NuvioTheme.settingsUiStyle
     val jump = LocalSettingsSearchJump.current
     val nuTubeCards = stringResource(R.string.nutube_card_size)
     LaunchedEffect(Unit) { if (piece == LookPiece.POSTERS && jump?.title == nuTubeCards) lookModel.cardPage = CardPage.NUTUBE }
-    LaunchedEffect(Unit) { // Picking a settings style draws the page anew: focus stays on the style
-        if (themeModel.consumeStyleFocusRestore()) styleFocus[appliedStyle]?.requestFocusAfterFrames()
+    LaunchedEffect(Unit) { // Picking a settings style or a sidebar draws the page anew: focus stays on it
+        if (pickedSidebar != null) sidebarFocus.getValue(pickedSidebar).requestFocusAfterFrames()
+        else if (themeModel.consumeStyleFocusRestore()) styleFocus[appliedStyle]?.requestFocusAfterFrames()
         else {
             if (jump != null) delay(JUMP_MS)
             if (jump?.placed != true) first.requestFocusAfterFrames() // Not shown now: the first choice instead
@@ -111,7 +115,7 @@ private fun LookPieceContent(piece: LookPiece) {
 
     val rows: @Composable () -> Unit = {
         when (piece) {
-            LookPiece.SIDEBAR -> LookSection { SidebarRows(layout, theme, layoutModel::onEvent, themeModel::onEvent, live, lookModel::updateLive) }
+            LookPiece.SIDEBAR -> LookSection { SidebarRows(layout, theme, layoutModel::onEvent, themeModel::onEvent, live, lookModel::updateLive, sidebarFocus, lookModel::pickSidebar) }
             LookPiece.MENU_BAR -> {
                 LookSection(stringResource(R.string.phone_bar_style)) { BarStyleRows() }
                 LookSection {
@@ -121,7 +125,7 @@ private fun LookPieceContent(piece: LookPiece) {
             }
             LookPiece.QUICK_SETTINGS -> LookSection {
                 PieceThemeRow(SkinPiece.QUICK_SETTINGS, theme, themeModel::onEvent)
-                LauncherClockWeatherSettings()
+                QuickSettingsRows(arranging) { arranging = it }
             }
             LookPiece.HOME -> LookSection {
                 LayoutHomeLayoutSection(layout, layoutModel::onEvent)
@@ -157,8 +161,8 @@ private fun LookPieceContent(piece: LookPiece) {
             LookPiece.LIVE_TV -> LookLiveTv(live, lookModel::updateLive)
             LookPiece.PLAYER -> PlayerRows()
             LookPiece.TEXT -> LookSection {
-                FontRow(theme, themeModel::onEvent)
                 if (!upright) HomeSizeRows() // An upright phone has its own sizes
+                FontRow(theme, themeModel::onEvent)
             }
             LookPiece.APP_ICON -> LookSection { AppIconRows(themeModel) }
             LookPiece.SCREENSAVER -> LookSection { AmbientModeRows() }
@@ -167,13 +171,13 @@ private fun LookPieceContent(piece: LookPiece) {
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            SettingsDetailHeader(title = stringResource(piece.title), subtitle = "")
+            SettingsDetailHeader(title = stringResource(piece.titleFor(rememberIsMobileView())), subtitle = "")
             if (upright) {
-                LookPreview(piece, layout, theme, live, Modifier.widthIn(max = PREVIEW_WIDTH).fillMaxWidth().align(Alignment.CenterHorizontally))
+                LookPreview(piece, layout, theme, live, Modifier.widthIn(max = PREVIEW_WIDTH).fillMaxWidth().align(Alignment.CenterHorizontally), pickedSidebar != null, arranging)
                 Choices(piece, first, lookModel::reset, Modifier.fillMaxWidth().weight(1f), rows)
             } else Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
                 Choices(piece, first, lookModel::reset, Modifier.fillMaxHeight().weight(1f), rows)
-                LookPreview(piece, layout, theme, live, Modifier.weight(1f))
+                LookPreview(piece, layout, theme, live, Modifier.weight(1f), pickedSidebar != null, arranging)
             }
         }
         if (badges.isQrModeActive) QrCodeOverlay(
@@ -216,7 +220,7 @@ internal fun LookSection(title: String? = null, content: @Composable ColumnScope
 private fun Choices(piece: LookPiece, first: FocusRequester, onReset: (LookPiece) -> Unit, modifier: Modifier, rows: @Composable () -> Unit) {
     val scroll = rememberScrollState()
     var asking by remember { mutableStateOf(false) }
-    val resetTitle = stringResource(R.string.look_reset, stringResource(piece.title))
+    val resetTitle = stringResource(R.string.look_reset, stringResource(piece.titleFor(rememberIsMobileView())))
     // No arrows: with room kept for them the rows would start below the preview beside them
     val edges = if (rememberIsPhoneDevice()) Modifier.settingsArrowRoom(scroll) else Modifier.listEdgeFade(scroll)
     Column(modifier.then(edges).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -240,23 +244,27 @@ private fun SidebarRows(
     onEvent: (LayoutSettingsEvent) -> Unit,
     onTheme: (ThemeSettingsEvent) -> Unit,
     live: LiveTvSettings,
-    onLive: ((LiveTvSettings) -> LiveTvSettings) -> Unit
+    onLive: ((LiveTvSettings) -> LiveTvSettings) -> Unit,
+    focus: Map<Boolean, FocusRequester>,
+    onPick: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
     val touch = rememberIsPhoneDevice() // Always the modern menu there, without the logo
     val modern = layout.modernSidebarEnabled || touch
     if (!touch) {
-        val first = remember { FocusRequester() }
         Row(
-            Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.sm).settingsSearchTarget(stringResource(R.string.layout_modern_sidebar), enabled = true).settingsOptionRow(first),
+            Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.sm).settingsSearchTarget(stringResource(R.string.layout_modern_sidebar), enabled = true).settingsOptionRow(focus.getValue(modern)),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            listOf(true to R.string.look_modern, false to R.string.theme_classic).forEachIndexed { i, (style, title) ->
+            listOf(true to R.string.look_modern, false to R.string.theme_classic).forEach { (style, title) ->
                 PictureChoice(
                     name = stringResource(title),
                     isSelected = modern == style,
-                    onClick = { onEvent(LayoutSettingsEvent.SetModernSidebarEnabled(style)) },
-                    modifier = if (i == 0) Modifier.focusRequester(first) else Modifier,
+                    onClick = {
+                        if (modern != style) onPick(style)
+                        onEvent(LayoutSettingsEvent.SetModernSidebarEnabled(style))
+                    },
+                    modifier = Modifier.focusRequester(focus.getValue(style)),
                     frame = Modifier.weight(1f)
                 ) {
                     SkinPreview(theme.launcherSkin) {
@@ -268,7 +276,12 @@ private fun SidebarRows(
     }
     SidebarThemeRow(theme, layout, modern, onTheme, onEvent)
     if (!touch) {
-        SettingsToggleRow(
+        if (modern) SettingsToggleRow( // Closed, Modern is only its pill
+            title = stringResource(R.string.look_hide_pill),
+            subtitle = stringResource(R.string.look_hide_pill_sub),
+            checked = layout.pillHidden,
+            onToggle = { onEvent(LayoutSettingsEvent.SetPillHidden(!layout.pillHidden)) }
+        ) else SettingsToggleRow(
             title = stringResource(R.string.look_hide_until_opened),
             subtitle = stringResource(R.string.look_hide_until_opened_sub),
             checked = layout.sidebarCollapsedByDefault,

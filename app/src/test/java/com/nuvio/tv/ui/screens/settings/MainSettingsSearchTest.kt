@@ -46,13 +46,20 @@ class MainSettingsSearchTest {
     }
 
     @Test
+    fun `with only Discover's page off its rows on Home are still found`() {
+        val titles = settingsSearchCatalogue(mapOf(SettingsCategory.DISCOVER to "Discover"), false, discoverOn = false, discoverRows = true) { "resource $it" }.map { it.title }
+        assertTrue("resource ${R.string.discover_row_picked}" in titles)
+        assertTrue("resource ${R.string.discover_your_taste}" !in titles)
+    }
+
+    @Test
     fun `sidebar settings are found by the names they had before`() {
         val catalogue = settingsSearchCatalogue(mapOf(SettingsCategory.SIDE_MENU to "Sidebar", SettingsCategory.APPEARANCE to "Themes & Look"), false) { "resource $it" }
         fun found(query: String) = findSettings(catalogue, query).map { it.title }
         assertEquals(listOf("resource ${R.string.iptv_side_menu_put_back_the_usual_order}"), found("Put Back the Usual Order"))
         assertEquals(listOf("resource ${R.string.iptv_settings_open_the_app_on}"), found("When the App Starts"))
         assertTrue("resource ${R.string.look_divider_lines}" in found("Line Above nuTube"))
-        assertTrue("resource ${R.string.look_hide_until_opened}" in found("Hide Floating Pill"))
+        assertTrue("resource ${R.string.look_hide_pill}" in found("Hide Floating Pill"))
         assertTrue("resource ${R.string.look_black_background}" in found("AMOLED Mode"))
     }
 

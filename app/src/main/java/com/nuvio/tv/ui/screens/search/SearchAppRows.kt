@@ -32,7 +32,9 @@ import com.nuvio.tv.NUTUBE_LABEL
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.SearchResultCard
 import com.nuvio.tv.livetv.ui.SearchResultsRow
+import com.nuvio.tv.music.MusicItemMenu
 import com.nuvio.tv.music.MusicSearchState
+import com.nuvio.tv.music.rememberHoldKeys
 import com.nuvio.tv.music.searchMusic
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -40,6 +42,7 @@ import com.nuvio.tv.youtube.YouTubeViewModel
 import com.nuvio.tv.youtube.YtItem
 import com.nuvio.tv.youtube.YtKind
 import com.nuvio.tv.youtube.YtRow
+import com.nuvio.tv.youtube.openMenu
 import com.nuvio.tv.youtube.searchRows
 import com.nuvio.tv.youtube.start
 import kotlinx.coroutines.delay
@@ -103,7 +106,10 @@ internal fun musicRows(found: List<SearchResult>): List<MusicSearchRow> {
     ).filter { it.results.isNotEmpty() }
 }
 
-/** nuTube's rows. OK plays a video ([onPlay] opens the player); [onOpen] opens a channel's or playlist's page. */
+/**
+ * nuTube's rows. OK plays a video ([onPlay] opens the player); [onOpen] opens a channel's or playlist's page. Hold OK
+ * gives the card's menu, as on the nuTube page.
+ */
 @Composable
 internal fun NuTubeSearchRows(
     rows: List<YtRow>,
@@ -119,13 +125,14 @@ internal fun NuTubeSearchRows(
         rows.forEachIndexed { rowIndex, row ->
             SearchResultsRow(title = if (rows.size == 1) NUTUBE_LABEL else "$NUTUBE_LABEL · ${row.title}") {
                 itemsIndexed(row.items) { index, item ->
+                    val hold = rememberHoldKeys { viewModel.openMenu(item) }
                     SearchResultCard(
                         title = item.title,
                         lines = listOfNotNull(item.author, item.meta),
                         poster = item.thumbnail,
                         logo = null,
                         posterCardStyle = style,
-                        modifier = Modifier.searchRowFocus(rowIndex, index, entryFocusRequester, upFocusRequester),
+                        modifier = Modifier.searchRowFocus(rowIndex, index, entryFocusRequester, upFocusRequester).then(hold),
                         badge = item.badge?.let { badge ->
                             { CardBadge(badge, Modifier.align(Alignment.BottomEnd)) }
                         },
@@ -137,7 +144,10 @@ internal fun NuTubeSearchRows(
     }
 }
 
-/** Music's rows. OK plays a song and the ones after it ([onPlay]), or opens an album, artist or playlist ([onOpen]). */
+/**
+ * Music's rows. OK plays a song and the ones after it ([onPlay]), or opens an album, artist or playlist ([onOpen]).
+ * Hold OK gives the card's menu, as on Music's pages.
+ */
 @Composable
 internal fun MusicSearchRows(
     rows: List<MusicSearchRow>,
@@ -157,16 +167,19 @@ internal fun MusicSearchRows(
                 itemsIndexed(row.results) { index, result ->
                     val song = result.song()
                     val page = (result as? SearchResult.Browse)?.item
+                    val play = { song?.let { onPlay(songs, songs.indexOf(it).coerceAtLeast(0)) } ?: Unit }
+                    val hold = rememberHoldKeys {
+                        if (song != null) MusicItemMenu.openSong(song, fromHome = false, play = play)
+                        else page?.let { MusicItemMenu.openPage(it) { onOpen(it) } }
+                    }
                     SearchResultCard(
                         title = song?.title ?: page?.title.orEmpty(),
                         lines = listOfNotNull((song?.artist ?: page?.subtitle)?.takeIf { it.isNotBlank() }),
                         poster = song?.thumbnailUrl ?: page?.thumbnailUrl,
                         logo = null,
                         posterCardStyle = style,
-                        modifier = Modifier.searchRowFocus(rowIndex, index, entryFocusRequester, upFocusRequester),
-                        onClick = {
-                            if (song != null) onPlay(songs, songs.indexOf(song).coerceAtLeast(0)) else page?.let(onOpen)
-                        }
+                        modifier = Modifier.searchRowFocus(rowIndex, index, entryFocusRequester, upFocusRequester).then(hold),
+                        onClick = { if (song != null) play() else page?.let(onOpen) }
                     )
                 }
             }

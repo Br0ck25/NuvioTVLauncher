@@ -1025,4 +1025,6 @@
     <string name="phone_bar_expanded_about">"Lebdi, uvijek s nazivima"</string>
     <string name="phone_bar_compact_about">"Lebdi, samo ikone"</string>
     <string name="phone_bar_classic_about">"Puna širina, samo ikone"</string>
+    <string name="iptv_settings_play_bar_background">"Pozadina trake za reprodukciju"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Koliko je traka za reprodukciju tamna. Standardno ili Tamno olakšava čitanje teksta preko svijetlih, živopisnih slika."</string>
 </resources>

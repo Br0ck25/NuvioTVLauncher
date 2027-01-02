@@ -1029,4 +1029,6 @@
     <string name="phone_bar_expanded_about">"Plave, vždy s názvy"</string>
     <string name="phone_bar_compact_about">"Plave, jen ikony"</string>
     <string name="phone_bar_classic_about">"Přes celou šířku, jen ikony"</string>
+    <string name="iptv_settings_play_bar_background">"Pozadí ovládací lišty"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Jak tmavá je ovládací lišta. Standardní nebo Tmavá usnadní čtení textu přes jasný, rušný obraz."</string>
 </resources>

@@ -472,6 +472,10 @@
     <string name="home_assistant_no_answer">Home Assistantから応答がありません。アドレスと、デバイスが同じネットワークにあるか確認してください。</string>
     <string name="home_assistant_no_cameras">Home Assistantにはまだカメラがありません。</string>
     <string name="cameras_done">完了</string>
+    <string name="camera_enter_address">アドレスを入力</string>
+    <string name="camera_enter_address_sub">カメラ、または接続先のハブやレコーダーのアドレスと、専用アプリで設定した名前とパスワード。</string>
+    <string name="camera_no_answer">そのアドレスで応答するカメラがありません。アドレスと、カメラまたはハブの専用アプリで ONVIF か HTTPS がオンになっているか確認してください。</string>
+    <string name="camera_choose">カメラを選択</string>
     <string name="camera_phone_title">スマホからカメラを追加</string>
     <string name="camera_phone_sub">同じWi-Fiのスマホで読み取ってください。</string>
     <string name="camera_phone_link_heading">カメラのリンク</string>

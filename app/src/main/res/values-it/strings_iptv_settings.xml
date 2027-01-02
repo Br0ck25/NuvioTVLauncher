@@ -1028,4 +1028,6 @@
     <string name="phone_bar_expanded_about">"Fluttua, sempre con i nomi"</string>
     <string name="phone_bar_compact_about">"Fluttua, solo icone"</string>
     <string name="phone_bar_classic_about">"A tutta larghezza, solo icone"</string>
+    <string name="iptv_settings_play_bar_background">"Sfondo della barra di riproduzione"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Quanto è scura la barra di riproduzione. Standard o Il più scuro rendono il testo più leggibile su immagini chiare e movimentate."</string>
 </resources>

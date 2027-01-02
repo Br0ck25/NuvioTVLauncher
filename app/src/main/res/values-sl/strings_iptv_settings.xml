@@ -1026,4 +1026,6 @@
     <string name="phone_bar_expanded_about">"Lebdi, vedno z imeni"</string>
     <string name="phone_bar_compact_about">"Lebdi, samo ikone"</string>
     <string name="phone_bar_classic_about">"Polna širina, samo ikone"</string>
+    <string name="iptv_settings_play_bar_background">"Ozadje vrstice predvajanja"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Kako temna je vrstica predvajanja. Standardno ali Temno omogoča lažje branje besedila čez svetle, pestre slike."</string>
 </resources>

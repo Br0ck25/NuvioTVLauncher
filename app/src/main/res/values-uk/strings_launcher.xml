@@ -481,6 +481,10 @@
     <string name="home_assistant_no_answer">Home Assistant не відповів. Перевірте адресу та чи пристрій у тій самій мережі.</string>
     <string name="home_assistant_no_cameras">У Home Assistant ще немає камер.</string>
     <string name="cameras_done">Готово</string>
+    <string name="camera_enter_address">Ввести адресу</string>
+    <string name="camera_enter_address_sub">Адреса камери або хаба чи реєстратора, до якого її під\'єднано, з іменем і паролем із його застосунку.</string>
+    <string name="camera_no_answer">За цією адресою не відповіла жодна камера. Перевірте адресу та чи ввімкнено ONVIF або HTTPS у застосунку камери чи хаба.</string>
+    <string name="camera_choose">Вибрати камери</string>
     <string name="camera_phone_title">Додати камери з телефона</string>
     <string name="camera_phone_sub">Відскануйте телефоном у тій самій мережі Wi-Fi.</string>
     <string name="camera_phone_link_heading">Посилання камери</string>

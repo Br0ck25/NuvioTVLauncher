@@ -78,6 +78,8 @@ internal data class HomeLook(
     /** The floating menu, or the one down the side. */
     val modernMenu: Boolean = true,
     val menuShown: Boolean = true,
+    /** The floating menu closed: only its pill. */
+    val closed: Boolean = false,
     val menuLines: Boolean = false,
     val menuLogo: Boolean = false,
     /** The glass Classic's floating menu is drawn as. */
@@ -106,9 +108,10 @@ internal fun MiniScreen(modifier: Modifier = Modifier, phone: Boolean = false, c
 @Composable
 internal fun ThemeHome(name: String, modifier: Modifier, look: HomeLook, change: LastChange = rememberLastChange()) = MiniScreen(modifier, closer = SIDEBAR_CLOSER) {
     Scenery(ThemeColors.Violet, ThemeColors.Rose, ThemeColors.Amber, Modifier.fillMaxSize().fadeDown(), sunAt = 0.4f)
-    Part(change, "hide", look.menuShown, Modifier.fillMaxHeight()) { InOwnTheme(look.ownSkins, SkinPiece.SIDEBAR) { SideMenu(look, Modifier, change) } }
+    if (look.closed) Part(change, "hide", look.menuShown, Modifier.padding(NuvioTheme.spacing.lg)) { InOwnTheme(look.ownSkins, SkinPiece.SIDEBAR) { MenuPill(look) } }
+    else Part(change, "hide", look.menuShown, Modifier.fillMaxHeight()) { InOwnTheme(look.ownSkins, SkinPiece.SIDEBAR) { SideMenu(look, Modifier, change) } }
     // Home moves over once the sidebar is gone, not under it while it fades
-    val start by animateDpAsState(if (look.menuShown || change.fading("hide")) CONTENT_START else NuvioTheme.spacing.xxl)
+    val start by animateDpAsState(if (!look.closed && (look.menuShown || change.fading("hide"))) CONTENT_START else NuvioTheme.spacing.xxl)
     Column(Modifier.align(Alignment.CenterStart).padding(start = start), Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
         Hero(name, Modifier.width(400.dp))
         PreviewRow { repeat(5) { FilmCard(it, 160.dp, 90.dp, lit = it == 0) } }
@@ -155,15 +158,26 @@ private fun MenuIcon(icon: ImageVector, here: Boolean) = Box(
 }
 
 @Composable
+private fun Modifier.floatingMenu(look: HomeLook) =
+    if (NuvioTheme.skin.panel == null && look.menuGlass != SidebarGlass.NONE)
+        clip(CircleShape).background(sidebarGlassColor(look.menuGlass == SidebarGlass.LIGHT, DarkGlass.Tint.copy(alpha = DarkGlass.OVER_BLUR)))
+    else skinPanel(CircleShape, kind = SkinPanelKind.RESTING)
+
+/** What the floating menu is while closed: the page's icon and name. */
+@Composable
+private fun MenuPill(look: HomeLook) = Row(
+    Modifier.floatingMenu(look).padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm),
+    Arrangement.spacedBy(NuvioTheme.spacing.sm), Alignment.CenterVertically
+) {
+    Icon(MENU_ICONS[0], null, Modifier.size(NuvioTheme.spacing.xl), tint = NuvioTheme.colors.text.onOverlay)
+    Text(stringResource(MENU_NAMES[0]), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.text.onOverlay, maxLines = 1)
+}
+
+@Composable
 private fun SideMenu(look: HomeLook, modifier: Modifier, change: LastChange) {
     val floats = look.modernMenu
     val shape = if (floats) CircleShape else RectangleShape
-    val body = when {
-        !floats -> Modifier.fillMaxHeight().background(NuvioTheme.colors.BackgroundElevated)
-        NuvioTheme.skin.panel == null && look.menuGlass != SidebarGlass.NONE ->
-            Modifier.clip(CircleShape).background(sidebarGlassColor(look.menuGlass == SidebarGlass.LIGHT, DarkGlass.Tint.copy(alpha = DarkGlass.OVER_BLUR)))
-        else -> Modifier.skinPanel(CircleShape, kind = SkinPanelKind.RESTING)
-    }
+    val body = if (floats) Modifier.floatingMenu(look) else Modifier.fillMaxHeight().background(NuvioTheme.colors.BackgroundElevated)
     Column(
         modifier.padding(start = if (floats) NuvioTheme.spacing.lg else 0.dp).pointsTo(change, "style", "theme", shape = shape).then(body).padding(NuvioTheme.spacing.sm),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, Alignment.CenterVertically),

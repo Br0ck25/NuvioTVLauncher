@@ -100,7 +100,7 @@ class NuvioSkin(
     val tabSelected: SkinNavEntry? = null,
     /** Icons of a menu's rows, and of Settings in the side menu; null: the colour of the text beside them. */
     val menuIcon: Color? = null,
-    /** The shared parts take their colours from the highlighted picture ([ArtworkAccent]). */
+    /** The shared parts take their colours from the page's pictures ([ArtworkAccent]). */
     val followsArtwork: Boolean = false,
     /** The classic side menu floats over the page as one long pill, instead of standing beside it on a bar. */
     val sideMenuPill: Boolean = false,

@@ -475,6 +475,10 @@
     <string name="home_assistant_no_answer">Το Home Assistant δεν απάντησε. Ελέγξτε τη διεύθυνση και ότι η συσκευή είναι στο ίδιο δίκτυο.</string>
     <string name="home_assistant_no_cameras">Το Home Assistant δεν έχει κάμερες ακόμη.</string>
     <string name="cameras_done">Τέλος</string>
+    <string name="camera_enter_address">Εισαγωγή διεύθυνσης</string>
+    <string name="camera_enter_address_sub">Η διεύθυνση της κάμερας, ή του hub ή καταγραφικού όπου είναι συνδεδεμένη, με το όνομα και τον κωδικό από την εφαρμογή του.</string>
+    <string name="camera_no_answer">Καμία κάμερα δεν απάντησε σε αυτή τη διεύθυνση. Ελέγξτε την, καθώς και ότι το ONVIF ή το HTTPS είναι ενεργό στην εφαρμογή της κάμερας ή του hub.</string>
+    <string name="camera_choose">Επιλογή καμερών</string>
     <string name="camera_phone_title">Προσθήκη καμερών από το τηλέφωνο</string>
     <string name="camera_phone_sub">Σαρώστε με τηλέφωνο στο ίδιο Wi-Fi.</string>
     <string name="camera_phone_link_heading">Σύνδεσμος κάμερας</string>

@@ -481,6 +481,10 @@
     <string name="home_assistant_no_answer">„Home Assistant“ neatsakė. Patikrinkite adresą ir ar įrenginys tame pačiame tinkle.</string>
     <string name="home_assistant_no_cameras">„Home Assistant“ dar neturi kamerų.</string>
     <string name="cameras_done">Atlikta</string>
+    <string name="camera_enter_address">Įvesti adresą</string>
+    <string name="camera_enter_address_sub">Kameros arba centralės ar įrašymo įrenginio, prie kurio ji prijungta, adresas su jo programėlėje nustatytu vardu ir slaptažodžiu.</string>
+    <string name="camera_no_answer">Šiuo adresu neatsakė jokia kamera. Patikrinkite jį ir ar kameros arba centralės programėlėje įjungtas ONVIF arba HTTPS.</string>
+    <string name="camera_choose">Pasirinkti kameras</string>
     <string name="camera_phone_title">Pridėti kameras iš telefono</string>
     <string name="camera_phone_sub">Nuskaitykite telefonu tame pačiame „Wi-Fi“.</string>
     <string name="camera_phone_link_heading">Kameros nuoroda</string>

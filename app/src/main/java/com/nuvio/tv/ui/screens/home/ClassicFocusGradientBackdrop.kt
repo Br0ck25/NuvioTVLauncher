@@ -11,7 +11,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -53,7 +52,6 @@ private const val CLASSIC_FOCUS_GRADIENT_DEBOUNCE_MS = 140L
 private const val CLASSIC_FOCUS_GRADIENT_CACHE_RETRY_MS = 360L
 private const val CLASSIC_FOCUS_GRADIENT_COLOR_CACHE_SIZE = 256
 
-private const val CLASSIC_PAGE = "classic home"
 
 internal data class ClassicFocusArtwork(
     val imageUrl: String?,
@@ -82,7 +80,6 @@ internal fun ClassicFocusGradientBackdrop(
     // crossfadeProgress: 0 = slot 0 fully visible, 1 = slot 1 fully visible
     var crossfadeProgress by remember { mutableFloatStateOf(0f) }
 
-    DisposableEffect(Unit) { onDispose { com.nuvio.tv.ui.theme.ArtworkAccent.leave(CLASSIC_PAGE) } }
     LaunchedEffect(context, fallbackColor) {
         var changedAt = 0L
         var crossfade: Job? = null
@@ -109,7 +106,6 @@ internal fun ClassicFocusGradientBackdrop(
             if (!visible || updatesPaused) return@collectLatest
             val previousChangeAt = changedAt
             changedAt = SystemClock.uptimeMillis()
-            com.nuvio.tv.ui.theme.ArtworkAccent.show(CLASSIC_PAGE, artwork?.imageUrl ?: artwork?.fallbackImageUrl)
             if (artwork == null) {
                 fadeTo(Color.Transparent)
                 return@collectLatest

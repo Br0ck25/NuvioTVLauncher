@@ -689,6 +689,7 @@ private fun PlaybackNavHost(
                         navController.navigate(Screen.YouTube.route) { launchSingleTop = true }
                     }
                 },
+                onOpenNuTubePage = { navController.navigate(Screen.YouTube.route) { launchSingleTop = true } },
                 onOpenMusic = { navController.navigate(Screen.Music.route) { launchSingleTop = true } },
                 // The On Demand row (your provider's own titles).
                 onOpenOnDemand = { itemId, itemType, addonBaseUrl, onDemandUid ->

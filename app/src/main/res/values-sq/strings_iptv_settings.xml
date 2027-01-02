@@ -1024,4 +1024,6 @@
     <string name="phone_bar_expanded_about">"Pluskon, gjithmonë me emra"</string>
     <string name="phone_bar_compact_about">"Pluskon, vetëm ikona"</string>
     <string name="phone_bar_classic_about">"Gjerësi e plotë, vetëm ikona"</string>
+    <string name="iptv_settings_play_bar_background">"Sfondi i shiritit të luajtjes"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Sa i errët është shiriti i luajtjes. Standarde ose E errët e bën tekstin më të lehtë për t\'u lexuar mbi figura të ndritshme dhe të ngarkuara."</string>
 </resources>

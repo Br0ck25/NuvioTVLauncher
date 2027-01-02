@@ -8,15 +8,16 @@
     <string name="look_title_pages">Címek oldalai</string>
     <string name="look_live">Élő tévé és sport</string>
     <string name="look_player">Lejátszó és feliratok</string>
-    <string name="look_text">Szöveg és méret</string>
+    <string name="look_text">Felület mérete és betűtípus</string>
     <string name="look_modern">Modern</string>
     <string name="look_hide_until_opened">Oldalsáv elrejtése</string>
     <string name="look_hide_until_opened_sub">A megnyitáshoz nyomd meg a Balra gombot</string>
+    <string name="look_hide_pill">Lebegő navigációs jelző elrejtése</string>
+    <string name="look_hide_pill_sub">Az oldalsáv megnyitásához nyomd meg a Balra gombot</string>
     <string name="look_divider_lines">Elválasztó vonalak</string>
     <string name="look_divider_lines_sub">Vékony vonalak az oldalak csoportjai között</string>
     <string name="look_reset">Visszaállítás: %1$s</string>
     <string name="look_reset_sub">Visszaállítja ezeket a beállításokat az eredetire</string>
-    <string name="look_darkness_sub">Mennyire sötét a műsorújság és a lejátszósáv</string>
     <string name="look_phone_tablet">Telefon és táblagép</string>
     <string name="look_same_as_tv">A tévével megegyező</string>
     <string name="look_same_as_tv_sub">Kapcsold ki, hogy a telefonoknak és táblagépeknek saját témájuk legyen</string>
@@ -28,4 +29,6 @@
     <string name="look_about_classic">Tömör, sötét panelek</string>
     <string name="look_about_glass">Áttetsző panelek lágy elmosással</string>
     <string name="look_about_material">Lágy pasztellszínek és kerekebb formák</string>
+    <string name="launcher_settings_section_clock">Óra és időjárás</string>
+    <string name="launcher_settings_section_clock_desc">Hogyan jelenjen meg az idő és az időjárás</string>
 </resources>

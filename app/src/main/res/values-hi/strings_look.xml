@@ -8,15 +8,16 @@
     <string name="look_title_pages">टाइटल पेज</string>
     <string name="look_live">लाइव टीवी और खेल</string>
     <string name="look_player">प्लेयर और सबटाइटल</string>
-    <string name="look_text">टेक्स्ट और आकार</string>
+    <string name="look_text">इंटरफ़ेस का आकार और फ़ॉन्ट</string>
     <string name="look_modern">आधुनिक</string>
     <string name="look_hide_until_opened">साइडबार छिपाएँ</string>
     <string name="look_hide_until_opened_sub">खोलने के लिए बायाँ दबाएँ</string>
+    <string name="look_hide_pill">फ़्लोटिंग पिल छिपाएँ</string>
+    <string name="look_hide_pill_sub">साइडबार खोलने के लिए बायाँ दबाएँ</string>
     <string name="look_divider_lines">विभाजक रेखाएँ</string>
     <string name="look_divider_lines_sub">पेजों के समूहों के बीच पतली रेखाएँ</string>
     <string name="look_reset">%1$s रीसेट करें</string>
     <string name="look_reset_sub">इन सेटिंग्स को शुरुआती स्थिति में लौटाता है</string>
-    <string name="look_darkness_sub">गाइड और प्ले बार कितने गहरे हैं</string>
     <string name="look_phone_tablet">फ़ोन और टैबलेट</string>
     <string name="look_same_as_tv">टीवी जैसा ही</string>
     <string name="look_same_as_tv_sub">फ़ोन और टैबलेट को अपनी थीम देने के लिए इसे बंद करें</string>
@@ -28,4 +29,6 @@
     <string name="look_about_classic">ठोस, गहरे पैनल</string>
     <string name="look_about_glass">हल्के धुंधलेपन वाले पारदर्शी पैनल</string>
     <string name="look_about_material">हल्के पेस्टल रंग और ज़्यादा गोल आकार</string>
+    <string name="launcher_settings_section_clock">घड़ी और मौसम</string>
+    <string name="launcher_settings_section_clock_desc">समय और मौसम कैसे दिखते हैं</string>
 </resources>

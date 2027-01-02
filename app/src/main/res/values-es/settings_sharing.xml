@@ -709,4 +709,5 @@
     <string name="sharing_f_live_search_start_ondemand">Pestaña de búsqueda desde A la carta</string>
     <string name="sharing_f_live_search_everything_catalog">Todo incluye películas y series</string>
     <string name="sharing_f_live_side_menu_nutube_line">Línea encima de nuTube</string>
+    <string name="sharing_f_live_panel_background">Fondo del panel</string>
 </resources>

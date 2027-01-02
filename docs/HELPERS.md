@@ -549,6 +549,10 @@ to change a line, change the KDoc.
 - `ImeTeardownKeyBypass.kt`
   - `ImeTeardownKeyBypass`: Keeps D-pad keys away from a keyboard (IME) that the system is tearing down.
   - `imeTeardownKeyBypass()`: Applies [bypass] to D-pad keys while focus is anywhere inside this modifier.
+- `KeyboardOnOk.kt`
+  - `BoxKeyboard`: Whether the keyboard of a text box in [KeyboardOnOk] is open.
+  - `KeyboardOnOk()`: Round a text box with a button beside it: a remote can pass over the box, and the keyboard opens on OK.
+  - `keyboardOnOk()`: For the text box in [KeyboardOnOk]: Back closes the keyboard and leaves the highlight on the box.
 - `LanguageUtils.kt`
   - `localizeEpisodeTitle()`
   - `LANGUAGE_DISPLAY_OVERRIDES`
@@ -603,8 +607,8 @@ to change a line, change the KDoc.
 ## ui/theme
 
 - `ArtworkAccent.kt`
-  - `ArtworkAccent`: The picture that is highlighted, for a theme whose shared parts take their colours from it (docs/THEMES.md, "Colours from the picture").
-  - `FollowArtwork()`: While this is on screen, the picture at [url] is the highlighted one ([ArtworkAccent]); null: this has none to show.
+  - `ArtworkAccent`: One colour for each page, from the pictures it opens with, for a theme whose shared parts take their colours from it (docs/THEMES.md, "Colours from the page").
+  - `FollowArtwork()`: While this is on screen, it is the page the theme takes its colour from ([ArtworkAccent]), by its [pictures]: what there is most of when it opens.
 - `Color.kt`
   - `NuvioSurfaceColors`
   - `NuvioTextColors`

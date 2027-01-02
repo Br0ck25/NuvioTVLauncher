@@ -9,8 +9,9 @@ internal fun settingsSearchCatalogue(
     categories: Map<SettingsCategory, String>,
     essentialMode: Boolean,
     phone: Boolean = false,
-    /** Off: Settings > Discover shows ratings only. */
+    /** Off: Settings > Discover shows its rows on Home ([discoverRows]) and ratings only. */
     discoverOn: Boolean = true,
+    discoverRows: Boolean = discoverOn,
     string: (Int) -> String,
 ): List<SettingsSearchResult> = buildList {
     categories.forEach { (category, title) ->
@@ -34,7 +35,7 @@ internal fun settingsSearchCatalogue(
 
     /** A piece of Themes & Look, whose page a result opens. */
     fun look(piece: LookPiece, items: SettingsSearchGroup.() -> Unit) {
-        if (piece in pieces) group(SettingsCategory.APPEARANCE, piece.name, string(piece.title), items = items)
+        if (piece in pieces) group(SettingsCategory.APPEARANCE, piece.name, string(piece.titleFor(upright)), items = items)
     }
 
     fun layout(section: LayoutSection, items: SettingsSearchGroup.() -> Unit) =
@@ -266,7 +267,10 @@ internal fun settingsSearchCatalogue(
     look(LookPiece.SIDEBAR) {
         if (!phone) row(string(R.string.layout_modern_sidebar), string(R.string.look_modern) + " " + string(R.string.theme_classic))
         row(string(R.string.look_theme), string(R.string.layout_modern_sidebar_blur) + " Sidebar Glass, Dark Glass, Light Glass")
-        if (!phone) row(string(R.string.look_hide_until_opened), string(R.string.look_hide_until_opened_sub) + " Hide Until Opened, Hide Floating Pill, Collapse Sidebar")
+        if (!phone) { // The modern sidebar has the one, Classic the other
+            row(string(R.string.look_hide_pill), string(R.string.look_hide_pill_sub) + " Hide Floating Pill", or = string(R.string.look_hide_until_opened))
+            row(string(R.string.look_hide_until_opened), string(R.string.look_hide_until_opened_sub) + " Hide Until Opened, Collapse Sidebar", or = string(R.string.look_hide_pill))
+        }
         if (!phone) row(R.string.side_menu_logo, R.string.side_menu_logo_desc)
         row(string(R.string.look_divider_lines), string(R.string.look_divider_lines_sub) + " Line Above Live TV, Line Above nuTube")
     }
@@ -279,10 +283,6 @@ internal fun settingsSearchCatalogue(
         row(R.string.look_theme)
         row(R.string.launcher_settings_top_bar_order)
         row(R.string.launcher_settings_hidden_tiles, R.string.launcher_settings_hidden_tiles_desc)
-        row(R.string.launcher_settings_ambient_info, R.string.launcher_settings_ambient_info_desc)
-        row(R.string.launcher_settings_clock_format, R.string.launcher_settings_clock_format_desc)
-        row(R.string.launcher_settings_weather_units, R.string.launcher_settings_weather_units_desc)
-        row(R.string.launcher_settings_weather_location)
     }
     look(LookPiece.HOME) {
         row(string(R.string.layout_section_home), listOf(R.string.layout_modern, R.string.layout_grid, R.string.layout_classic).joinToString(" ", transform = string))
@@ -355,7 +355,8 @@ internal fun settingsSearchCatalogue(
     }
     look(LookPiece.LIVE_TV) {
         row(R.string.iptv_settings_guide_sports_background, R.string.iptv_settings_the_backdrop_behind_the_tv_guide_and_the)
-        row(string(R.string.mui_disp_darkness), string(R.string.look_darkness_sub) + " Guide Darkness, Play Bar Background")
+        row(R.string.iptv_guide_gear_guide_darkness)
+        row(R.string.iptv_settings_play_bar_background, R.string.iptv_settings_how_dark_the_play_bar_is_standard_or)
         if (!upright) row(R.string.iptv_settings_card_shape, R.string.iptv_settings_match_your_launcher_s_row_wide_for_google)
         if (!upright) row(R.string.iptv_settings_show_info_panel, R.string.iptv_settings_the_panel_with_the_highlighted_show_s_poster)
         row(R.string.iptv_settings_show_preview_window, R.string.iptv_settings_the_small_video_of_the_highlighted_channel_in)
@@ -418,9 +419,9 @@ internal fun settingsSearchCatalogue(
         row(R.string.playback_osd_clock, R.string.playback_show_clock_sub)
     }
     look(LookPiece.TEXT) {
-        row(R.string.appearance_font, R.string.appearance_font_subtitle)
         if (!upright) row(R.string.launcher_settings_interface_size, R.string.launcher_settings_interface_size_desc)
         if (!upright) row(R.string.launcher_settings_text_size, R.string.launcher_settings_text_size_desc)
+        row(R.string.appearance_font, R.string.appearance_font_subtitle)
     }
     look(LookPiece.APP_ICON) { row(R.string.appearance_app_icon_and_banner, R.string.appearance_app_icon_and_banner_subtitle) }
     look(LookPiece.SCREENSAVER) {
@@ -432,6 +433,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.ambient_mode_catalogs, R.string.ambient_mode_catalogs_subtitle)
         row(R.string.ambient_allow_tv_sleep, R.string.ambient_allow_tv_sleep_subtitle)
         row(R.string.ambient_slide_duration, R.string.ambient_slide_duration_subtitle)
+        if (!upright) row(R.string.launcher_settings_ambient_info, R.string.launcher_settings_ambient_info_desc, or = R.string.ambient_mode_title)
         row(R.string.ambient_artwork_from, R.string.ambient_artwork_from_subtitle)
     }
     pages.launcher()
@@ -446,6 +448,8 @@ internal fun settingsSearchCatalogue(
         row(R.string.discover_ai_limit_title, R.string.discover_ai_limit_sub, or = R.string.discover_question_settings_add)
         row(R.string.discover_picks_quick_title, R.string.discover_picks_quick_row_sub)
         row(R.string.discover_country_setting, R.string.discover_country_setting_sub)
+    }
+    if (discoverRows) group(SettingsCategory.DISCOVER) {
         row(R.string.discover_row_picked, R.string.discover_row_picked_sub)
         row(R.string.discover_row_genre, R.string.discover_row_genre_sub)
         row(R.string.discover_row_because, R.string.discover_row_because_sub)

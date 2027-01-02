@@ -108,6 +108,7 @@ fun SearchScreen(
     // nuTube's and Music's rows: a video plays; channels, playlists, songs and albums open on their own page.
     onPlayNuTube: (com.nuvio.tv.youtube.YtItem) -> Unit = {},
     onOpenNuTube: (com.nuvio.tv.youtube.YtItem) -> Unit = {},
+    onOpenNuTubePage: () -> Unit = {},
     onOpenMusic: () -> Unit = {},
     onAskDiscover: (String) -> Unit = {},
     askAccess: AskAccessViewModel = hiltViewModel(),
@@ -1074,6 +1075,19 @@ fun SearchScreen(
             // Sections set to come after the addon rows.
             forkAfterCatalog.forEach { forkSection(it) }
         } }
+    }
+
+    // Hold OK on a nuTube result. Open Channel and Open Playlist go to the nuTube page, as pressing their cards does.
+    if (searchScope.nuTube) {
+        com.nuvio.tv.youtube.YouTubeCardMenu(
+            androidx.hilt.navigation.compose.hiltViewModel(),
+            onPlay = onPlayNuTube,
+            onOpenChannel = { id, name ->
+                com.nuvio.tv.youtube.NuTubeLinks.pending.value = com.nuvio.tv.youtube.NuTubeLinks.Link.Channel(id, name)
+                onOpenNuTubePage()
+            },
+            onOpenItem = onOpenNuTube
+        )
     }
 
     val posterOptionsState by viewModel.posterOptions.state.collectAsState()

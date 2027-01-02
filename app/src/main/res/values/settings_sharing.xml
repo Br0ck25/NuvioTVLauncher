@@ -730,4 +730,5 @@
     <string name="sharing_f_live_search_start_guide">Search Tab from the Guide</string>
     <string name="sharing_f_live_search_start_ondemand">Search Tab from On Demand</string>
     <string name="sharing_f_live_search_everything_catalog">Everything Includes Movies &amp; Shows</string>
+    <string name="sharing_f_live_panel_background">@string/iptv_settings_play_bar_background</string>
 </resources>

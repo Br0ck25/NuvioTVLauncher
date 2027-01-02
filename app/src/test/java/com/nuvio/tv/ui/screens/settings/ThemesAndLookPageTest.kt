@@ -7,12 +7,17 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertContentDescriptionContains
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onFirst
@@ -54,6 +59,31 @@ class ThemesAndLookPageTest : EveryScreen("themes and look") {
         compose.assertNothingCutOff { settle() }
         compose.picture("german themes end")
     }
+
+    /** Down goes by the theme and the accent color in use, also after the colors were looked through, then to the first tile. */
+    @Test @Config(qualifiers = Screens.TV) fun `down lands on what is in use and then on the sidebar`() {
+        asTelevision()
+        compose.setContent { NuvioTheme { Page() } }
+        fun settle() = repeat(4) { compose.mainClock.advanceTimeBy(300); compose.waitForIdle() }
+        fun press(key: Key) { compose.onAllNodes(isRoot()).onLast().performKeyInput { pressKey(key) }; settle() }
+        settle()
+        press(Key.DirectionDown) // From the themes or Add a Theme, whichever came first
+        var tries = 0
+        while (tries++ < 4 && compose.onAllNodes(isFocused() and hasContentDescription("Ocean")).fetchSemanticsNodes().isEmpty()) press(Key.DirectionDown)
+        compose.onNode(isFocused()).assertContentDescriptionContains("Ocean")
+        repeat(9) { press(Key.DirectionRight) }
+        press(Key.DirectionUp)
+        press(Key.DirectionDown)
+        compose.onNode(isFocused()).assertContentDescriptionContains("Ocean")
+        compose.picture("themes color in use")
+        tries = 0
+        while (tries++ < 4 && compose.onAllNodes(isFocused() and hasText("AMOLED Black")).fetchSemanticsNodes().isEmpty()) press(Key.DirectionDown)
+        press(Key.DirectionDown)
+        compose.onNode(isFocused()).assertTextContains("Sidebar")
+        press(Key.DirectionDown)
+        press(Key.DirectionUp)
+        compose.onNode(isFocused()).assertTextContains("Sidebar")
+    }
 }
 
 /** One piece of Themes & Look on every screen, and all of them on a TV and a phone. */
@@ -89,6 +119,22 @@ class LookPiecePageTest : EveryScreen("look piece home") {
     @Test fun `no piece has anything cut off on a TV`() = onTv("tv")
 
     @Test @Config(qualifiers = "de-${Screens.TV}") fun `nor with German's long words`() = onTv("german")
+
+    /** Picking a sidebar draws the page anew: the highlight stays on it, and the preview shows it even where it is hidden. */
+    @Test @Config(qualifiers = Screens.TV) fun `the sidebar just picked keeps the highlight`() {
+        asTelevision()
+        piece = LookPiece.SIDEBAR
+        var picked by mutableStateOf<Boolean?>(null)
+        compose.setContent { NuvioTheme { key(picked) {
+            remember { SettingsScreenHarness(phoneSameAsTv = false, modernSidebar = picked == true, sidebarHidden = true, pickedSidebar = picked) }.Provide { LookPieceScreen(piece.name, "") {} }
+        } } }
+        listOf(null, false, true).forEach {
+            picked = it
+            settle()
+            compose.picture("sidebar picked $it")
+            if (it != null) compose.onNode(isFocused()).assertContentDescriptionContains(if (it) "Modern" else "Classic")
+        }
+    }
 
     @Test @Config(qualifiers = Screens.PHONE) fun `every piece can be tapped on a phone`() {
         MobileMode.touchscreen = true
@@ -136,6 +182,7 @@ class LookPiecePageTest : EveryScreen("look piece home") {
         press(Key.DirectionDown)
         compose.picture("sidebar theme lit")
         compose.onNode(isFocused()).assertTextContains("Same as Main Theme", substring = true)
+        compose.onNodeWithText("Hide Pill").assertExists()
         press(Key.DirectionRight)
         verify { harness.themes.onEvent(ThemeSettingsEvent.SelectOwnSkin(SkinPiece.SIDEBAR, AppSkin.CLASSIC)) }
         compose.assertNothingCutOff { settle() }

@@ -1028,4 +1028,6 @@
     <string name="phone_bar_expanded_about">"Flota, siempre con nombres"</string>
     <string name="phone_bar_compact_about">"Flota, solo iconos"</string>
     <string name="phone_bar_classic_about">"A todo lo ancho, solo iconos"</string>
+    <string name="iptv_settings_play_bar_background">"Fondo de la barra de reproducción"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"La oscuridad de la barra de reproducción. Estándar o Más oscuro facilitan la lectura del texto sobre imágenes claras y con muchos detalles."</string>
 </resources>

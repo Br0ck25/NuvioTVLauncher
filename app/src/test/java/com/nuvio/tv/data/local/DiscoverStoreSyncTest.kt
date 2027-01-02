@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.discover.sync.ImportChange
+import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.domain.model.DiscoverRating
 import com.nuvio.tv.domain.model.DiscoverRatingEntry
 import com.nuvio.tv.domain.model.DiscoverTitle
@@ -16,6 +17,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -29,12 +31,26 @@ class DiscoverStoreSyncTest {
     }
 
     private val memory = MemoryStore()
+    private val place = MutableStateFlow(DiscoverLocation.IN_SEARCH)
     private val store = DiscoverStore(
         mockk<ProfileDataStoreFactory>().also { every { it.get(1, "discover") } returns memory },
         mockk<ProfileManager>().also { every { it.activeProfileId } returns MutableStateFlow(1) },
-        mockk(relaxed = true)
+        mockk<LayoutPreferenceDataStore>().also { every { it.discoverLocation } returns place }
     )
     private val arrival = DiscoverTitle("tt1", "movie", "Arrival")
+
+    @Test
+    fun `with the page off the rows on Home stay, and picks are made only while one is on`() = runBlocking {
+        place.value = DiscoverLocation.OFF
+        assertFalse(store.on.first())
+        assertTrue(store.personalized.first())
+        assertTrue(store.picking.first())
+        store.update { it.copy(pickedRow = false, genreRows = false, becauseRow = false, gemsRow = false, tilesRow = false, mixesRow = false) }
+        assertFalse(store.picking.first())
+        store.update { it.copy(pickedRow = true, personalized = false) }
+        assertFalse(store.personalized.first())
+        assertFalse(store.picking.first())
+    }
 
     @Test
     fun `presses are only queued with sending on`() = runBlocking {

@@ -475,6 +475,10 @@
     <string name="home_assistant_no_answer">Home Assistant hat nicht geantwortet. Prüfe die Adresse und ob das Gerät im selben Netzwerk ist.</string>
     <string name="home_assistant_no_cameras">Home Assistant hat noch keine Kameras.</string>
     <string name="cameras_done">Fertig</string>
+    <string name="camera_enter_address">Adresse eingeben</string>
+    <string name="camera_enter_address_sub">Die Adresse der Kamera oder der Zentrale oder des Rekorders, an dem sie hängt, mit Name und Passwort aus dessen App.</string>
+    <string name="camera_no_answer">Unter dieser Adresse hat keine Kamera geantwortet. Prüfe sie und ob ONVIF oder HTTPS in der App der Kamera oder Zentrale eingeschaltet ist.</string>
+    <string name="camera_choose">Kameras auswählen</string>
     <string name="camera_phone_title">Kameras vom Handy hinzufügen</string>
     <string name="camera_phone_sub">Mit einem Handy im selben WLAN scannen.</string>
     <string name="camera_phone_link_heading">Kamera-Link</string>

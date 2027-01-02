@@ -8,15 +8,16 @@
     <string name="look_title_pages">Σελίδες τίτλων</string>
     <string name="look_live">Ζωντανή TV και αθλητικά</string>
     <string name="look_player">Πρόγραμμα αναπαραγωγής και υπότιτλοι</string>
-    <string name="look_text">Κείμενο και μέγεθος</string>
+    <string name="look_text">Διεπαφή και γραμματοσειρά</string>
     <string name="look_modern">Μοντέρνο</string>
     <string name="look_hide_until_opened">Απόκρυψη πλαϊνής γραμμής</string>
     <string name="look_hide_until_opened_sub">Πατήστε Αριστερά για να ανοίξει</string>
+    <string name="look_hide_pill">Απόκρυψη αιωρούμενης ένδειξης</string>
+    <string name="look_hide_pill_sub">Πατήστε Αριστερά για να ανοίξει η πλαϊνή γραμμή</string>
     <string name="look_divider_lines">Διαχωριστικές γραμμές</string>
     <string name="look_divider_lines_sub">Λεπτές γραμμές ανάμεσα στις ομάδες σελίδων</string>
     <string name="look_reset">Επαναφορά: %1$s</string>
     <string name="look_reset_sub">Επαναφέρει αυτές τις ρυθμίσεις στην αρχική τους κατάσταση</string>
-    <string name="look_darkness_sub">Πόσο σκοτεινά είναι ο οδηγός και η γραμμή αναπαραγωγής</string>
     <string name="look_phone_tablet">Τηλέφωνο και tablet</string>
     <string name="look_same_as_tv">Ίδιο με την TV</string>
     <string name="look_same_as_tv_sub">Απενεργοποιήστε το για να έχουν τα τηλέφωνα και τα tablet δικό τους θέμα</string>
@@ -28,4 +29,6 @@
     <string name="look_about_classic">Συμπαγή, σκούρα πλαίσια</string>
     <string name="look_about_glass">Διάφανα πλαίσια με απαλό θόλωμα</string>
     <string name="look_about_material">Απαλά παστέλ χρώματα και πιο στρογγυλά σχήματα</string>
+    <string name="launcher_settings_section_clock">Ρολόι και καιρός</string>
+    <string name="launcher_settings_section_clock_desc">Πώς εμφανίζονται η ώρα και ο καιρός</string>
 </resources>

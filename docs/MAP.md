@@ -77,10 +77,11 @@ shared helpers: `docs/HELPERS.md`.
 - `CameraPhoneServer.kt`: CameraPhoneServer, checkHomeAssistant()
 - `CameraPlayer.kt`: CameraPlayer
 - `CameraView.kt`: CameraView, rememberCameraPlayer(), CameraPicture(), CameraFullScreen()
-- `Cameras.kt`: Camera, HomeAssistantLogin, Cameras, cameraFrom(), lightLink()
+- `Cameras.kt`: Camera, HomeAssistantLogin, Cameras, cameraFrom(), NoCameraThere, camerasAt(), lightLink()
 - `CamerasPanel.kt`: CamerasPanel()
 - `HomeAssistantCameras.kt`: HomeAssistantCameras
 - `OnvifCameras.kt`: OnvifCameras
+- `ReolinkCameras.kt`: ReolinkCameras
 
 ## tv/core/apps
 
@@ -359,6 +360,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/sync
 
 - `AccountNote.kt`: AccountNote
+- `AddonAutoRefresh.kt`: autoRefreshAddons()
 - `TrackingSourceSync.kt`: TrackingSourceSync
 
 ## tv/core/timelimit
@@ -1003,6 +1005,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/addon
 
+- `AddonAutoRefreshCard.kt`: AutoRefreshAddonsCard()
 - `AddonManagerCards.kt`: AddonCard(), BuiltInSourceCard()
 - `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
 - `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), RefreshAddonsEntryCard()
@@ -1367,7 +1370,7 @@ shared helpers: `docs/HELPERS.md`.
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
 - `IconPackSettingsSection.kt`: IconPackSettingsUiState, IconPackSettingsViewModel
 - `LatestSource.kt`: latest()
-- `LauncherClockWeatherSettings.kt`: LauncherClockWeatherSettings()
+- `LauncherClockWeatherSettings.kt`: QuickSettingsRows(), ScreensaverInfoRow(), LauncherClockWeatherSettings()
 - `LauncherDeviceTools.kt`: LauncherDeviceTools(), runDeviceTool()
 - `ListChannelsDialog.kt`: ListChannelsDialog()
 - `LiveTvPrivatePlaylistsSettings.kt`: PrivatePlaylistsRow(), PrivatePlaylistsDialog()
@@ -1396,7 +1399,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PreviewGuide.kt`: GuidePreview(), Badge(), Progress()
 - `PreviewHome.kt`: HomePreview(), PageTint(), PageCardsLook, CardsPreview(), SCORES
 - `PreviewKit.kt`: LastChange, rememberLastChange(), PreviewMarks, PreviewMark, LocalPreviewMarks, pointsTo(), drawsMarks(), Part(), PreviewWindow(), PreviewText(), +4
-- `PreviewMenus.kt`: SidebarPreview(), MenuBarPreview(), QuickSettingsPreview(), SettingsPreview(), MiniRow(), AppsPreview()
+- `PreviewMenus.kt`: SidebarPreview(), MenuBarPreview(), QuickSettingsPreview(), Weather(), SettingsPreview(), MiniRow(), AppsPreview()
 - `PreviewPages.kt`: TitlePreview(), PlayerPreview(), previewTime(), TextPreview(), IconPreview(), ScreensaverPreview(), ADDON
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
 - `RecordingsSettingsSection.kt`: RecordingsSettingsSection()
@@ -1417,7 +1420,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ThemePickerSettings.kt`: shownName(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
 - `ThemeUploadPage.kt`: ThemeUploadPage()
-- `TopBarEditor.kt`: TopBarEditor(), movedTo()
+- `TopBarEditor.kt`: TopBarEditor(), rememberInfoBarPieces(), movedTo(), InfoBarPiece()
 - `VolumeButtonsRow.kt`: VolumeButtonsRow()
 - `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
 - `VpnPhoneDialog.kt`: VpnPhoneDialog()
@@ -1473,6 +1476,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AccessibilitySemantics.kt`: spokenHeading(), spokenButton(), quietTap(), tapBehind(), spokenChosen(), spokenActions(), spokenMore(), spokenMoving(), spokenSlider(), spokenSliderTarget(), +1
 - `HeldLeftModifier.kt`: stopHeldLeft()
 - `IgnoreHeldSelect.kt`: ignoreHeldSelect()
+- `KeyboardOnOk.kt`: BoxKeyboard, KeyboardOnOk(), keyboardOnOk()
 - `PageStartTextAlign.kt`: pageStartTextAlign()
 - `RegionalDate.kt`: datePattern(), dateRange()
 - `SafePinning.kt`: SafePinnableContainer, SafePinning()
@@ -1564,11 +1568,11 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeProfileData.kt`: YouTubeProfileData, YouTubeProfileDataModule
 - `YouTubeProgress.kt`: YouTubeHistoryItem, YouTubeProgress
 - `YouTubeScreen.kt`: YtRed, CardBg, HEADER_LINE, HEADER_TOP, HEADER_GAP, HEADER_LINE_SLACK, YouTubeScreen()
-- `YouTubeScreenCards.kt`: NUTUBE_PAGE, ItemCard(), CardMarks(), shortPostTime(), cardInfoLines()
+- `YouTubeScreenCards.kt`: firstPictures(), ItemCard(), CardMarks(), shortPostTime(), cardInfoLines()
 - `YouTubeScreenChips.kt`: CHIP_FOCUS_GAP, TAB_FADE_WIDTH, TabChip(), IconChip()
 - `YouTubeScreenContent.kt`: rowKeys(), uniqueKeys(), Content()
 - `YouTubeScreenMenu.kt`: YouTubeItemMenuDialog()
-- `YouTubeScreenOverlays.kt`: YouTubePageOverlays(), SearchFilterChips()
+- `YouTubeScreenOverlays.kt`: YouTubePageOverlays(), YouTubeCardMenu(), SearchFilterChips()
 - `YouTubeScreenPanels.kt`: SignInPanel(), SuggestionRow(), Message()
 - `YouTubeSettings.kt`: normalizeYouTubeContentRegion(), YouTubeSettings
 - `YouTubeSponsorBlock.kt`: SponsorBlockSession, SponsorBlockUi, SponsorSkipCard()
@@ -1608,6 +1612,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/cameras
 
+- `CameraAddressTest.kt`: CameraAddressTest
 - `CameraButtonTest.kt`: CameraButtonTest
 - `CameraPhoneServerTest.kt`: CameraPhoneServerTest
 - `CamerasTest.kt`: CamerasTest
@@ -1772,6 +1777,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/core/sync
 
+- `AddonAutoRefreshTest.kt`: AddonAutoRefreshTest
 - `AddonsNewToAccountTest.kt`: AddonsNewToAccountTest
 - `LauncherHomeCatalogSyncTest.kt`: LauncherHomeCatalogSyncTest
 - `TrackingSourceSyncTest.kt`: TrackingSourceSyncTest
@@ -1848,6 +1854,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/launcher
 
+- `AppIconArtTest.kt`: AppIconArtTest
 - `ManifestComponentNamesTest.kt`: ManifestComponentNamesTest
 - `NowPlayingControlsTest.kt`: NowPlayingControlsTest
 - `OnePlayerTest.kt`: OnePlayerTest
@@ -2191,6 +2198,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandTopBarTest.kt`: OnDemandTopBarOnEveryScreenTest
 - `PageEdgesTest.kt`: PageEdgesTest
 - `RecentSearchesTest.kt`: RecentSearchesTest
+- `SearchBoxKeyboardTest.kt`: SearchBoxKeyboardTest
 - `TimeUpEveryScreenTest.kt`: TimeUpEveryScreenTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/account
@@ -3028,9 +3036,9 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LaunchIntentReplay.kt`: isFreshLaunchIntent()
 - `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, MAX_SUPPORTED_FONT_SCALE, +4
-- `ModernSidebarBlurPanel.kt`: SidebarPanelStart, SidebarPanelEnd, modernSidebarOpenWidth(), ModernSidebarBlurPanel()
+- `ModernSidebarBlurPanel.kt`: SidebarPanelStart, SidebarPanelEnd, longestMenuLabel(), modernSidebarOpenWidth(), ModernSidebarBlurPanel()
 - `NuvioApplication.kt`: NuvioApplication
-- `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
+- `SidebarLabels.kt`: SidebarLabelSizes, ARROW, SidebarLabel()
 
 ## tv/core/auth
 
@@ -4570,7 +4578,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/home
 
 - `ClassicFocusGradientBackdrop.kt`: ClassicFocusArtwork, ClassicFocusGradientBackdrop()
-- `ClassicHomeContent.kt`: ClassicHomeContent(), toClassicFocusArtwork()
+- `ClassicHomeContent.kt`: ClassicHomeContent(), firstPictures(), toClassicFocusArtwork()
 - `ContinueWatchingAiringRules.kt`: FullyWatchedNextUpAction, fullyWatchedNextUpAction(), shouldDropFullyWatchedNextUpFromContinueWatching(), legacyShouldDropFullyWatchedNextUp(), mergeAiredNextEpisodeIntoBadgeCache(), isFullyWatchedAgainstAiredList()
 - `ContinueWatchingCachePolicy.kt`: shouldRestoreCachedInProgress()
 - `ContinueWatchingNextUpReconciliation.kt`: reconcileConclusiveNextUpItems(), continueWatchingCardsAwaitingNextUp(), mergeConcurrentContinueWatchingEnrichment(), applyConclusiveOlderNextUpResults(), toCachedNextUpSnapshot()

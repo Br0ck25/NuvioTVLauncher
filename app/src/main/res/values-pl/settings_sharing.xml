@@ -710,4 +710,5 @@
     <string name="sharing_f_live_search_start_ondemand">Karta wyszukiwania z Na żądanie</string>
     <string name="sharing_f_live_search_everything_catalog">Wszystko obejmuje filmy i seriale</string>
     <string name="sharing_f_live_side_menu_nutube_line">Linia nad nuTube</string>
+    <string name="sharing_f_live_panel_background">Tło panelu</string>
 </resources>

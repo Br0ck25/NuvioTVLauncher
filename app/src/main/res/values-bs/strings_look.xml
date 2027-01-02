@@ -8,15 +8,16 @@
     <string name="look_title_pages">Stranice naslova</string>
     <string name="look_live">TV uživo i sport</string>
     <string name="look_player">Plejer i titlovi</string>
-    <string name="look_text">Tekst i veličina</string>
+    <string name="look_text">Veličina sučelja i font</string>
     <string name="look_modern">Moderno</string>
     <string name="look_hide_until_opened">Sakrij bočnu traku</string>
     <string name="look_hide_until_opened_sub">Pritisnite Lijevo da je otvorite</string>
+    <string name="look_hide_pill">Sakrij plutajuću oznaku</string>
+    <string name="look_hide_pill_sub">Pritisnite Lijevo da otvorite bočnu traku</string>
     <string name="look_divider_lines">Linije razdvajanja</string>
     <string name="look_divider_lines_sub">Tanke linije između grupa stranica</string>
     <string name="look_reset">Resetuj: %1$s</string>
     <string name="look_reset_sub">Vraća ove postavke na početne</string>
-    <string name="look_darkness_sub">Koliko su tamni vodič i traka za reprodukciju</string>
     <string name="look_phone_tablet">Telefon i tablet</string>
     <string name="look_same_as_tv">Isto kao na TV-u</string>
     <string name="look_same_as_tv_sub">Isključite da telefoni i tableti imaju svoju temu</string>
@@ -28,4 +29,6 @@
     <string name="look_about_classic">Puni, tamni paneli</string>
     <string name="look_about_glass">Prozirni paneli s blagim zamućenjem</string>
     <string name="look_about_material">Nježne pastelne boje i zaobljeniji oblici</string>
+    <string name="launcher_settings_section_clock">Sat i vrijeme</string>
+    <string name="launcher_settings_section_clock_desc">Kako se prikazuju sat i vremenska prognoza</string>
 </resources>

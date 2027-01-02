@@ -86,7 +86,7 @@ private class SkinColors(palette: ThemeColorPalette, amoledMode: Boolean, amoled
 }
 
 /**
- * The skin in the highlighted picture's colours ([ArtworkAccent]); null: the theme's own. Not static, so that a change redraws
+ * The skin in the colour of the page's pictures ([ArtworkAccent]); null: the theme's own. Not static, so that a change redraws
  * only the parts that read it ([NuvioTheme.partSkin]) and never the whole page.
  */
 private val LocalPictureSkin = compositionLocalOf<NuvioSkin?> { null }
@@ -156,7 +156,7 @@ fun SettingsTheme(content: @Composable () -> Unit) {
     if (colors == null) content() else ProvideSkinColors(colors.own[SkinPiece.SETTINGS]?.second ?: colors.launcher, content)
 }
 
-/** [content] is [piece], in its own theme if it has one. It still takes the highlighted picture's colours where that theme does. */
+/** [content] is [piece], in its own theme if it has one. It still takes the colour of the page's pictures where that theme does. */
 @Composable
 fun PieceTheme(piece: SkinPiece, content: @Composable () -> Unit) {
     val (choice, colors) = LocalPieceColors.current?.own?.get(piece) ?: return content()
@@ -242,7 +242,7 @@ object NuvioTheme {
         @ReadOnlyComposable
         get() = LocalPieceColors.current?.let { it.own[SkinPiece.SIDEBAR]?.second ?: it.launcher }?.scheme?.skin ?: skin
 
-    /** [skin] in the colours of the highlighted picture, where the theme follows it: for the shared parts (panels, tabs, highlights). */
+    /** [skin] in the colour of the page's pictures, where the theme follows it: for the shared parts (panels, tabs, highlights). */
     val partSkin: NuvioSkin
         @Composable
         @ReadOnlyComposable

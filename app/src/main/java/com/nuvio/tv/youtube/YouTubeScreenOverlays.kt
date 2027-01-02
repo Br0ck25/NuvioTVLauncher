@@ -22,6 +22,46 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 /** What opens over the nuTube page: a card's menu, its download sheet, and the Shorts player. */
 @Composable
 internal fun YouTubePageOverlays(viewModel: YouTubeViewModel, onPlay: (YtItem) -> Unit) {
+    YouTubeCardMenu(
+        viewModel,
+        onPlay,
+        onOpenChannel = { id, name -> viewModel.openChannel(id, name) },
+        onOpenItem = { viewModel.open(it) }
+    )
+
+    val short by viewModel.short.collectAsState()
+    short?.let { playing ->
+        val details: YouTubePlayerViewModel = hiltViewModel()
+        // A Short has its own sound: music and a nuTube video carried on in the background stop for it.
+        LaunchedEffect(Unit) {
+            com.nuvio.tv.music.InAppMusic.pauseForVideo()
+            NuTubeBackground.stop()
+        }
+        ShortsPlayer(
+            video = playing,
+            feed = viewModel,
+            details = details,
+            onPlay = { viewModel.switchShort(it) },
+            onOpenVideo = { item, related ->
+                if (!item.isShorts) viewModel.closeShorts()
+                viewModel.openCard(item, related, onPlay)
+            },
+            onClose = { viewModel.closeShorts() }
+        )
+    }
+}
+
+/**
+ * A card's hold OK menu, with its download sheet and comments: over the nuTube page and over Search, which differ
+ * only in where Open Channel ([onOpenChannel]) and Open Playlist ([onOpenItem]) go.
+ */
+@Composable
+internal fun YouTubeCardMenu(
+    viewModel: YouTubeViewModel,
+    onPlay: (YtItem) -> Unit,
+    onOpenChannel: (id: String, name: String) -> Unit,
+    onOpenItem: (YtItem) -> Unit
+) {
     val cardMenu by viewModel.menu.collectAsState()
     var downloading by remember { mutableStateOf<YtDownloadTarget?>(null) }
     cardMenu?.let { open ->
@@ -29,14 +69,14 @@ internal fun YouTubePageOverlays(viewModel: YouTubeViewModel, onPlay: (YtItem) -
             menu = open,
             onClose = { viewModel.closeMenu() },
             onOpenChannel = {
-                open.item.channelId?.let { id ->
-                    viewModel.openChannel(id, open.item.author?.takeIf { it.isNotBlank() } ?: open.item.title)
-                }
                 viewModel.closeMenu()
+                open.item.channelId?.let { id ->
+                    onOpenChannel(id, open.item.author?.takeIf { it.isNotBlank() } ?: open.item.title)
+                }
             },
             onOpenItem = {
-                viewModel.open(open.item)
                 viewModel.closeMenu()
+                onOpenItem(open.item)
             },
             onToggleSubscribe = { viewModel.menuToggleSubscribe() },
             onTogglePlaylist = { viewModel.menuTogglePlaylist(it) },
@@ -61,27 +101,6 @@ internal fun YouTubePageOverlays(viewModel: YouTubeViewModel, onPlay: (YtItem) -
     downloading?.let { target -> NuTubeDownloadSheet(target, viewModel) { downloading = null } }
 
     NuTubeFeedComments(viewModel, onPlay)
-
-    val short by viewModel.short.collectAsState()
-    short?.let { playing ->
-        val details: YouTubePlayerViewModel = hiltViewModel()
-        // A Short has its own sound: music and a nuTube video carried on in the background stop for it.
-        LaunchedEffect(Unit) {
-            com.nuvio.tv.music.InAppMusic.pauseForVideo()
-            NuTubeBackground.stop()
-        }
-        ShortsPlayer(
-            video = playing,
-            feed = viewModel,
-            details = details,
-            onPlay = { viewModel.switchShort(it) },
-            onOpenVideo = { item, related ->
-                if (!item.isShorts) viewModel.closeShorts()
-                viewModel.openCard(item, related, onPlay)
-            },
-            onClose = { viewModel.closeShorts() }
-        )
-    }
 }
 
 /** A search's filter chips, as YouTube has them. */

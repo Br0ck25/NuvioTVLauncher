@@ -1024,4 +1024,6 @@
     <string name="phone_bar_expanded_about">"Αιωρείται, πάντα με ονόματα"</string>
     <string name="phone_bar_compact_about">"Αιωρείται, μόνο εικονίδια"</string>
     <string name="phone_bar_classic_about">"Σε όλο το πλάτος, μόνο εικονίδια"</string>
+    <string name="iptv_settings_play_bar_background">"Φόντο γραμμής αναπαραγωγής"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Πόσο σκούρα είναι η μπάρα αναπαραγωγής. Το Τυπικό ή το Σκούρο κάνει το κείμενο ευκολότερο στην ανάγνωση πάνω από φωτεινές, γεμάτες εικόνες."</string>
 </resources>

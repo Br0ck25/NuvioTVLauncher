@@ -253,7 +253,7 @@ class AskCatalogProvider @Inject constructor(
 
     override val addons: Flow<List<Addon>> =
         if (!DiscoverAskFeature.available) flowOf(emptyList())
-        else combine(rowsStore.rows, discover.on) { rows, on ->
+        else combine(rowsStore.rows, discover.personalized) { rows, on ->
             rowKeys = rows.map { homeKey(it.id) }
             if (on) addonFor(rows) else emptyList()
         }.distinctUntilChanged()

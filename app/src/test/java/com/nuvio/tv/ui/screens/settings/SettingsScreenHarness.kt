@@ -86,6 +86,8 @@ internal class SettingsScreenHarness(
     phoneSameAsTv: Boolean = true,
     ownSkins: Map<com.nuvio.tv.domain.model.SkinPiece, AppSkin> = emptyMap(),
     modernSidebar: Boolean = false,
+    sidebarHidden: Boolean = false,
+    pickedSidebar: Boolean? = null,
 ) {
     private val store = ViewModelStore()
     private val owner = object : ViewModelStoreOwner {
@@ -113,7 +115,7 @@ internal class SettingsScreenHarness(
         put(mockk<PartyViewModel>(relaxed = true) { every { party.available } returns MutableStateFlow(false) })
         put(themes)
         put(mockk<LayoutSettingsViewModel>(relaxed = true) {
-            every { uiState } returns MutableStateFlow(LayoutSettingsUiState(modernSidebarEnabled = modernSidebar))
+            every { uiState } returns MutableStateFlow(LayoutSettingsUiState(modernSidebarEnabled = modernSidebar, sidebarCollapsedByDefault = sidebarHidden))
             every { streamBadgeUiState } returns MutableStateFlow(StreamBadgeSettingsUiState())
             every { customPosterQrState } returns MutableStateFlow(CustomPosterQrState())
         })
@@ -126,6 +128,7 @@ internal class SettingsScreenHarness(
             every { this@mockk.playerSettings } returns MutableStateFlow(PlayerSettings())
             every { pageCards } returns MutableStateFlow(null)
             every { cardPage } returns com.nuvio.tv.ui.components.CardPage.DISCOVER
+            every { consumePickedSidebar() } returns pickedSidebar
         })
         put(mockk<IconPackSettingsViewModel>(relaxed = true) {
             every { uiState } returns MutableStateFlow(IconPackSettingsUiState())

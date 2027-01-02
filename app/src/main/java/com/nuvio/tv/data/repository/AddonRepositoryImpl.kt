@@ -357,6 +357,13 @@ class AddonRepositoryImpl(
         }
     }
 
+    override suspend fun refreshManifests() {
+        val urls = installedAddonsFlow.value.filter { it.enabled }.map { it.baseUrl }
+        if (urls.isEmpty()) return
+        lastManifestRefreshAttemptTime = clock()
+        coroutineScope { urls.map { async { fetchAddon(it) } }.awaitAll() }
+    }
+
     override suspend fun addAddon(url: String) {
         val cleanUrl = canonicalizeUrl(url)
         if (!preferences.addAddon(cleanUrl)) return

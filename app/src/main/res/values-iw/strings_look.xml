@@ -8,15 +8,16 @@
     <string name="look_title_pages">דפי כותרים</string>
     <string name="look_live">שידור חי וספורט</string>
     <string name="look_player">נגן וכתוביות</string>
-    <string name="look_text">טקסט וגודל</string>
+    <string name="look_text">גודל הממשק וגופן</string>
     <string name="look_modern">מודרני</string>
     <string name="look_hide_until_opened">הסתרת סרגל הצד</string>
     <string name="look_hide_until_opened_sub">לוחצים ימינה כדי לפתוח אותו</string>
+    <string name="look_hide_pill">הסתרת כפתור צף</string>
+    <string name="look_hide_pill_sub">לוחצים ימינה כדי לפתוח את סרגל הצד</string>
     <string name="look_divider_lines">קווי הפרדה</string>
     <string name="look_divider_lines_sub">קווים דקים בין קבוצות הדפים</string>
     <string name="look_reset">איפוס: %1$s</string>
     <string name="look_reset_sub">מחזיר את ההגדרות האלה למצבן המקורי</string>
-    <string name="look_darkness_sub">כמה כהים לוח השידורים וסרגל ההפעלה</string>
     <string name="look_phone_tablet">טלפון וטאבלט</string>
     <string name="look_same_as_tv">כמו בטלוויזיה</string>
     <string name="look_same_as_tv_sub">כיבוי נותן לטלפונים ולטאבלטים ערכת נושא משלהם</string>
@@ -28,4 +29,6 @@
     <string name="look_about_classic">לוחות כהים ואטומים</string>
     <string name="look_about_glass">לוחות שקופים עם טשטוש עדין</string>
     <string name="look_about_material">צבעי פסטל רכים וצורות עגולות יותר</string>
+    <string name="launcher_settings_section_clock">שעון ומזג אוויר</string>
+    <string name="launcher_settings_section_clock_desc">איך מוצגים השעה ומזג האוויר</string>
 </resources>

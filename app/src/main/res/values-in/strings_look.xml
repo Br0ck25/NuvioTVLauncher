@@ -8,15 +8,16 @@
     <string name="look_title_pages">Halaman Judul</string>
     <string name="look_live">TV Langsung &amp; Olahraga</string>
     <string name="look_player">Pemutar &amp; Subtitel</string>
-    <string name="look_text">Teks &amp; Ukuran</string>
+    <string name="look_text">Ukuran Antarmuka &amp; Font</string>
     <string name="look_modern">Modern</string>
     <string name="look_hide_until_opened">Sembunyikan Bilah Samping</string>
     <string name="look_hide_until_opened_sub">Tekan Kiri untuk membukanya</string>
+    <string name="look_hide_pill">Sembunyikan Pil Melayang</string>
+    <string name="look_hide_pill_sub">Tekan Kiri untuk membuka bilah samping</string>
     <string name="look_divider_lines">Garis Pemisah</string>
     <string name="look_divider_lines_sub">Garis tipis di antara kelompok halaman</string>
     <string name="look_reset">Atur Ulang %1$s</string>
     <string name="look_reset_sub">Mengembalikan setelan ini seperti semula</string>
-    <string name="look_darkness_sub">Seberapa gelap panduan dan bilah putar</string>
     <string name="look_phone_tablet">Ponsel &amp; Tablet</string>
     <string name="look_same_as_tv">Sama dengan TV</string>
     <string name="look_same_as_tv_sub">Matikan agar ponsel dan tablet punya tema sendiri</string>
@@ -28,4 +29,6 @@
     <string name="look_about_classic">Panel gelap yang solid</string>
     <string name="look_about_glass">Panel tembus pandang dengan buram lembut</string>
     <string name="look_about_material">Warna pastel lembut dan bentuk lebih bulat</string>
+    <string name="launcher_settings_section_clock">Jam &amp; Cuaca</string>
+    <string name="launcher_settings_section_clock_desc">Cara waktu dan cuaca ditampilkan</string>
 </resources>

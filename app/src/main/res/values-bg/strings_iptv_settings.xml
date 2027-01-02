@@ -1024,4 +1024,6 @@
     <string name="phone_bar_expanded_about">"Плава, винаги с имена"</string>
     <string name="phone_bar_compact_about">"Плава, само икони"</string>
     <string name="phone_bar_classic_about">"По цялата ширина, само икони"</string>
+    <string name="iptv_settings_play_bar_background">"Фон на лентата за възпроизвеждане"</string>
+    <string name="iptv_settings_how_dark_the_play_bar_is_standard_or">"Колко тъмна е лентата за възпроизвеждане. Стандартно или Тъмно прави текста по-лесен за четене върху ярки, натоварени картини."</string>
 </resources>

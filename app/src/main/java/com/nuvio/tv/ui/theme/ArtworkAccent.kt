@@ -2,7 +2,6 @@
 package com.nuvio.tv.ui.theme
 
 import android.content.Context
-import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -19,11 +18,20 @@ import coil3.request.allowHardware
 import coil3.toBitmap
 import com.nuvio.tv.core.performance.PerformanceMode
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
@@ -31,13 +39,15 @@ import kotlin.math.atan2
 import kotlin.math.hypot
 
 /**
- * The picture that is highlighted, for a theme whose shared parts take their colours from it (docs/THEMES.md, "Colours from
- * the picture"). Nothing happens while the highlight moves: the colours change once it has rested, and only when the new
- * ones are clearly others.
+ * One colour for each page, from the pictures it opens with, for a theme whose shared parts take their colours from it
+ * (docs/THEMES.md, "Colours from the page"). It is picked once, when the page has come to rest, and stays until another page
+ * opens, however the highlight moves.
  */
 object ArtworkAccent {
-    /** How long the highlight rests on a picture before its colours are taken. */
-    const val REST_MS = 900L
+    /** How long a page's pictures have to stand still before its colour is taken. */
+    const val REST_MS = 600L
+    /** How long the last page's colour stays on a page that has no pictures yet. */
+    private const val WAIT_MS = 5_000L
     /** Hues closer than this look the same: not worth a change. */
     private const val SAME_HUE = 25f
     private const val HUES = 24
@@ -45,65 +55,91 @@ object ArtworkAccent {
     private const val GREY = 0.045f
     private const val COLOURED_PART = 0.08f
     private const val SIZE_PX = 48
+    /** Looked at in each picture, about. */
+    private const val DOTS = 800
+    /** Pictures looked at on a page, at most, and pages whose colour is remembered. */
+    const val MOST_PICTURES = 9
+    private const val MOST_KNOWN = 12
 
-    private val picture = MutableStateFlow<Pair<Any, String>?>(null)
+    /** [picked]: its colour is taken, and no other picture changes it. */
+    private data class Page(val key: Any, val pictures: List<String>, val picked: Boolean = false)
 
-    /** The highlighted picture on [page] is [url]. It stays while the highlight is on something without one, such as a menu. */
-    fun show(page: Any, url: String?) {
-        if (!url.isNullOrBlank()) picture.value = page to url
+    private val page = MutableStateFlow<Page?>(null)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private lateinit var app: Context
+
+    /** So that coming back to a page shows its colour at once. Only [color] uses it. */
+    private val known = object : LinkedHashMap<List<String>, Color?>() {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<List<String>, Color?>) = size > MOST_KNOWN
     }
 
-    /** [page] is gone. Leaves the picture of a page opened since alone. */
-    fun leave(page: Any) {
-        picture.update { if (it?.first == page) null else it }
+    /** The page's colour; null: the accent is right. Nothing is looked at while no theme asks for it. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val color: StateFlow<Color?> by lazy {
+        flow {
+            var shown: Color? = null
+            emitAll(combine(page, PerformanceMode.active) { now, light -> now.takeUnless { light } }.transformLatest { now ->
+                val next = when {
+                    now == null -> { delay(REST_MS); null }
+                    now.pictures.isEmpty() -> { delay(WAIT_MS); null }
+                    now.pictures in known -> known[now.pictures]
+                    else -> {
+                        delay(REST_MS)
+                        val pixels = now.pictures.mapNotNull { pixelsOf(it) }
+                        pick(pixels).also { if (pixels.isNotEmpty()) known[now.pictures] = it }
+                    }
+                }
+                if (next == null || shown?.let { sameHue(it, next) } != true) shown = next
+                emit(shown)
+                // When none could be loaded, the page's next pictures may.
+                if (now != null && now.pictures in known) page.compareAndSet(now, now.copy(picked = true))
+            })
+        }.stateIn(scope, SharingStarted.WhileSubscribed(replayExpirationMillis = 0), null)
     }
 
-    /** [own] redrawn in the highlighted picture's colours, or null while the theme's own are right. */
+    /** [key] is the page on screen, and [pictures] what there is most of on it; none yet: it keeps the last page's colour for now. */
+    fun show(key: Any, pictures: List<String>) = page.update {
+        if (it?.key == key && (it.picked || pictures.isEmpty())) it else Page(key, pictures.take(MOST_PICTURES))
+    }
+
+    /** The page [key] is gone. Leaves a page opened since alone. */
+    fun leave(key: Any) = page.update { if (it?.key == key) null else it }
+
+    /** [own] redrawn in the page's colour, or null while the theme's own are right. */
     @Composable
     internal fun skinFor(own: NuvioSkin, base: ThemeColorPalette, redraw: (ThemeColorPalette) -> NuvioSkin): State<NuvioSkin?> {
-        val context = LocalContext.current.applicationContext ?: LocalContext.current
+        val context = LocalContext.current.let { it.applicationContext ?: it }
         return produceState<NuvioSkin?>(null, own, base) {
             value = null
             if (!own.followsArtwork) return@produceState
-            var shown: Color? = null
-            combine(picture, PerformanceMode.active) { shownNow, light -> shownNow?.second.takeUnless { light } }.collectLatest { url ->
-                delay(REST_MS)
-                val next = url?.let { colorOf(context, it) }
-                if (next == shown || next != null && shown?.let { sameHue(it, next) } == true) return@collectLatest
-                value = next?.let { withContext(Dispatchers.Default) { redraw(base.copy(secondary = it, focusRing = it, focusRingGradient = listOf(it))) } }
-                shown = next
+            app = context
+            color.collectLatest { now ->
+                value = now?.let { withContext(Dispatchers.Default) { redraw(base.copy(secondary = it, focusRing = it, focusRingGradient = listOf(it))) } }
             }
         }
     }
 
-    private suspend fun colorOf(context: Context, url: String): Color? = withContext(Dispatchers.Default) {
-        try {
-            val request = ImageRequest.Builder(context).data(url).size(SIZE_PX).allowHardware(false).build()
-            (context.imageLoader.execute(request) as? SuccessResult)?.image?.toBitmap()?.let(::pick)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (_: Exception) {
-            null
+    private suspend fun pixelsOf(url: String): IntArray? = try {
+        val request = ImageRequest.Builder(app).data(url).size(SIZE_PX).allowHardware(false).build()
+        (app.imageLoader.execute(request) as? SuccessResult)?.image?.toBitmap()?.let { bitmap ->
+            IntArray(bitmap.width * bitmap.height).also { bitmap.getPixels(it, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height) }
         }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        null
     }
 
     internal fun sameHue(a: Color, b: Color): Boolean = abs(a.seenHue() - b.seenHue()).let { minOf(it, 360f - it) } < SAME_HUE
 
-    private fun pick(bitmap: Bitmap): Color? {
-        val pixels = IntArray(bitmap.width * bitmap.height)
-        bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
-        return pick(pixels)
-    }
-
-    /** The colour there is most of in a picture's [pixels], the strong ones counting for more; null for one that is nearly all grey. */
-    internal fun pick(pixels: IntArray): Color? {
-        val step = (pixels.size / 1500).coerceAtLeast(1)
+    /** The colour there is most of in these [pictures] together, the strong ones counting for more; null for ones that are nearly all grey. */
+    internal fun pick(pictures: List<IntArray>): Color? {
         val weight = FloatArray(HUES)
         val a = FloatArray(HUES)
         val b = FloatArray(HUES)
         var seen = 0
         var coloured = 0
-        for (i in pixels.indices step step) {
+        for (pixels in pictures) for (i in pixels.indices step (pixels.size / DOTS).coerceAtLeast(1)) {
             seen++
             val lab = Color(pixels[i]).convert(ColorSpaces.Oklab)
             val chroma = hypot(lab.green, lab.blue)
@@ -125,10 +161,13 @@ object ArtworkAccent {
     }
 }
 
-/** While this is on screen, the picture at [url] is the highlighted one ([ArtworkAccent]); null: this has none to show. */
+/**
+ * While this is on screen, it is the page the theme takes its colour from ([ArtworkAccent]), by its [pictures]: what there is
+ * most of when it opens. Another [page] is a page of its own, for a screen that shows several.
+ */
 @Composable
-fun FollowArtwork(url: String?) {
-    val page = remember { Any() }
-    LaunchedEffect(url) { ArtworkAccent.show(page, url) }
-    DisposableEffect(page) { onDispose { ArtworkAccent.leave(page) } }
+fun FollowArtwork(pictures: List<String>, page: Any? = null) {
+    val key = remember(page) { Any() }
+    LaunchedEffect(key, pictures) { ArtworkAccent.show(key, pictures) }
+    DisposableEffect(key) { onDispose { ArtworkAccent.leave(key) } }
 }

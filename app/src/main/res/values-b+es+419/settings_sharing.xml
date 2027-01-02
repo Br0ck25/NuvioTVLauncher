@@ -596,4 +596,5 @@
         <item quantity="other">"%d ajustes"</item>
     </plurals>
     <string name="sharing_f_live_side_menu_nutube_line">Línea encima de nuTube</string>
+    <string name="sharing_f_live_panel_background">"Fondo del panel"</string>
 </resources>

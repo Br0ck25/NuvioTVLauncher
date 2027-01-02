@@ -707,4 +707,5 @@
     <string name="sharing_f_live_search_start_ondemand">从点播搜索的标签页</string>
     <string name="sharing_f_live_search_everything_catalog">“全部”包含电影和剧集</string>
     <string name="sharing_f_live_side_menu_nutube_line">nuTube 上方的分隔线</string>
+    <string name="sharing_f_live_panel_background">面板背景</string>
 </resources>

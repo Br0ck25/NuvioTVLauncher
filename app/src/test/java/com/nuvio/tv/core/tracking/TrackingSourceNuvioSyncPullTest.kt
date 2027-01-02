@@ -141,6 +141,9 @@ class TrackingSourceNuvioSyncPullTest {
         watchProgressPreferences = mockk(relaxed = true),
         profileManager = profileManagerMock(),
         startupSyncPreferences = StartupSyncPreferences(inMemoryStoreFactory()),
-        cwEnrichmentCache = mockk(relaxed = true)
+        cwEnrichmentCache = mockk(relaxed = true),
+        layoutPreferences = mockk(relaxed = true) {
+            every { addonAutoRefreshHours } returns flowOf(0)
+        }
     )
 }

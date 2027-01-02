@@ -22,6 +22,8 @@ class CamerasTest {
     fun picksTheSmallStreamWhereTheLinkShowsIt() {
         assertEquals("rtsp://h/cam/realmonitor?channel=1&subtype=1", lightLink("rtsp://h/cam/realmonitor?channel=1&subtype=0"))
         assertEquals("rtsp://h/Streaming/Channels/102", lightLink("rtsp://h/Streaming/Channels/101"))
+        assertEquals("rtsp://h/Preview_03_sub", lightLink("rtsp://h/Preview_03_main"))
+        assertEquals("rtsp://h/h264Preview_01_sub", lightLink("rtsp://h/h265Preview_01_main"))
         assertEquals("rtsp://h/live", lightLink("rtsp://h/live"))
     }
 

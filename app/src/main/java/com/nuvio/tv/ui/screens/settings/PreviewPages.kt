@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.screens.home.LauncherClockVisibility
+import com.nuvio.tv.ui.screens.home.rememberHiddenClockSpots
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -290,8 +292,9 @@ internal fun IconPreview(icon: AppIconSettingsState, phone: Boolean, modifier: M
 /** Themes & Look > Screensaver: what shows when nothing is playing, at the pace and from the place picked. */
 @Composable
 internal fun ScreensaverPreview(settings: AmbientModeSettings, phone: Boolean, modifier: Modifier) {
+    val info = LauncherClockVisibility.AMBIENT - rememberHiddenClockSpots()
     val change = rememberLastChange(
-        "on" to settings.enabled, "music" to settings.showDuringMusic, "after" to settings.timeoutMinutes, "sleep" to settings.allowTvSleep,
+        "info" to info, "on" to settings.enabled, "music" to settings.showDuringMusic, "after" to settings.timeoutMinutes, "sleep" to settings.allowTvSleep,
         "pace" to settings.slideHoldSeconds, "photos" to settings.usePhotos, "from" to settings.artworkFrom, "rows" to settings.catalogKeys, "album" to settings.photoAlbumId
     )
     var slide by remember { mutableIntStateOf(0) }
@@ -326,6 +329,10 @@ internal fun ScreensaverPreview(settings: AmbientModeSettings, phone: Boolean, m
             }
         }
         if (change.key == "sleep" && settings.allowTvSleep) return@PreviewWindow
+        if (!phone) Row(Modifier.align(Alignment.TopEnd).then(corner).pointsTo(change, "info"), Arrangement.spacedBy(NuvioTheme.spacing.lg), Alignment.CenterVertically) {
+            if (LauncherClockVisibility.Spot.AMBIENT_WEATHER in info) Weather()
+            if (LauncherClockVisibility.Spot.AMBIENT_CLOCK in info) PreviewText(previewTime(), type.headlineLarge, color = white)
+        }
         Column(Modifier.align(Alignment.BottomStart).then(corner), Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             when {
                 change.key == "music" -> Song(change)

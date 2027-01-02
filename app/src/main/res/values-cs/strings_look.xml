@@ -8,15 +8,16 @@
     <string name="look_title_pages">Stránky titulů</string>
     <string name="look_live">Živá TV a sport</string>
     <string name="look_player">Přehrávač a titulky</string>
-    <string name="look_text">Text a velikost</string>
+    <string name="look_text">Velikost rozhraní a písmo</string>
     <string name="look_modern">Moderní</string>
     <string name="look_hide_until_opened">Skrýt postranní panel</string>
     <string name="look_hide_until_opened_sub">Otevřete ho stisknutím Vlevo</string>
+    <string name="look_hide_pill">Skrýt plovoucí pilulku</string>
+    <string name="look_hide_pill_sub">Postranní panel otevřete stisknutím Vlevo</string>
     <string name="look_divider_lines">Dělicí čáry</string>
     <string name="look_divider_lines_sub">Tenké čáry mezi skupinami stránek</string>
     <string name="look_reset">Obnovit: %1$s</string>
     <string name="look_reset_sub">Vrátí tato nastavení do původního stavu</string>
-    <string name="look_darkness_sub">Jak tmavý je programový průvodce a lišta přehrávání</string>
     <string name="look_phone_tablet">Telefon a tablet</string>
     <string name="look_same_as_tv">Stejné jako na TV</string>
     <string name="look_same_as_tv_sub">Vypněte, aby telefony a tablety měly vlastní motiv</string>
@@ -28,4 +29,6 @@
     <string name="look_about_classic">Plné tmavé panely</string>
     <string name="look_about_glass">Průhledné panely s jemným rozostřením</string>
     <string name="look_about_material">Jemné pastelové barvy a oblejší tvary</string>
+    <string name="launcher_settings_section_clock">Hodiny a počasí</string>
+    <string name="launcher_settings_section_clock_desc">Jak se zobrazuje čas a počasí</string>
 </resources>

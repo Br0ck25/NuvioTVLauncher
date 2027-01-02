@@ -117,12 +117,12 @@ class DiscoverEngine @Inject constructor(
     private fun file(profileId: Int) = File(context.filesDir, "discover/pool_$profileId.json")
 
     /** Reads the active profile's saved picks without the rebuild check, so Home's first load can show them. */
-    suspend fun loadSaved() = withContext(Dispatchers.IO) { if (store.on.first()) showSaved(null, currentOnly = true) }
+    suspend fun loadSaved() = withContext(Dispatchers.IO) { if (store.picking.first()) showSaved(null, currentOnly = true) }
 
     /** Swaps in each picked profile's saved picks at once, ahead of the first rebuild check. */
     suspend fun followSaved() {
         profileManager.activeProfileId.collect { profileId ->
-            withContext(Dispatchers.IO) { if (store.on.first()) showSaved(profileId, currentOnly = true) else forget(null) }
+            withContext(Dispatchers.IO) { if (store.picking.first()) showSaved(profileId, currentOnly = true) else forget(null) }
         }
     }
 
@@ -146,10 +146,10 @@ class DiscoverEngine @Inject constructor(
     /** Shows the active profile's picks on every switch and keeps them no older than a day while the app stays open. */
     suspend fun followProfiles(checkEveryMs: Long = CHECK_EVERY_MS) {
         profileManager.activeProfileId.collectLatest { profileId ->
-            refreshLock.withLock { withContext(Dispatchers.IO) { if (store.on.first()) showSaved(profileId) } }
+            refreshLock.withLock { withContext(Dispatchers.IO) { if (store.picking.first()) showSaved(profileId) } }
             coroutineScope {
                 // Switched off: lets go of the picks. Switched on again: catches up at once.
-                launch { store.on.drop(1).collectLatest { on -> if (on) refreshInBackground() else forget(null) } }
+                launch { store.picking.drop(1).collectLatest { on -> if (on) refreshInBackground() else forget(null) } }
                 launch {
                     store.profile.map { profile -> profile.ratings.values.sumOf { it.ratedAt } }.distinctUntilChanged().drop(1).collectLatest {
                         delay(RATING_SETTLE_MS)
@@ -162,7 +162,7 @@ class DiscoverEngine @Inject constructor(
                 }
                 while (true) {
                     refreshInBackground()
-                    if (store.on.first()) {
+                    if (store.picking.first()) {
                         com.nuvio.tv.core.runtime.BackgroundJobs.run("Discover moods", com.nuvio.tv.core.runtime.JobNeed.LATER) { moodCheck.get().runIfDue() }
                         com.nuvio.tv.core.runtime.BackgroundJobs.run("Discover tags", com.nuvio.tv.core.runtime.JobNeed.LATER) { aiTags.get().runIfDue() }
                     }
@@ -173,7 +173,7 @@ class DiscoverEngine @Inject constructor(
     }
 
     private suspend fun refreshInBackground() = com.nuvio.tv.core.runtime.BackgroundJobs.run("Discover picks", com.nuvio.tv.core.runtime.JobNeed.SOON) {
-        if (store.on.first()) refreshIfDue()
+        if (store.picking.first()) refreshIfDue()
     }
 
     /** Drops what is held for a removed profile, or for every profile when [profileId] is null. */

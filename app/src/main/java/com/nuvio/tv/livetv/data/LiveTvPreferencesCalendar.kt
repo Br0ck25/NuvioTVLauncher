@@ -232,6 +232,7 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     p[Keys.clockOpacity] = s.clockOpacity
     p[Keys.clockBackground] = s.clockBackground
     p[Keys.guideInfoBackground] = s.guideInfoBackground
+    p[Keys.panelBackground] = s.panelBackground
     p[Keys.guideBackdrop] = s.guideBackdrop
     p[Keys.recentInPanel] = s.recentInPanel
     p[Keys.panelRow] = s.panelRow

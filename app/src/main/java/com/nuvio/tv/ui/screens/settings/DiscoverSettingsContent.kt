@@ -71,6 +71,8 @@ internal fun DiscoverSettingsContent(
     val trackerSignedIn by viewModel.trackerSignedIn.collectAsStateWithLifecycle()
     val settings = profile.settings
     val on = com.nuvio.tv.ui.screens.discover.rememberDiscoverOn()
+    // The rows on Home stay when only the page is off, and so do their settings.
+    val rows = com.nuvio.tv.ui.screens.discover.rememberDiscoverPersonalized()
     var showThumbs by rememberSaveable { mutableStateOf(false) }
     var showLeaveOut by remember { mutableStateOf(false) }
     var showLeaveOutLanguages by remember { mutableStateOf(false) }
@@ -146,7 +148,7 @@ internal fun DiscoverSettingsContent(
         item(key = "header") {
             SettingsDetailHeader(
                 title = stringResource(R.string.nav_discover),
-                subtitle = if (on) stringResource(R.string.discover_settings_subtitle) else com.nuvio.tv.mobile.menuSettingsPath(R.string.discover_settings_off_note)
+                subtitle = if (rows) stringResource(R.string.discover_settings_subtitle) else com.nuvio.tv.mobile.menuSettingsPath(R.string.discover_settings_off_note)
             )
         }
         if (!ready) {
@@ -183,13 +185,14 @@ internal fun DiscoverSettingsContent(
                 )
             }
         }
-        if (on) item(key = "home") {
+        if (rows) item(key = "home") {
             SettingsGroupCard(title = stringResource(R.string.discover_settings_on_home)) {
                 SettingsToggleRow(
                     title = stringResource(R.string.discover_row_picked),
                     subtitle = stringResource(R.string.discover_row_picked_sub),
                     checked = settings.pickedRow,
-                    onToggle = { viewModel.updateSettings { it.copy(pickedRow = !it.pickedRow) } }
+                    onToggle = { viewModel.updateSettings { it.copy(pickedRow = !it.pickedRow) } },
+                    modifier = if (!on && initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
                 )
                 SettingsToggleRow(
                     title = stringResource(R.string.discover_row_genre),
@@ -223,7 +226,7 @@ internal fun DiscoverSettingsContent(
                 )
             }
         }
-        if (on) item(key = "tune") {
+        if (rows) item(key = "tune") {
             SettingsGroupCard(title = stringResource(R.string.discover_settings_tune)) {
                 SettingsActionRow(
                     title = stringResource(R.string.discover_leave_out),
@@ -260,7 +263,7 @@ internal fun DiscoverSettingsContent(
                     subtitle = stringResource(R.string.discover_ratings_enabled_sub),
                     checked = settings.ratingsEnabled,
                     onToggle = { viewModel.updateSettings { it.copy(ratingsEnabled = !it.ratingsEnabled) } },
-                    modifier = if (!on && initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
+                    modifier = if (!rows && initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
                 )
                 if (settings.ratingsEnabled) {
                     if (on) SettingsToggleRow(

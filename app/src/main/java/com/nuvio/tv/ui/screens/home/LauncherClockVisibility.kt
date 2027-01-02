@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Which of the launcher's clocks, weather readings and the notifications button show (Settings → Launcher → Quick Settings Bar): Home's top bar and
+ * Which of the launcher's clocks, weather readings and the notifications button show (Themes & Look → Quick Settings and Screensaver): Home's top bar and
  * Ambient Mode, each with its own clock and weather switch. What was changed from the stock look is stored in the same
  * file as [LauncherClockFormat] so Settings Sync carries it to the other TVs. The top bar's keys ("info_bar_hide_…")
  * were new in 1.2.6, with its new stock look; the older "hide_…" ones are carried over ([InfoBarCarryOver]).
@@ -39,6 +39,9 @@ internal object LauncherClockVisibility {
         /** The profile's own button in Home's top bar, while it is apart from the settings button. */
         HOME_PROFILE("info_bar_hide_profile")
     }
+
+    /** What the screensaver shows. */
+    val AMBIENT = setOf(Spot.AMBIENT_CLOCK, Spot.AMBIENT_WEATHER)
 
     private const val PREFS = "launcher_clock"
     private val _hidden = MutableStateFlow<Set<Spot>?>(null)

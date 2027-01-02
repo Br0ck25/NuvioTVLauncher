@@ -83,6 +83,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val disabledHomeCatalogKeysKey = stringPreferencesKey("disabled_home_catalog_keys")
     private val customCatalogTitlesKey = stringPreferencesKey("custom_catalog_titles")
     private val sidebarCollapsedKey = booleanPreferencesKey("sidebar_collapsed_by_default")
+    private val pillHiddenKey = booleanPreferencesKey("sidebar_pill_hidden")
     private val modernSidebarEnabledKey = booleanPreferencesKey("modern_sidebar_enabled")
     private val legacyModernSidebarEnabledKey = booleanPreferencesKey("glass_sidepanel_enabled")
     private val modernSidebarBlurEnabledKey = booleanPreferencesKey("modern_sidebar_blur_enabled")
@@ -149,6 +150,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val smoothBringIntoViewEnabledKey = booleanPreferencesKey("smooth_bring_into_view_enabled")
     private val fastHorizontalNavigationEnabledKey = booleanPreferencesKey("fast_horizontal_navigation_enabled")
     private val followAddonsOrderKey = booleanPreferencesKey("follow_addons_order")
+    private val addonAutoRefreshHoursKey = intPreferencesKey("addon_auto_refresh_hours")
     private val composeHighlighterEnabledKey = booleanPreferencesKey("compose_highlighter_enabled")
 
     private val customPosterUrlPatternKey = stringPreferencesKey("custom_poster_url_pattern")
@@ -264,12 +266,24 @@ class LayoutPreferenceDataStore @Inject constructor(
         factory.get(owner, FEATURE).data.map { prefs -> parseCustomTitles(prefs.getStringOrMigrateSet(customCatalogTitlesKey)) }
     }
 
+    /** Hide Sidebar: Classic's menu is away until it is opened. */
     val sidebarCollapsedByDefault: Flow<Boolean> = profileFlow { prefs ->
         prefs[sidebarCollapsedKey] ?: false
     }
 
+    /** Hide Pill: closed, the modern menu leaves nothing on the page. */
+    val pillHidden: Flow<Boolean> = profileFlow { it.pillHidden() }
+
+    /** One setting with Hide Sidebar once: unset, it is as that one. */
+    private fun Preferences.pillHidden() = this[pillHiddenKey] ?: this[sidebarCollapsedKey] ?: false
+
+    /** Nothing of the menu in use shows until it is opened. */
+    val closedMenuHidden: Flow<Boolean> = profileFlow { prefs -> if (prefs.modernSidebar()) prefs.pillHidden() else prefs[sidebarCollapsedKey] ?: false }
+
+    private fun Preferences.modernSidebar() = this[modernSidebarEnabledKey] ?: this[legacyModernSidebarEnabledKey] ?: true
+
     val modernSidebarEnabled: Flow<Boolean> = profileFlow { prefs ->
-        prefs[modernSidebarEnabledKey] ?: prefs[legacyModernSidebarEnabledKey] ?: true
+        prefs.modernSidebar()
     }
 
     val modernSidebarBlurEnabled: Flow<Boolean> = profileFlow { prefs ->
@@ -566,6 +580,17 @@ class LayoutPreferenceDataStore @Inject constructor(
         }
     }
 
+    /** How often add-ons are refreshed on their own, in hours; 0 is off. */
+    val addonAutoRefreshHours: Flow<Int> = profileFlow { prefs ->
+        prefs[addonAutoRefreshHoursKey] ?: 0
+    }
+
+    suspend fun setAddonAutoRefreshHours(hours: Int) {
+        store().edit { prefs ->
+            prefs[addonAutoRefreshHoursKey] = hours
+        }
+    }
+
     suspend fun setFollowAddonsOrder(enabled: Boolean) {
         store().edit { prefs ->
             prefs[followAddonsOrderKey] = enabled
@@ -657,7 +682,14 @@ class LayoutPreferenceDataStore @Inject constructor(
 
     suspend fun setSidebarCollapsedByDefault(collapsed: Boolean) {
         store().edit { prefs ->
+            prefs[pillHiddenKey] = prefs.pillHidden() // Apart from now on
             prefs[sidebarCollapsedKey] = collapsed
+        }
+    }
+
+    suspend fun setPillHidden(hidden: Boolean) {
+        store().edit { prefs ->
+            prefs[pillHiddenKey] = hidden
         }
     }
 

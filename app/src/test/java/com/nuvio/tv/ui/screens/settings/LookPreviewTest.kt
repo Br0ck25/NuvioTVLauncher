@@ -1,5 +1,17 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.test.core.app.ApplicationProvider
+import com.nuvio.tv.ui.screens.home.HomeProfile
+import com.nuvio.tv.ui.screens.home.LocalHomeProfile
+import com.nuvio.tv.ui.screens.home.LauncherClockVisibility
+import com.nuvio.tv.ui.screens.home.HomeTopBarOrder
+import com.nuvio.tv.ui.screens.home.HomeTopBarItem
+import com.nuvio.tv.ui.testing.assertNothingCutOff
+import com.nuvio.tv.R
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.Icons
+import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.test.performClick
 import androidx.compose.foundation.layout.Arrangement
 import com.nuvio.tv.mobile.MobileAppBar
@@ -240,7 +252,7 @@ class LookPreviewTest {
     @Test @Config(qualifiers = Screens.PHONE) fun `title pages on a phone`() = eachChanges("titles", true, layout to StreamBadgeSettings(), titles) { (l, b), m -> TitlePreview(l, StreamBadgeSettingsUiState(b), true, m) }
 
     private val guide = mapOf<String, (LiveTvSettings) -> LiveTvSettings>(
-        "onyx" to { it.copy(guideBackdrop = "onyx") }, "emerald" to { it.copy(guideBackdrop = "emerald") }, "dark" to { it.copy(guideInfoBackground = "solid") },
+        "onyx" to { it.copy(guideBackdrop = "onyx") }, "emerald" to { it.copy(guideBackdrop = "emerald") }, "dark" to { it.copy(guideInfoBackground = "solid") }, "play" to { it.copy(panelBackground = "solid") },
         "compact" to { it.copy(modernSize = "compact") }, "xlarge" to { it.copy(modernSize = "xlarge") }, "panel" to { it.copy(modernFullBar = "panel") },
         "video" to { it.copy(showPreview = !it.showPreview) }, "posters" to { it.copy(showPosters = !it.showPosters) }, "playing" to { it.copy(markPlayingChannel = !it.markPlayingChannel) },
         "times" to { it.copy(showProgramTimes = !it.showProgramTimes) }, "episodes" to { it.copy(showEpisodeNumbers = !it.showEpisodeNumbers) }, "now" to { it.copy(showNowLine = !it.showNowLine) },
@@ -292,9 +304,14 @@ class LookPreviewTest {
         "zen" to { it.copy(settingsUiStyle = SettingsUiStyle.ZEN) }, "horizon" to { it.copy(settingsUiStyle = SettingsUiStyle.HORIZON) }
     )) { s, m -> SettingsPreview(s, false, m) }
 
+    /** Closed, the modern sidebar is a pill; Hide Pill shows it going. */
+    @Test fun `the modern sidebar's pill`() = eachChanges("pill", false, Triple(layout.copy(modernSidebarEnabled = true), ThemeSettingsUiState(), LiveTvSettings()), mapOf(
+        "hide" to { it.copy(first = it.first.copy(pillHidden = !it.first.pillHidden)) }
+    )) { (l, t, s), m -> SidebarPreview("Glass", l, t, s, m) }
+
     /** With the sidebar hidden, a change to anything else about it brings it back to show that. */
     @Test fun `a hidden sidebar comes back for its other settings`() = eachChanges(
-        "hidden sidebar", false, Triple(layout.copy(sidebarCollapsedByDefault = true), ThemeSettingsUiState(), LiveTvSettings()), sidebar - "hide"
+        "hidden sidebar", false, Triple(layout.copy(sidebarCollapsedByDefault = true, pillHidden = true), ThemeSettingsUiState(), LiveTvSettings()), sidebar - "hide"
     ) { (l, t, s), m -> SidebarPreview("Classic", l, t, s, m) }
 
     @Test fun `the apps are the person's own`() {
@@ -303,6 +320,16 @@ class LookPreviewTest {
         settle(1_000)
         compose.picture("preview tv apps")
         compose.onNodeWithText("Netflix", useUnmergedTree = true).assertExists()
+    }
+
+    @Test fun `the clock and weather in Launcher`() {
+        asTelevision()
+        compose.setContent { NuvioTheme { Column(Modifier.width(620.dp).padding(24.dp)) {
+            SettingsCollapsibleSection(stringResource(R.string.launcher_settings_section_clock), stringResource(R.string.launcher_settings_section_clock_desc), true, {}, icon = Icons.Default.Schedule) { LauncherClockWeatherSettings() }
+        } } }
+        settle(500)
+        compose.picture("clock and weather")
+        compose.assertNothingCutOff { settle(300) }
     }
 
     /** Right turns a switch on and Left off, on a page where they lead nowhere else. */
@@ -352,6 +379,44 @@ class LookPreviewTest {
     @Test fun `quick settings on a TV`() = eachChanges("quick settings", false, ThemeSettingsUiState(), mapOf(
         "theme" to { it.copy(ownSkins = mapOf(SkinPiece.QUICK_SETTINGS to AppSkin.MATERIAL)) }
     )) { s, m -> QuickSettingsPreview(s, m) }
+
+    /** While the info bar is arranged its picture stands still, and then it is the person's own, with the profile as the settings button or beside it. */
+    @Test fun `the info bar on a TV`() {
+        asTelevision()
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        fun order(vararg first: HomeTopBarItem) { HomeTopBarOrder.set(context, first.toList() + (HomeTopBarItem.entries - first.toSet())) }
+        fun apart(on: Boolean) = LauncherClockVisibility.setShown(context, LauncherClockVisibility.Spot.PROFILE_AS_SETTINGS, !on)
+        var arranging by mutableStateOf(false)
+        compose.mainClock.autoAdvance = false
+        compose.setContent { NuvioTheme { CompositionLocalProvider(LocalHomeProfile provides HomeProfile("Christopher", "#1E88E5", null) {}) {
+            Box(Modifier.width(430.dp)) { QuickSettingsPreview(ThemeSettingsUiState(), Modifier.fillMaxWidth(), arranging) }
+        } } }
+        settle(1_500)
+        arranging = true
+        settle(4_000)
+        compose.picture("preview tv info bar arranging")
+        val still = pixels()
+        LauncherClockVisibility.setShown(context, LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON, true)
+        order(HomeTopBarItem.SETTINGS, HomeTopBarItem.NOW_PLAYING)
+        apart(true)
+        settle(1_000)
+        assertTrue("the preview moved behind the window", still.contentEquals(pixels()))
+        val seen = listOf("together" to false, "apart" to true).map { (name, apart) ->
+            arranging = true
+            settle(500)
+            apart(apart)
+            arranging = false
+            settle(200)
+            compose.picture("preview tv info bar $name")
+            settle(3_500)
+            pixels()
+        }
+        assertFalse(still.contentEquals(seen[0]))
+        assertFalse(seen[0].contentEquals(seen[1]))
+        apart(false)
+        LauncherClockVisibility.setShown(context, LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON, false)
+        HomeTopBarOrder.set(context, HomeTopBarItem.entries.toList())
+    }
 
     /** The value of a row that steps through its choices stays where it is, however long the next one's name. */
     @Test @Config(qualifiers = Screens.PHONE) fun `a value on a phone stays in its place`() {

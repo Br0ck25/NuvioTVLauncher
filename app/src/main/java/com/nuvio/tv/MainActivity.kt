@@ -603,7 +603,7 @@ open class MainActivity : ComponentActivity() {
                 }
                 val layoutAndFeaturesFlow = combine(
                     layoutPreferenceDataStore.hasChosenLayout,
-                    layoutPreferenceDataStore.sidebarCollapsedByDefault,
+                    layoutPreferenceDataStore.closedMenuHidden,
                     layoutPreferenceDataStore.modernSidebarEnabled,
                     combine(
                         layoutPreferenceDataStore.modernSidebarBlurEnabled.unlessPerformanceMode(PerformanceMode.Effect.MENU_BLUR),

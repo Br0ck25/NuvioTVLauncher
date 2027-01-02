@@ -149,8 +149,10 @@ internal fun LegacySidebarScaffold(
     val pill = NuvioTheme.sidebarSkin.sideMenuPill
     // Against the edge, the closed menu is only as wide as its entries and an even margin, so the icons stand in its middle.
     val itemInset = if (pill) SIDE_PILL_INSET else SIDE_BAR_INSET
-    val openDrawerWidth = if (pill) sidebarTokens.legacyExpandedWidth + SIDE_PILL_MARGIN else sidebarTokens.itemWidth + itemInset * 2
-    val openDrawerItemWidth = if (pill) openDrawerWidth - SIDE_PILL_MARGIN - itemInset * 2 else sidebarTokens.itemWidth
+    // As wide as the longest name needs, up to the theme's width
+    val openDrawerItemWidth = (LABEL_START + longestMenuLabel(drawerItems.map { it.label }) + LABEL_END + NuvioTheme.spacing.xxs)
+        .coerceAtMost(if (pill) sidebarTokens.legacyExpandedWidth - itemInset * 2 else sidebarTokens.itemWidth)
+    val openDrawerWidth = openDrawerItemWidth + itemInset * 2 + if (pill) SIDE_PILL_MARGIN else NuvioTheme.spacing.none
 
     val focusManager = LocalFocusManager.current
     val isRtl = isRtlLayout()
@@ -528,6 +530,10 @@ internal fun LegacySidebarScaffold(
     }
 }
 
+/** The room in an entry of the open menu before its name, where the icon is, and after it. */
+private val LABEL_START = 54.dp
+private val LABEL_END = 14.dp
+
 /** The gap around the long pill, so it floats clear of the screen's edges. */
 private val SIDE_PILL_MARGIN = 16.dp
 
@@ -705,11 +711,11 @@ private fun LegacySidebarButton(
                 text = label,
                 color = contentColor,
                 textAlign = TextAlign.Start,
-                key = label + if (trailingIcon != null) "|arrow" else "",
+                key = label + if (trailingIcon != null) ARROW else "",
                 sharesSize = launcherItem?.appPackage == null, // App names don't shrink the menu
                 modifier = Modifier
                     .align(Alignment.CenterStart)
-                    .padding(start = 54.dp, end = if (trailingIcon != null) 44.dp else 14.dp)
+                    .padding(start = LABEL_START, end = if (trailingIcon != null) 44.dp else LABEL_END)
             )
             // The arrow on an entry that opens its own list.
             if (trailingIcon != null) {

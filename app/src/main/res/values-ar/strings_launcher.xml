@@ -487,6 +487,10 @@
     <string name="home_assistant_no_answer">لم يستجب Home Assistant. تحقق من العنوان ومن أن الجهاز على الشبكة نفسها.</string>
     <string name="home_assistant_no_cameras">لا توجد كاميرات في Home Assistant بعد.</string>
     <string name="cameras_done">تم</string>
+    <string name="camera_enter_address">إدخال عنوان</string>
+    <string name="camera_enter_address_sub">عنوان الكاميرا، أو عنوان المركز أو المسجّل المتصلة به، مع الاسم وكلمة المرور المحددين في تطبيقه.</string>
+    <string name="camera_no_answer">لم تُجب أي كاميرا على هذا العنوان. تحقق منه ومن تفعيل ONVIF أو HTTPS في تطبيق الكاميرا أو المركز.</string>
+    <string name="camera_choose">اختيار الكاميرات</string>
     <string name="camera_phone_title">إضافة كاميرات من هاتفك</string>
     <string name="camera_phone_sub">امسح هذا بهاتف على شبكة Wi-Fi نفسها.</string>
     <string name="camera_phone_link_heading">رابط الكاميرا</string>

@@ -43,28 +43,24 @@ import com.nuvio.tv.ui.util.textBoxKeys
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.launch
 
-/** Settings → Launcher → Quick Settings Bar: Home's top bar ([TopBarEditor]), what shows in Ambient Mode, 12/24-hour, °C/°F and where the weather is for. */
+/** Themes & Look → Quick Settings: Home's top bar ([TopBarEditor]) and the panel's hidden tiles. */
 @Composable
-internal fun LauncherClockWeatherSettings() {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val clockMode by LauncherClockFormat.mode.collectAsState()
-    var units by remember { mutableStateOf(HomeWeather.units(context)) }
-    var city by remember { mutableStateOf(HomeWeather.city(context)) }
-    var typingCity by remember { mutableStateOf(false) }
-    var typed by remember { mutableStateOf("") }
-    var notFound by remember { mutableStateOf(false) }
-
-    val hidden = rememberHiddenClockSpots()
-    var ordering by remember { mutableStateOf(false) }
+internal fun QuickSettingsRows(arranging: Boolean, onArrange: (Boolean) -> Unit) {
     PageRow(
         label = stringResource(R.string.launcher_settings_top_bar_order),
         icon = Icons.Default.SwapHoriz,
         description = stringResource(R.string.launcher_settings_top_bar_order_desc),
-        onClick = { ordering = true }
+        onClick = { onArrange(true) }
     )
-    if (ordering) TopBarEditor(onDone = { ordering = false })
+    if (arranging) TopBarEditor(onDone = { onArrange(false) })
     HiddenTilesSettingsRow()
+}
+
+/** Themes & Look → Screensaver: whether the time and the weather show on it. */
+@Composable
+internal fun ScreensaverInfoRow() {
+    val context = LocalContext.current
+    val hidden = rememberHiddenClockSpots()
     val clockSpot = LauncherClockVisibility.Spot.AMBIENT_CLOCK
     val weatherSpot = LauncherClockVisibility.Spot.AMBIENT_WEATHER
     PageChoice(
@@ -88,6 +84,20 @@ internal fun LauncherClockWeatherSettings() {
             LauncherClockVisibility.setShown(context, weatherSpot, weather)
         }
     )
+}
+
+/** Settings → Launcher → Clock & Weather: 12/24-hour, °C/°F and where the weather is for. */
+@Composable
+internal fun LauncherClockWeatherSettings() {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val clockMode by LauncherClockFormat.mode.collectAsState()
+    var units by remember { mutableStateOf(HomeWeather.units(context)) }
+    var city by remember { mutableStateOf(HomeWeather.city(context)) }
+    var typingCity by remember { mutableStateOf(false) }
+    var typed by remember { mutableStateOf("") }
+    var notFound by remember { mutableStateOf(false) }
+
     PageChoice(
         label = stringResource(R.string.launcher_settings_clock_format),
         icon = Icons.Default.Schedule,
