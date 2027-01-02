@@ -2,6 +2,10 @@ package com.nuvio.tv.ui.components
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.gestures.BringIntoViewSpec
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -199,16 +203,35 @@ internal fun DropDownFrom(
 @Composable
 internal fun ColumnScope.DropDownRows(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val scroll = rememberScrollState()
-    Column(
-        Modifier
-            .weight(1f, fill = false)
-            .listEdgeFade(scroll)
-            .verticalScroll(scroll)
-            .padding(horizontal = NuvioTheme.skin.parts.panelRoom, vertical = NuvioTheme.spacing.sm)
-            .then(modifier),
-        verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap),
-        content = content,
-    )
+    MenuScrollRoom {
+        Column(
+            Modifier
+                .weight(1f, fill = false)
+                .listEdgeFade(scroll)
+                .verticalScroll(scroll)
+                .padding(horizontal = NuvioTheme.skin.parts.panelRoom, vertical = NuvioTheme.spacing.sm)
+                .then(modifier),
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap),
+            content = content,
+        )
+    }
+}
+
+/** Scrolls a menu a little further than the highlighted row, which grows: the list's edge would cut it. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+internal fun MenuScrollRoom(content: @Composable () -> Unit) {
+    val room = with(LocalDensity.current) { NuvioTheme.spacing.sm.toPx() }
+    val spec = remember(room) {
+        object : BringIntoViewSpec {
+            override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float = when {
+                offset < room -> offset - room
+                offset + size > containerSize - room -> offset + size - (containerSize - room)
+                else -> 0f
+            }
+        }
+    }
+    CompositionLocalProvider(LocalBringIntoViewSpec provides spec, content = content)
 }
 
 /**

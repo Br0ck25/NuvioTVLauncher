@@ -89,17 +89,19 @@ fun NuvioMenuDialog(
     ) {
         details?.invoke(this)
         val scroll = rememberScrollState()
-        Column(
-            modifier = Modifier
-                .weight(1f, fill = false)
-                .listEdgeFade(scroll)
-                .verticalScroll(scroll)
-                // Room for the focused button, which grows a little: the scroll clips at its edges.
-                .padding(vertical = NuvioTheme.spacing.sm)
-                .then(onKey),
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap),
-            content = content
-        )
+        MenuScrollRoom {
+            Column(
+                modifier = Modifier
+                    .weight(1f, fill = false)
+                    .listEdgeFade(scroll)
+                    .verticalScroll(scroll)
+                    // Room for the focused button, which grows a little: the scroll clips at its edges.
+                    .padding(vertical = NuvioTheme.spacing.sm)
+                    .then(onKey),
+                verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap),
+                content = content
+            )
+        }
     }
 }
 
