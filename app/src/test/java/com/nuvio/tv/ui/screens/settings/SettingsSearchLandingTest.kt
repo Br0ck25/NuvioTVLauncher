@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.focusable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -31,10 +32,11 @@ class SettingsSearchLandingTest {
     @get:Rule val compose = createComposeRule()
 
     private var rows by mutableStateOf(List(30) { "Row $it" })
+    private var dimmed: String? = null
     private val jump = SettingsSearchJump(SettingsSearchDestination(SettingsCategory.PLAYBACK), "Row 25", fallback = "Row 12")
 
     @Composable
-    private fun Row(title: String) = Text(title, Modifier.height(80.dp).testTag(title).settingsSearchTarget(title, enabled = true).focusable())
+    private fun Row(title: String) = Text(title, Modifier.height(80.dp).testTag(title).settingsSearchTarget(title, enabled = title != dimmed).focusProperties { canFocus = title != dimmed }.focusable())
 
     private fun open(list: Boolean) = compose.setContent {
         CompositionLocalProvider(LocalSettingsSearchJump provides jump) {
@@ -68,6 +70,12 @@ class SettingsSearchLandingTest {
         rows = all
         compose.mainClock.autoAdvance = true
         lands("Row 25")
+    }
+
+    @Test fun `a dimmed setting gives the highlight to the one above it, which turns it on`() {
+        dimmed = "Row 25"
+        open(list = true)
+        lands("Row 24")
     }
 
     @Test fun `a page without a list does the same`() {

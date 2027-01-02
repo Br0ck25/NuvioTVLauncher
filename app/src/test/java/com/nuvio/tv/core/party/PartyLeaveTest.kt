@@ -4,6 +4,9 @@ import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.domain.model.AuthState
 import com.nuvio.tv.domain.model.ServerCapabilities
 import com.nuvio.tv.domain.model.ServerConfiguration
+import io.github.jan.supabase.realtime.Realtime
+import io.github.jan.supabase.realtime.RealtimeChannel
+import io.github.jan.supabase.realtime.RealtimeChannelBuilder
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -28,8 +31,11 @@ import org.robolectric.annotation.Config
 class PartyLeaveTest {
     private val movie = PartyMedia("movie", "tt1", "movie", title = "The Lantern Keeper")
     private val api = mockk<PartyApi>(relaxed = true)
+    /** Its status stays open, as a real channel's: a stand-in's that ended threw, and the next test in line was blamed. */
+    private val room = mockk<RealtimeChannel>(relaxed = true) { every { status } returns MutableStateFlow(RealtimeChannel.Status.UNSUBSCRIBED) }
+    private val realtime = mockk<Realtime>(relaxed = true) { every { channel(any(), any<RealtimeChannelBuilder>()) } returns room }
     private val repository = PartyRepository(
-        api, mockk(relaxed = true), mockk<AuthManager> { every { authState } returns MutableStateFlow(AuthState.FullAccount("u", "sam@example.com")) }, mockk(relaxed = true), mockk(relaxed = true),
+        api, realtime, mockk<AuthManager> { every { authState } returns MutableStateFlow(AuthState.FullAccount("u", "sam@example.com")) }, mockk(relaxed = true), mockk(relaxed = true),
         mockk(relaxed = true) { every { currentClientId() } returns "device" }, ServerConfiguration("https://example.com", "key", ServerCapabilities(true, true, watchParty = true), isCustom = true)
     )
 

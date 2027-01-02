@@ -102,6 +102,13 @@ class MainSettingsSearchTest {
     }
 
     @Test
+    fun `Auto Refresh Addons is found, and lands on the row that opens the page it is on`() {
+        val result = settingsSearchCatalogue(mapOf(SettingsCategory.CONTENT_DISCOVERY to "Content"), false) { "resource $it" }
+            .first { it.title == "resource ${R.string.addon_auto_refresh}" }
+        assertEquals("resource ${R.string.addon_title}", result.fallback)
+    }
+
+    @Test
     fun `a service's own settings open its page and card`() {
         val catalogue = settingsSearchCatalogue(mapOf(SettingsCategory.INTEGRATION to "Integrations", SettingsCategory.DEFAULT_LAUNCHER to "Launcher"), false) { "resource $it" }
         fun to(title: Int) = catalogue.first { it.title == "resource $title" }.destination

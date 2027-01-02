@@ -1,6 +1,7 @@
 # Music
 
-NuvioPlusIPTV's Music, taken whole in the 1.2.0 port (`UPSTREAM_BASE`). It is a port of
+Music came to us from Nuvio One (November 2026). In the 1.2.0 port (`UPSTREAM_BASE`) we replaced it with NuvioPlusIPTV's
+version, which they had also taken from Nuvio One, and have changed it since. It is a port of
 [BitChord](https://github.com/kushagrasinghx/BitChord) (GPL-3.0; credit in the README and `MEDIA_CREDITS.md`).
 
 - Code: `music-tv/` (its own source folder, built into the app). Keep it close to upstream's, so later releases port easily.

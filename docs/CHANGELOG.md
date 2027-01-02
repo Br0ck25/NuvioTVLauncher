@@ -36,7 +36,9 @@ Everything since 1.3.0-beta.4.
 - Updates: with Optimize Updates During Install on, Android 12 and newer no longer ask again after you press Install, where Android allows that. The setting now says that Android may still ask you to confirm.
 - Music: signing in to Last.fm works again. Scan a code with your phone and allow it on Last.fm's page; the phone app opens the page itself.
 - Continue Watching: leaving a finished episode with the Home button shows the next one. The row stayed on the finished episode until the app restarted.
-- Live TV: with Keep Live TV Playing on Home on, Play It in a Small Window lets the channel play on in the small window on every page, where you can move it or close it. It is off until you turn it on. (Asked for by panda.)
+- Live TV: with Keep Live TV Playing on Home on, Play It in a Small Window lets the channel play on in the small window on every page, where you can move it or close it. A title's trailer doesn't start by itself while a small window is open. It is off until you turn it on. (Asked for by panda.)
+- Settings search: a setting that is dimmed because another one is off can be opened. You land on the one above it, which turns it on.
+- Phones: Live TV without a playlist no longer starts under the clock, with its top buttons out of sight. The last rows of its Guide Display panel are no longer behind the menu bar.
 - Settings: Back returns to the page you opened it from, such as Sports or Live TV. It used to go to the start page. (GitHub issue 152.)
 - Home: a Sports row has Days Ahead, for how many days of games it shows when none is on now: Today Only, or 1, 2, 3 or 7 days. (GitHub issue 136.)
 - Sports: a game that is on shows its score on the tile in every design, on Home and on the Sports page. Hide Scores still hides it.

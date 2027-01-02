@@ -77,6 +77,7 @@ internal class SettingsSearchPages(
 
     fun contentAndAddons(essentialMode: Boolean) = group(SettingsCategory.CONTENT_DISCOVERY) {
         row(R.string.addon_title, R.string.settings_content_discovery_addons_list_subtitle)
+        under(R.string.addon_title) { row(R.string.addon_auto_refresh, R.string.addon_auto_refresh_subtitle) }
         row(string(R.string.settings_media_servers), string(R.string.settings_media_servers_subtitle) + " Plex, Jellyfin, Emby, Silo")
         under(R.string.settings_media_servers) {
             row(R.string.servers_enabled, R.string.servers_enabled_description)

@@ -500,8 +500,9 @@ shared helpers: `docs/HELPERS.md`.
 - `NowPlayingControls.kt`: NowPlayingControl, NowPlayingControls
 - `NuTubeAutoSignIn.kt`: NuTubeAutoSignIn(), NuTubeAutoSignInState
 - `PipWindow.kt`: PipSpot, PipSize, PipControl, PipWindow
-- `PipWindowHost.kt`: PipWindowHost(), PipFrame(), GROW_MS, PipSizeSettingRow()
+- `PipWindowHost.kt`: isFrontCopy(), PipWindowHost(), PipFrame(), GROW_MS, PipSizeSettingRow()
 - `PlayerWindow.kt`: PlayerWindow, PlayerWindowPicture()
+- `ScreenOff.kt`: ScreenOff, ScreenOffCover()
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
 - `SherpaRuntime.kt`: SherpaRuntime
 - `SidebarPageMenu.kt`: SidebarPageMenuRequest, SidebarPageMenu(), sportsOffNote(), sidebarCarried(), SidebarCarriedFocus()
@@ -794,7 +795,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvGuidePhoneList.kt`: GUIDE_PHONE_ROW, GUIDE_PHONE_LOGO, GuidePhoneView, rememberGuidePhoneView(), GuidePhoneTop(), swipeGroups(), guidePhoneGroupSwipe(), GuidePhoneRow(), guidePhoneTouch(), guidePage(), +1
 - `LiveTvGuideScale.kt`: guideRowHeight(), guideScale(), LocalGuideScale, gsp(), gdp(), guideWindowMs(), BoxPart(), ColumnPart(), RowPart()
 - `LiveTvOverlayDetails.kt`: ModernDetailsCard()
-- `LiveTvPip.kt`: LiveTvPip, goesOnInWindow(), LiveTvPipEntryPoint, LiveTvPipSession, rememberLiveTvPip(), LiveTvPipPicture()
+- `LiveTvPip.kt`: LiveTvPip, OfferToWindow(), goesOnInWindow(), LiveTvPipEntryPoint, LiveTvPipSession, rememberLiveTvPip(), LiveTvPipPicture()
 - `LiveTvPlayerFrameRate.kt`: MatchFrameRate()
 - `LiveTvPlayerScreenDialogs.kt`: TrackDialog(), BackupChannelsDialog(), ScreenSizeDialog(), formatDuration(), StreamInfoDialog(), streamInfoRows(), sleepLengthLabel(), SleepTimerDialog(), BackupOrderFromPlayer()
 - `LiveTvViewModelBackupNames.kt`: backupQuality(), backupName(), backupNameNormalizer(), stationNote(), retireGuideSnapshot(), lockStopsPlaying()
@@ -1868,6 +1869,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PipFrameTest.kt`: PipFrameTest
 - `PipWindowTest.kt`: PipWindowTest
 - `PlayerWindowTest.kt`: PlayerWindowTest
+- `ScreenOffTest.kt`: ScreenOffTest
 - `TvLinkQuestionTest.kt`: TvLinkQuestionApp, TvLinkQuestionTest
 
 ## app/src/test/java/com/nuvio/tv/livetv
@@ -1914,6 +1916,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeCopiedChannelsTest.kt`: HomeCopiedChannelsTest
 - `HomeMusicRowChoicesTest.kt`: HomeMusicRowChoicesTest
 - `HomeMusicRowsTest.kt`: HomeMusicRowsTest
+- `HomeRowDaysAheadTest.kt`: HomeRowDaysAheadTest
 - `HomeScreenChannelsTest.kt`: HomeScreenChannelsTest
 - `HomeSportsCardTest.kt`: HomeCardApp, HomeSportsCardTest
 - `LiveTvHomeDrawerTest.kt`: LiveTvHomeDrawerTest

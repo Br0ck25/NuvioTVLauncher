@@ -24,10 +24,10 @@ class SportsSearchRowTest : EveryScreen("sports in search") {
     private val start = 1_800_000_000_000L
 
     private fun side(name: String, color: Long, home: Boolean) =
-        Side(TeamInfo("football/nfl", name, name, name, name.take(3).uppercase(), null, color, null, null), "21", "10-4", false, home)
+        Side(TeamInfo(LEAGUE, name, name, name, name.take(3).uppercase(), null, color, null, null), "21", "10-4", false, home)
 
     private fun game(id: String, state: GameState, away: String, home: String) = SportsWatchGame(
-        SportsEvent(id, "football/nfl", start, true, state, "$away at $home", null, if (state == GameState.LIVE) "3rd · 4:12" else null, side(away, 0xFFD50A0A, false), side(home, 0xFF5A1414, true)), emptyList()
+        SportsEvent(id, LEAGUE, start, true, state, "$away at $home", null, if (state == GameState.LIVE) "3rd · 4:12" else null, side(away, 0xFFD50A0A, false), side(home, 0xFF5A1414, true)), emptyList()
     )
 
     @Composable override fun Page() {
@@ -39,3 +39,6 @@ class SportsSearchRowTest : EveryScreen("sports in search") {
         }
     }
 }
+
+/** One that is not in the list: a real league brings its logo from the internet, some runs in time for the picture and some not. */
+private const val LEAGUE = "football/made-up"

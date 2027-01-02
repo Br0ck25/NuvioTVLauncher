@@ -7,8 +7,10 @@ only got small recorded hooks, and every Nuvio One release was merged in. Since 
 (finished Dec 22, 2026; its plan is in the git history as `docs/CLEANUP_PLAN.md`) that is over. In 1.3.0 the base moved from Nuvio One to NuvioPlusIPTV
 (`homelessbrian/NuvioPlusIPTV`), the app Nuvio One itself was built on: its files were taken as they are in the
 release in `UPSTREAM_BASE` (`1.2.0-beta.4.3`, brought up to `1.2.0-beta.5.1` on Dec 9 `1.2.0-beta.6.2` on Dec 10, and `1.2.0` on Dec 22), with our launcher, phone layout, Live TV lists, setup screens and
-fixes kept, plus nuTube, our YouTube app on SmartTube's engine. Since the 1.2.0 port, Music is NuvioPlusIPTV's (`music-tv/`), and Live TV, Sports, On
-Demand, Recordings, Downloads and Calendar use their redesigned pages (`Mui*.kt`) with Nuvio's menus and pop-ups.
+fixes kept, plus nuTube, our YouTube app on SmartTube's engine. Music and nuTube came to us from Nuvio One (October and November
+2026), before NuvioPlusIPTV took them from there on Dec 16. Since the 1.2.0 port, Music sits in NuvioPlusIPTV's module for it
+(`music-tv/`), with our own changes since, and Live TV, Sports, On Demand, Recordings, Downloads and Calendar use
+NuvioPlusIPTV's redesigned pages (`Mui*.kt`) with Nuvio's menus and pop-ups.
 
 - **We don't merge upstream releases.** The upstream-merge workflows, the touchpoint guard and the `merge=ours`
   drivers are gone.

@@ -101,8 +101,24 @@ import com.nuvio.tv.youtube.NuTubeLiveWindow
 import com.nuvio.tv.youtube.NuTubeStill
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.compose.ui.util.lerp
 import androidx.compose.runtime.derivedStateOf
+
+/** The copy of Nuvio that was last in front. */
+private var frontCopy by mutableStateOf<Any?>(null)
+
+/**
+ * Opened from its icon and from the Home button, Nuvio is there twice. The copy behind goes on composing, and with both
+ * holding the channel neither shows it. Away from Nuvio, the last one in front keeps the window playing.
+ */
+@Composable
+internal fun isFrontCopy(): Boolean {
+    val copy = remember { Any() }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { frontCopy = copy }
+    return frontCopy === copy
+}
 
 /**
  * The picture-in-picture window, drawn once over Nuvio's pages (NuvioNavHost): a nuTube video or a Live TV channel
@@ -111,6 +127,7 @@ import androidx.compose.runtime.derivedStateOf
  */
 @Composable
 fun BoxScope.PipWindowHost() {
+    if (!isFrontCopy()) return
     val context = LocalContext.current
     val live = rememberLiveTvPip()
     val carried by NuTubeBackground.videoId.collectAsState()

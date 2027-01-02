@@ -375,6 +375,7 @@ private fun LiveTvGuideScreenBody(
     val scope = rememberCoroutineScope()
 
     PauseLiveTvInBackground(viewModel.playback)
+    OfferToWindow(viewModel.playback, playback, settings, viewModel.activeProfileId.value)
 
     // Keep the shared player alive while the guide is on screen.
     DisposableEffect(Unit) {

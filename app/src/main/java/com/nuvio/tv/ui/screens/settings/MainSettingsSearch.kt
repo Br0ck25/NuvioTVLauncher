@@ -5,6 +5,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import com.nuvio.tv.mobile.runsUnderTop
 import com.nuvio.tv.mobile.underTop
 import com.nuvio.tv.mobile.overList
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -26,9 +27,11 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -120,7 +123,10 @@ internal fun rememberSettingsSearchListState(initialIndex: Int = 0): LazyListSta
     return state
 }
 
-/** Lets Search, and the way back from a page the row opened, land on the row by its [title]. */
+/**
+ * Lets Search, and the way back from a page the row opened, land on the row by its [title]. A dimmed row can't have the
+ * highlight: the row above it gets it, which is the one that turns it on.
+ */
 @Composable
 internal fun Modifier.settingsSearchTarget(title: String, enabled: Boolean): Modifier {
     val atRow = LocalSettingsPlace.current
@@ -130,6 +136,7 @@ internal fun Modifier.settingsSearchTarget(title: String, enabled: Boolean): Mod
     val wanted = jump.title == title || jump.useFallback
     val focus = remember { FocusRequester() }
     val scroll = remember { BringIntoViewRequester() }
+    val focusManager = LocalFocusManager.current
     var placed by remember(jump) { mutableStateOf(false) }
     LaunchedEffect(jump, placed, wanted) {
         if (!placed || jump.landed) return@LaunchedEffect
@@ -139,11 +146,13 @@ internal fun Modifier.settingsSearchTarget(title: String, enabled: Boolean): Mod
             if (!jump.placed && !jump.listLooks) jump.useFallback = true
         } else {
             scroll.bringIntoView()
-            if (enabled) focus.requestFocusAfterFrames()
+            focus.requestFocusAfterFrames()
+            if (!enabled && !focusManager.moveFocus(FocusDirection.Up)) focusManager.moveFocus(FocusDirection.Down)
             jump.landed = true
         }
     }
-    return row.focusRequester(focus).bringIntoViewRequester(scroll).onGloballyPositioned {
+    val stop = if (!enabled && wanted && !jump.landed) Modifier.focusable() else Modifier // theme-check: ok: only to leave it from
+    return row.focusRequester(focus).then(stop).bringIntoViewRequester(scroll).onGloballyPositioned {
         placed = true
         if (wanted) jump.placed = true
     }

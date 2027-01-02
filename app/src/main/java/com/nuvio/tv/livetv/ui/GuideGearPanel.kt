@@ -79,6 +79,7 @@ internal fun GuideGearPanel(
     val names = nameLines()
     val upright = rememberIsMobileView()
     BackHandler { onDismiss() }
+    com.nuvio.tv.mobile.EndsAboveBar() // Its last rows stand still: a phone's bar covered them
     LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
 
     @Composable
@@ -150,7 +151,7 @@ internal fun GuideGearPanel(
             // content fades out there while more of it is below.
             val optionsScroll = rememberScrollState()
             Column(
-                Modifier.heightIn(max = mobileDp(360.dp, 520.dp))
+                Modifier.weight(1f, fill = false).heightIn(max = mobileDp(360.dp, 520.dp)) // The two rows under it come first
                     .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
                     .drawWithContent {
                         drawContent()

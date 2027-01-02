@@ -139,6 +139,7 @@ internal fun MetaDetailsViewModel.startIdleTimer() {
 
     idleTimerJob = viewModelScope.launch {
         delay(trailerDelayMs)
+        if (com.nuvio.tv.launcher.PipWindow.showing) return@launch // Something plays in the small window already
         setTrailerPlaybackState(
             isPlaying = !trailerPlayInBackground,
             showControls = false,

@@ -884,6 +884,7 @@ internal fun PreviewHint(text: String, modifier: Modifier = Modifier) {
 
 @Composable
 internal fun EmptyGuideMessage(title: String, body: String?, action: String?, button: String = stringResource(R.string.mui_live_tv_settings), onAction: (() -> Unit)? = null) {
+    com.nuvio.tv.mobile.EndsAboveBar() // Nothing here scrolls: a phone moved the whole page up under the clock
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,

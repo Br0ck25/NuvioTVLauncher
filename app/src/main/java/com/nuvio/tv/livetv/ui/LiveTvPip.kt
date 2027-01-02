@@ -19,6 +19,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.livetv.model.LiveSubtitleAppearance
+import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.player.LivePlaybackState
 import com.nuvio.tv.livetv.player.LiveTvPlaybackController
 import com.nuvio.tv.livetv.record.RecordingLaunch
@@ -71,6 +72,16 @@ object LiveTvPip {
     }
 
     internal fun end() { _active.value = false }
+}
+
+/** The phone's guide offers what it plays to the window, as the TV's guide and Sports do. Not from full screen, as there. */
+@Composable
+internal fun OfferToWindow(playback: LiveTvPlaybackController, state: LivePlaybackState, settings: LiveTvSettings, profile: Int) {
+    val full by LiveTvFullscreen.active.collectAsState()
+    val offered = state.channelKey?.takeIf {
+        settings.keepLiveOnHome && settings.keepLiveInWindow && !full && state.catchupTitle == null && playback.sportsProbeChannel?.key == it
+    }
+    LaunchedEffect(offered, profile) { playback.guidePreview = offered?.let { profile to it } }
 }
 
 /** Whether a channel left behind on page [from] plays on over page [to]: not over a player, or where channels play anyway. */
