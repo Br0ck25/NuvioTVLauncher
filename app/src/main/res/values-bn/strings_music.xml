@@ -267,7 +267,6 @@
     <string name="music_gemini_recents">"সম্প্রতি বাজানো"</string>
     <string name="music_integrations_setup_webdav">"WebDAV সেট আপ"</string>
     <string name="music_integrations_add_source">"সোর্স যোগ করুন"</string>
-    <string name="music_integrations_lastfm_username">"Last.fm ইউজারনেম"</string>
     <string name="music_integrations_close">"ইন্টিগ্রেশন বন্ধ করুন"</string>
     <string name="music_integrations_addons_help">"BitChord ধরনের অ্যাডন যোগ করে তাদের ক্যাটালগ সার্চ করুন।"</string>
     <string name="music_integrations_spotify_sign_in_help">"আপনি Spotify-এর নিজস্ব পৃষ্ঠায় সাইন ইন করেন। Nuvio কখনও আপনার পাসওয়ার্ড দেখে না।"</string>
@@ -276,14 +275,12 @@
     <string name="music_integrations_link_navidrome">"Navidrome লিংক করুন"</string>
     <string name="music_integrations_lastfm_help">"স্ক্রবল করতে আপনার Last.fm অ্যাকাউন্টে লগ ইন করুন।"</string>
     <string name="music_integrations_relink">"আবার লিংক"</string>
-    <string name="music_integrations_lastfm_password">"Last.fm পাসওয়ার্ড"</string>
     <string name="music_integrations_webdav_help">"আপনার নিজের সার্ভার থেকে গানের ফোল্ডার স্ট্রিম করুন।"</string>
     <string name="music_integrations_navidrome_help">"Navidrome / Subsonic মিউজিক সার্ভার লিংক করুন।"</string>
     <string name="music_integrations_log_in">"লগ ইন"</string>
     <string name="music_integrations_turn_scrobbling_on">"স্ক্রবলিং চালু করুন"</string>
     <string name="music_integrations_turn_scrobbling_off">"স্ক্রবলিং বন্ধ করুন"</string>
     <string name="music_integrations_manage_sources">"সোর্স পরিচালনা"</string>
-    <string name="music_integrations_lastfm_privacy">"আপনার পাসওয়ার্ড একবার Last.fm-এ পাঠানো হয় এবং কখনও সেভ হয় না। শুধু সেশন কী এই টিভিতে থাকে।"</string>
     <string name="music_integrations_lastfm_unavailable">"এই বিল্ডে Last.fm সাইন ইন কনফিগার করা নেই।"</string>
     <string name="music_integrations_open_navidrome">"Navidrome খুলুন"</string>
     <string name="music_integrations_open_webdav">"WebDAV খুলুন"</string>
@@ -460,7 +457,6 @@
     <string name="music_integrations_addons_off">"বন্ধ করা অ্যাডন: %1$d"</string>
     <string name="music_downloads_preparing">"%1$dটি ট্র্যাক প্রস্তুত হচ্ছে…"</string>
     <string name="music_phone_setup_failed">"ফোন সেটআপ পেজ শুরু করা যায়নি।"</string>
-    <string name="music_phone_lastfm_signed_in">"Last.fm-এ %1$s হিসেবে সাইন ইন। স্ক্রবলিং চালু।"</string>
     <string name="music_party_channel_description">"শোনার পার্টি খোলা থাকলে দেখানো হয়"</string>
     <string name="music_party_notification_title">"পার্টি লাইভ"</string>
     <string name="music_party_notification_text">"অতিথিরা পার্টি পেজ থেকে গান যোগ করতে পারেন।"</string>
@@ -513,7 +509,6 @@
     <string name="music_err_track_play">ট্র্যাকটি চালানো যায়নি।</string>
     <string name="music_err_playback">প্লেব্যাক ব্যর্থ: %1$s</string>
     <string name="music_err_lastfm_build">এই বিল্ডে Last.fm লগইন সেট করা নেই।</string>
-    <string name="music_err_lastfm_enter">আপনার Last.fm ইউজারনেম ও পাসওয়ার্ড লিখুন।</string>
     <string name="music_err_lastfm_rejected">Last.fm অনুরোধটি প্রত্যাখ্যান করেছে।</string>
     <string name="music_err_lastfm_http">Last.fm HTTP %1$s ফেরত দিয়েছে।</string>
     <string name="music_err_spotify_expired">Spotify সাইন-ইনের মেয়াদ শেষ।</string>
@@ -554,4 +549,7 @@
     <string name="music_welcome_skip_hint">"পরে অ্যাকাউন্ট ও সেটিংস বোতাম থেকে দুটিই করতে পারবেন"</string>
     <string name="music_column_song">"গান"</string>
     <string name="music_column_time">"সময়"</string>
+    <string name="music_lastfm_scan">আপনার ফোন দিয়ে কোডটি স্ক্যান করুন, তারপর Last.fm-এর পেজে অ্যাক্সেসের অনুমতি দিন।</string>
+    <string name="music_lastfm_allow_here">Last.fm-এর পেজে অ্যাক্সেসের অনুমতি দিন, তারপর এখানে ফিরে আসুন।</string>
+    <string name="music_lastfm_open">Last.fm খুলুন</string>
 </resources>

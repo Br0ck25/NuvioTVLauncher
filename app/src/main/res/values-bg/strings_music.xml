@@ -260,7 +260,6 @@
     <string name="music_gemini_recents">"Наскоро слушани"</string>
     <string name="music_integrations_setup_webdav">"Настройка на WebDAV"</string>
     <string name="music_integrations_add_source">"Добавяне на източник"</string>
-    <string name="music_integrations_lastfm_username">"Потребителско име в Last.fm"</string>
     <string name="music_integrations_close">"Затваряне на интеграциите"</string>
     <string name="music_integrations_addons_help">"Добавете добавки от типа на BitChord, за да търсите в каталозите им."</string>
     <string name="music_integrations_spotify_sign_in_help">"Влизаш през страницата на Spotify. Nuvio никога не вижда паролата ти."</string>
@@ -269,14 +268,12 @@
     <string name="music_integrations_link_navidrome">"Свързване на Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Влезте с профила си в Last.fm, за да скробълвате."</string>
     <string name="music_integrations_relink">"Свържи пак"</string>
-    <string name="music_integrations_lastfm_password">"Парола за Last.fm"</string>
     <string name="music_integrations_webdav_help">"Слушайте музикална папка от собствен сървър."</string>
     <string name="music_integrations_navidrome_help">"Свържете музикален сървър Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Вход"</string>
     <string name="music_integrations_turn_scrobbling_on">"Включване на скробълването"</string>
     <string name="music_integrations_turn_scrobbling_off">"Изключване на скробълването"</string>
     <string name="music_integrations_manage_sources">"Управление на източниците"</string>
-    <string name="music_integrations_lastfm_privacy">"Паролата се изпраща веднъж до Last.fm и не се запазва. На този телевизор остава само ключът на сесията."</string>
     <string name="music_integrations_lastfm_unavailable">"Входът в Last.fm не е настроен в тази версия."</string>
     <string name="music_integrations_open_navidrome">"Отваряне на Navidrome"</string>
     <string name="music_integrations_open_webdav">"Отваряне на WebDAV"</string>
@@ -460,7 +457,6 @@
     <string name="music_integrations_addons_off">"Изключени добавки: %1$d"</string>
     <string name="music_downloads_preparing">"Подготовка на %1$d песни…"</string>
     <string name="music_phone_setup_failed">"Страницата за настройка от телефона не можа да се стартира."</string>
-    <string name="music_phone_lastfm_signed_in">"Влезли сте в Last.fm като %1$s. Скробълването е включено."</string>
     <string name="music_party_channel_description">"Показва се, докато има отворено музикално парти"</string>
     <string name="music_party_notification_title">"Партито е в ход"</string>
     <string name="music_party_notification_text">"Гостите могат да добавят песни от страницата на партито."</string>
@@ -513,7 +509,6 @@
     <string name="music_err_track_play">Песента не можа да се възпроизведе.</string>
     <string name="music_err_playback">Възпроизвеждането е неуспешно: %1$s</string>
     <string name="music_err_lastfm_build">Входът в Last.fm не е настроен в тази версия.</string>
-    <string name="music_err_lastfm_enter">Въведете потребителско име и парола за Last.fm.</string>
     <string name="music_err_lastfm_rejected">Last.fm отхвърли заявката.</string>
     <string name="music_err_lastfm_http">Last.fm върна HTTP %1$s.</string>
     <string name="music_err_spotify_expired">Входът в Spotify е изтекъл.</string>
@@ -554,4 +549,7 @@
     <string name="music_welcome_skip_hint">"Можете да направите и двете по-късно от бутоните за профил и настройки"</string>
     <string name="music_column_song">"Песен"</string>
     <string name="music_column_time">"Време"</string>
+    <string name="music_lastfm_scan">Сканирайте кода с телефона си, след това разрешете достъпа в страницата на Last.fm.</string>
+    <string name="music_lastfm_allow_here">Разрешете достъпа в страницата на Last.fm, след това се върнете тук.</string>
+    <string name="music_lastfm_open">Отваряне на Last.fm</string>
 </resources>

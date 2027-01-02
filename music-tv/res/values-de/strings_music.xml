@@ -214,14 +214,12 @@
     <string name="music_sources_prefer_title">"Addon-Wiedergabe bevorzugen"</string>
     <string name="music_integrations_setup_webdav">"WebDAV einrichten"</string>
     <string name="music_integrations_add_source">"Quelle hinzufügen"</string>
-    <string name="music_integrations_lastfm_username">"Last.fm-Benutzername"</string>
     <string name="music_integrations_connected_to">"Verbunden mit %1$s"</string>
     <string name="music_integrations_close">"Integrationen schließen"</string>
     <string name="music_integrations_addons_help">"Füge Addons im BitChord-Stil hinzu, um ihre Kataloge zu durchsuchen."</string>
     <string name="music_integrations_link_navidrome">"Navidrome verbinden"</string>
     <string name="music_integrations_lastfm_help">"Melde dich mit deinem Last.fm-Konto an, um zu scrobbeln."</string>
     <string name="music_integrations_username">"Benutzername"</string>
-    <string name="music_integrations_lastfm_password">"Last.fm-Passwort"</string>
     <string name="music_integrations_webdav_help">"Streame einen Musikordner von deinem eigenen Server."</string>
     <string name="music_integrations_password">"Passwort"</string>
     <string name="music_integrations_navidrome_help">"Verbinde einen Navidrome-/Subsonic-Musikserver."</string>
@@ -229,7 +227,6 @@
     <string name="music_integrations_turn_scrobbling_on">"Scrobbling einschalten"</string>
     <string name="music_integrations_turn_scrobbling_off">"Scrobbling ausschalten"</string>
     <string name="music_integrations_manage_sources">"Quellen verwalten"</string>
-    <string name="music_integrations_lastfm_privacy">"Dein Passwort wird einmal an Last.fm gesendet und nie gespeichert. Nur der Sitzungsschlüssel bleibt auf diesem Fernseher."</string>
     <string name="music_integrations_lastfm_unavailable">"Last.fm-Anmeldung ist in dieser Version nicht konfiguriert."</string>
     <string name="music_integrations_open_navidrome">"Navidrome öffnen"</string>
     <string name="music_integrations_open_webdav">"WebDAV öffnen"</string>
@@ -416,7 +413,6 @@
     <string name="music_drive_removed">"Der Zugriff auf Google Drive wurde entfernt. Erneut verbinden."</string>
     <string name="music_phone_setup_failed">"Die Seite zur Telefoneinrichtung konnte nicht gestartet werden."</string>
     <string name="music_phone_connected_to">"Verbunden mit %1$s"</string>
-    <string name="music_phone_lastfm_signed_in">"Bei Last.fm als %1$s angemeldet. Scrobbeln ist angesagt."</string>
     <string name="music_party_channel_description">"Wird angezeigt, während eine Zuhörergruppe geöffnet ist"</string>
     <string name="music_party_notification_title">"Party ist live"</string>
     <string name="music_party_notification_text">"Gäste können Lieder von der Partyseite hinzufügen."</string>
@@ -507,7 +503,6 @@
     <string name="music_err_track_play">Dieser Titel konnte nicht abgespielt werden.</string>
     <string name="music_err_playback">Wiedergabe fehlgeschlagen: %1$s</string>
     <string name="music_err_lastfm_build">Die Last.fm-Anmeldung ist in dieser Version nicht eingerichtet.</string>
-    <string name="music_err_lastfm_enter">Gib deinen Last.fm-Benutzernamen und dein Passwort ein.</string>
     <string name="music_err_lastfm_rejected">Last.fm hat die Anfrage abgelehnt.</string>
     <string name="music_err_lastfm_http">Last.fm hat HTTP %1$s zurückgegeben.</string>
     <string name="music_err_spotify_expired">Die Spotify-Anmeldung ist abgelaufen.</string>
@@ -566,4 +561,7 @@
     <string name="music_party_add_failed">%1$s konnte nicht hinzugefügt werden. Versuche einen anderen Song.</string>
     <string name="music_party_vote_skip">Für Überspringen stimmen</string>
     <string name="music_party_voted">Du hast fürs Überspringen gestimmt</string>
+    <string name="music_lastfm_scan">Scanne den Code mit deinem Handy und erlaube dann den Zugriff auf der Seite von Last.fm.</string>
+    <string name="music_lastfm_allow_here">Erlaube den Zugriff auf der Seite von Last.fm und komm dann hierher zurück.</string>
+    <string name="music_lastfm_open">Last.fm öffnen</string>
 </resources>

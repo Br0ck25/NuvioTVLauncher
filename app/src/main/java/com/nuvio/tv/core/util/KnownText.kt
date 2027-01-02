@@ -53,7 +53,6 @@ internal object KnownText {
         "This track couldn't be played." to R.string.music_err_track_play,
         "Playback failed: %s" to R.string.music_err_playback,
         "Last.fm login isn't configured for this build." to R.string.music_err_lastfm_build,
-        "Enter your Last.fm username and password." to R.string.music_err_lastfm_enter,
         "Last.fm rejected the request." to R.string.music_err_lastfm_rejected,
         "Last.fm returned HTTP %s." to R.string.music_err_lastfm_http,
         "Spotify sign-in expired." to R.string.music_err_spotify_expired,

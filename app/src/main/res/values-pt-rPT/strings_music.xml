@@ -267,7 +267,6 @@
     <string name="music_gemini_recents">"Reproduzidas recentemente"</string>
     <string name="music_integrations_setup_webdav">"Configurar WebDAV"</string>
     <string name="music_integrations_add_source">"Adicionar uma fonte"</string>
-    <string name="music_integrations_lastfm_username">"Nome de utilizador Last.fm"</string>
     <string name="music_integrations_close">"Fechar integrações"</string>
     <string name="music_integrations_addons_help">"Adicione extensões do tipo BitChord para pesquisar os respetivos catálogos."</string>
     <string name="music_integrations_spotify_sign_in_help">"Inicias sessão na página do Spotify. O Nuvio nunca vê a tua palavra-passe."</string>
@@ -276,14 +275,12 @@
     <string name="music_integrations_link_navidrome">"Ligar Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Inicie sessão com a sua conta Last.fm para fazer scrobble."</string>
     <string name="music_integrations_relink">"Voltar a ligar"</string>
-    <string name="music_integrations_lastfm_password">"Palavra-passe Last.fm"</string>
     <string name="music_integrations_webdav_help">"Transmita uma pasta de música do seu próprio servidor."</string>
     <string name="music_integrations_navidrome_help">"Ligue um servidor de música Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Iniciar sessão"</string>
     <string name="music_integrations_turn_scrobbling_on">"Ativar scrobbling"</string>
     <string name="music_integrations_turn_scrobbling_off">"Desativar scrobbling"</string>
     <string name="music_integrations_manage_sources">"Gerir fontes"</string>
-    <string name="music_integrations_lastfm_privacy">"A sua palavra-passe é enviada uma vez para o Last.fm e nunca é guardada. Apenas a chave de sessão fica nesta TV."</string>
     <string name="music_integrations_lastfm_unavailable">"O início de sessão no Last.fm não está configurado nesta versão."</string>
     <string name="music_integrations_open_navidrome">"Abrir Navidrome"</string>
     <string name="music_integrations_open_webdav">"Abrir WebDAV"</string>
@@ -462,7 +459,6 @@
     <string name="music_integrations_addons_off">"Extensões desligadas: %1$d"</string>
     <string name="music_downloads_preparing">"A preparar %1$d faixas…"</string>
     <string name="music_phone_setup_failed">"Não foi possível iniciar a página de configuração do telemóvel."</string>
-    <string name="music_phone_lastfm_signed_in">"Sessão iniciada no Last.fm como %1$s. O scrobbling está ativado."</string>
     <string name="music_party_channel_description">"Apresentada enquanto uma festa de audição está aberta"</string>
     <string name="music_party_notification_title">"A festa está em direto"</string>
     <string name="music_party_notification_text">"Os convidados podem adicionar músicas na página da festa."</string>
@@ -515,7 +511,6 @@
     <string name="music_err_track_play">Não foi possível reproduzir esta faixa.</string>
     <string name="music_err_playback">Falha na reprodução: %1$s</string>
     <string name="music_err_lastfm_build">O início de sessão no Last.fm não está configurado nesta versão.</string>
-    <string name="music_err_lastfm_enter">Introduza o nome de utilizador e a palavra-passe do Last.fm.</string>
     <string name="music_err_lastfm_rejected">O Last.fm rejeitou o pedido.</string>
     <string name="music_err_lastfm_http">O Last.fm devolveu HTTP %1$s.</string>
     <string name="music_err_spotify_expired">A sessão do Spotify expirou.</string>
@@ -556,4 +551,7 @@
     <string name="music_welcome_skip_hint">"Pode fazer ambas as coisas mais tarde com os botões de conta e definições"</string>
     <string name="music_column_song">"Música"</string>
     <string name="music_column_time">"Duração"</string>
+    <string name="music_lastfm_scan">Digitalize o código com o telemóvel e permita o acesso na página do Last.fm.</string>
+    <string name="music_lastfm_allow_here">Permita o acesso na página do Last.fm e volte aqui.</string>
+    <string name="music_lastfm_open">Abrir o Last.fm</string>
 </resources>

@@ -267,7 +267,6 @@
     <string name="music_gemini_recents">"Legutóbb játszott"</string>
     <string name="music_integrations_setup_webdav">"WebDAV beállítása"</string>
     <string name="music_integrations_add_source">"Forrás hozzáadása"</string>
-    <string name="music_integrations_lastfm_username">"Last.fm-felhasználónév"</string>
     <string name="music_integrations_close">"Integrációk bezárása"</string>
     <string name="music_integrations_addons_help">"Adj hozzá BitChord-típusú kiegészítőket a katalógusukban való kereséshez."</string>
     <string name="music_integrations_spotify_sign_in_help">"A Spotify saját oldalán jelentkezel be. A Nuvio sosem látja a jelszavad."</string>
@@ -276,14 +275,12 @@
     <string name="music_integrations_link_navidrome">"Navidrome összekapcsolása"</string>
     <string name="music_integrations_lastfm_help">"Jelentkezz be Last.fm-fiókoddal a scrobblinghoz."</string>
     <string name="music_integrations_relink">"Újrakapcsolás"</string>
-    <string name="music_integrations_lastfm_password">"Last.fm-jelszó"</string>
     <string name="music_integrations_webdav_help">"Zenemappa lejátszása saját szerverről."</string>
     <string name="music_integrations_navidrome_help">"Kapcsolj össze egy Navidrome / Subsonic zeneszervert."</string>
     <string name="music_integrations_log_in">"Bejelentkezés"</string>
     <string name="music_integrations_turn_scrobbling_on">"Scrobbling bekapcsolása"</string>
     <string name="music_integrations_turn_scrobbling_off">"Scrobbling kikapcsolása"</string>
     <string name="music_integrations_manage_sources">"Források kezelése"</string>
-    <string name="music_integrations_lastfm_privacy">"A jelszavad egyszer megy el a Last.fm-nek, és sosem tároljuk. Csak a munkamenetkulcs marad ezen a TV-n."</string>
     <string name="music_integrations_lastfm_unavailable">"A Last.fm-bejelentkezés nincs beállítva ebben a verzióban."</string>
     <string name="music_integrations_open_navidrome">"Navidrome megnyitása"</string>
     <string name="music_integrations_open_webdav">"WebDAV megnyitása"</string>
@@ -460,7 +457,6 @@
     <string name="music_integrations_addons_off">"Kikapcsolt kiegészítők: %1$d"</string>
     <string name="music_downloads_preparing">"%1$d szám előkészítése…"</string>
     <string name="music_phone_setup_failed">"A telefonos beállítóoldalt nem sikerült elindítani."</string>
-    <string name="music_phone_lastfm_signed_in">"Bejelentkezve a Last.fm-be: %1$s. A scrobbling be van kapcsolva."</string>
     <string name="music_party_channel_description">"Látható, amíg zenehallgató buli van nyitva"</string>
     <string name="music_party_notification_title">"Megy a buli"</string>
     <string name="music_party_notification_text">"A vendégek a buli oldaláról adhatnak hozzá számokat."</string>
@@ -513,7 +509,6 @@
     <string name="music_err_track_play">A számot nem sikerült lejátszani.</string>
     <string name="music_err_playback">A lejátszás sikertelen: %1$s</string>
     <string name="music_err_lastfm_build">A Last.fm-bejelentkezés ebben a verzióban nincs beállítva.</string>
-    <string name="music_err_lastfm_enter">Add meg a Last.fm felhasználóneved és jelszavad.</string>
     <string name="music_err_lastfm_rejected">A Last.fm elutasította a kérést.</string>
     <string name="music_err_lastfm_http">A Last.fm HTTP %1$s választ adott.</string>
     <string name="music_err_spotify_expired">A Spotify-bejelentkezés lejárt.</string>
@@ -554,4 +549,7 @@
     <string name="music_welcome_skip_hint">"Később mindkettőt megteheted a fiók és a beállítások gombjával"</string>
     <string name="music_column_song">"Dal"</string>
     <string name="music_column_time">"Idő"</string>
+    <string name="music_lastfm_scan">Olvasd be a kódot a telefonoddal, majd engedélyezd a hozzáférést a Last.fm oldalán.</string>
+    <string name="music_lastfm_allow_here">Engedélyezd a hozzáférést a Last.fm oldalán, majd térj vissza ide.</string>
+    <string name="music_lastfm_open">Last.fm megnyitása</string>
 </resources>

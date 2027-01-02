@@ -214,14 +214,12 @@
     <string name="music_sources_prefer_title">"تفضيل التشغيل من الإضافة"</string>
     <string name="music_integrations_setup_webdav">"إعداد WebDAV"</string>
     <string name="music_integrations_add_source">"إضافة مصدر"</string>
-    <string name="music_integrations_lastfm_username">"اسم مستخدم Last.fm"</string>
     <string name="music_integrations_connected_to">"متصل بـ %1$s"</string>
     <string name="music_integrations_close">"إغلاق التكاملات"</string>
     <string name="music_integrations_addons_help">"أضف إضافات بنمط BitChord للبحث في كتالوجاتها."</string>
     <string name="music_integrations_link_navidrome">"ربط Navidrome"</string>
     <string name="music_integrations_lastfm_help">"سجّل الدخول بحساب Last.fm الخاص بك للتسجيل."</string>
     <string name="music_integrations_username">"اسم المستخدم"</string>
-    <string name="music_integrations_lastfm_password">"كلمة مرور Last.fm"</string>
     <string name="music_integrations_webdav_help">"بث مجلد موسيقى من الخادم الخاص بك."</string>
     <string name="music_integrations_password">"كلمة المرور"</string>
     <string name="music_integrations_navidrome_help">"اربط خادم موسيقى متوافقًا مع Navidrome / Subsonic."</string>
@@ -229,7 +227,6 @@
     <string name="music_integrations_turn_scrobbling_on">"تشغيل التسجيل"</string>
     <string name="music_integrations_turn_scrobbling_off">"إيقاف التسجيل"</string>
     <string name="music_integrations_manage_sources">"إدارة المصادر"</string>
-    <string name="music_integrations_lastfm_privacy">"تُرسل كلمة المرور مرة واحدة إلى Last.fm ولا يتم تخزينها. يبقى مفتاح الجلسة فقط على هذا التلفاز."</string>
     <string name="music_integrations_lastfm_unavailable">"تسجيل الدخول إلى Last.fm غير مُعدّ في هذا الإصدار."</string>
     <string name="music_integrations_open_navidrome">"فتح Navidrome"</string>
     <string name="music_integrations_open_webdav">"فتح WebDAV"</string>
@@ -416,7 +413,6 @@
     <string name="music_drive_removed">"تمت إزالة الوصول إلى Google Drive. الاتصال مرة أخرى."</string>
     <string name="music_phone_setup_failed">"تعذر بدء صفحة إعداد الهاتف."</string>
     <string name="music_phone_connected_to">"متصل بـ %1$s"</string>
-    <string name="music_phone_lastfm_signed_in">"تم تسجيل الدخول إلى Last.fm باسم %1$s. التمرير قيد التشغيل."</string>
     <string name="music_party_channel_description">"تظهر عندما تكون حفلة الاستماع مفتوحة"</string>
     <string name="music_party_notification_title">"الحفلة حية"</string>
     <string name="music_party_notification_text">"يمكن للضيوف إضافة الأغاني من صفحة الحفلة."</string>
@@ -507,7 +503,6 @@
     <string name="music_err_track_play">تعذّر تشغيل هذا المقطع.</string>
     <string name="music_err_playback">فشل التشغيل: %1$s</string>
     <string name="music_err_lastfm_build">تسجيل الدخول إلى Last.fm غير مُعدّ في هذا الإصدار.</string>
-    <string name="music_err_lastfm_enter">أدخل اسم المستخدم وكلمة المرور في Last.fm.</string>
     <string name="music_err_lastfm_rejected">رفض Last.fm الطلب.</string>
     <string name="music_err_lastfm_http">أعاد Last.fm ‏HTTP %1$s.</string>
     <string name="music_err_spotify_expired">انتهت صلاحية تسجيل الدخول إلى Spotify.</string>
@@ -566,4 +561,7 @@
     <string name="music_party_add_failed">تعذّرت إضافة %1$s. جرّب أغنية أخرى.</string>
     <string name="music_party_vote_skip">صوّت للتخطي</string>
     <string name="music_party_voted">لقد صوّتّ للتخطي</string>
+    <string name="music_lastfm_scan">امسح الرمز بهاتفك، ثم اسمح بالوصول في صفحة Last.fm.</string>
+    <string name="music_lastfm_allow_here">اسمح بالوصول في صفحة Last.fm، ثم عُد إلى هنا.</string>
+    <string name="music_lastfm_open">فتح Last.fm</string>
 </resources>

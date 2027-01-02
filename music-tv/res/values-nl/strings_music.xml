@@ -214,14 +214,12 @@
     <string name="music_sources_prefer_title">"Addon-weergave verkiezen"</string>
     <string name="music_integrations_setup_webdav">"WebDAV instellen"</string>
     <string name="music_integrations_add_source">"Bron toevoegen"</string>
-    <string name="music_integrations_lastfm_username">"Last.fm-gebruikersnaam"</string>
     <string name="music_integrations_connected_to">"Verbonden met %1$s"</string>
     <string name="music_integrations_close">"Integraties sluiten"</string>
     <string name="music_integrations_addons_help">"Voeg BitChord-achtige addons toe om in hun catalogi te zoeken."</string>
     <string name="music_integrations_link_navidrome">"Navidrome koppelen"</string>
     <string name="music_integrations_lastfm_help">"Log in met je Last.fm-account om te scrobbelen."</string>
     <string name="music_integrations_username">"Gebruikersnaam"</string>
-    <string name="music_integrations_lastfm_password">"Last.fm-wachtwoord"</string>
     <string name="music_integrations_webdav_help">"Stream een muziekmap vanaf je eigen server."</string>
     <string name="music_integrations_password">"Wachtwoord"</string>
     <string name="music_integrations_navidrome_help">"Koppel een Navidrome-/Subsonic-muziekserver."</string>
@@ -229,7 +227,6 @@
     <string name="music_integrations_turn_scrobbling_on">"Scrobbelen inschakelen"</string>
     <string name="music_integrations_turn_scrobbling_off">"Scrobbelen uitschakelen"</string>
     <string name="music_integrations_manage_sources">"Bronnen beheren"</string>
-    <string name="music_integrations_lastfm_privacy">"Je wachtwoord wordt één keer naar Last.fm gestuurd en nooit opgeslagen. Alleen de sessiesleutel blijft op deze tv."</string>
     <string name="music_integrations_lastfm_unavailable">"Last.fm-inloggen is niet ingesteld in deze build."</string>
     <string name="music_integrations_open_navidrome">"Navidrome openen"</string>
     <string name="music_integrations_open_webdav">"WebDAV openen"</string>
@@ -416,7 +413,6 @@
     <string name="music_drive_removed">"De toegang tot Google Drive is verwijderd. Maak opnieuw verbinding."</string>
     <string name="music_phone_setup_failed">"Kan de telefoonconfiguratiepagina niet starten."</string>
     <string name="music_phone_connected_to">"Verbonden met %1$s"</string>
-    <string name="music_phone_lastfm_signed_in">"Aangemeld bij Last.fm als %1$s. Het scrobbelen is aan de gang."</string>
     <string name="music_party_channel_description">"Wordt weergegeven terwijl een luistergroep geopend is"</string>
     <string name="music_party_notification_title">"Het feest is live"</string>
     <string name="music_party_notification_text">"Gasten kunnen nummers toevoegen vanaf de feestpagina."</string>
@@ -507,7 +503,6 @@
     <string name="music_err_track_play">Dit nummer kon niet worden afgespeeld.</string>
     <string name="music_err_playback">Afspelen mislukt: %1$s</string>
     <string name="music_err_lastfm_build">Aanmelden bij Last.fm is in deze versie niet ingesteld.</string>
-    <string name="music_err_lastfm_enter">Voer je Last.fm-gebruikersnaam en -wachtwoord in.</string>
     <string name="music_err_lastfm_rejected">Last.fm heeft het verzoek geweigerd.</string>
     <string name="music_err_lastfm_http">Last.fm gaf HTTP %1$s terug.</string>
     <string name="music_err_spotify_expired">De Spotify-aanmelding is verlopen.</string>
@@ -566,4 +561,7 @@
     <string name="music_party_add_failed">%1$s kon niet worden toegevoegd. Probeer een ander nummer.</string>
     <string name="music_party_vote_skip">Stem voor overslaan</string>
     <string name="music_party_voted">Je hebt voor overslaan gestemd</string>
+    <string name="music_lastfm_scan">Scan de code met je telefoon en geef daarna toegang op de pagina van Last.fm.</string>
+    <string name="music_lastfm_allow_here">Geef toegang op de pagina van Last.fm en kom dan hier terug.</string>
+    <string name="music_lastfm_open">Last.fm openen</string>
 </resources>

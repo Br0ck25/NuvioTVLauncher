@@ -266,7 +266,6 @@
     <string name="music_gemini_recents">"Нещодавно відтворені"</string>
     <string name="music_integrations_setup_webdav">"Налаштувати WebDAV"</string>
     <string name="music_integrations_add_source">"Додати джерело"</string>
-    <string name="music_integrations_lastfm_username">"Ім\'я користувача Last.fm"</string>
     <string name="music_integrations_close">"Закрити інтеграції"</string>
     <string name="music_integrations_addons_help">"Додайте адони в стилі BitChord для пошуку в їхніх каталогах."</string>
     <string name="music_integrations_spotify_sign_in_help">"Ви входите на сторінці самого Spotify. Nuvio ніколи не бачить ваш пароль."</string>
@@ -275,14 +274,12 @@
     <string name="music_integrations_link_navidrome">"Під’єднати Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Увійдіть у Last.fm для скроблінгу."</string>
     <string name="music_integrations_relink">"Під’єднати знову"</string>
-    <string name="music_integrations_lastfm_password">"Пароль Last.fm"</string>
     <string name="music_integrations_webdav_help">"Транслюйте музичну папку з власного сервера."</string>
     <string name="music_integrations_navidrome_help">"Під’єднайте музичний сервер Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Увійти"</string>
     <string name="music_integrations_turn_scrobbling_on">"Увімкнути скроблінг"</string>
     <string name="music_integrations_turn_scrobbling_off">"Вимкнути скроблінг"</string>
     <string name="music_integrations_manage_sources">"Керувати джерелами"</string>
-    <string name="music_integrations_lastfm_privacy">"Пароль надсилається в Last.fm один раз і не зберігається. На телевізорі лишається тільки ключ сеансу."</string>
     <string name="music_integrations_lastfm_unavailable">"Вхід у Last.fm не налаштований у цій збірці."</string>
     <string name="music_integrations_open_navidrome">"Відкрити Navidrome"</string>
     <string name="music_integrations_open_webdav">"Відкрити WebDAV"</string>
@@ -464,7 +461,6 @@
     <string name="music_integrations_addons_off">"Вимкнено адонів: %1$d"</string>
     <string name="music_downloads_preparing">"Підготовка треків: %1$d…"</string>
     <string name="music_phone_setup_failed">"Не вдалося запустити сторінку налаштування для телефона."</string>
-    <string name="music_phone_lastfm_signed_in">"Вхід у Last.fm: %1$s. Скроблінг увімкнено."</string>
     <string name="music_party_channel_description">"Показується, поки триває музична вечірка"</string>
     <string name="music_party_notification_title">"Вечірка триває"</string>
     <string name="music_party_notification_text">"Гості можуть додавати пісні зі сторінки вечірки."</string>
@@ -517,7 +513,6 @@
     <string name="music_err_track_play">Не вдалося відтворити трек.</string>
     <string name="music_err_playback">Помилка відтворення: %1$s</string>
     <string name="music_err_lastfm_build">Вхід у Last.fm не налаштовано в цій збірці.</string>
-    <string name="music_err_lastfm_enter">Введіть ім\'я користувача та пароль Last.fm.</string>
     <string name="music_err_lastfm_rejected">Last.fm відхилив запит.</string>
     <string name="music_err_lastfm_http">Last.fm повернув HTTP %1$s.</string>
     <string name="music_err_spotify_expired">Вхід у Spotify більше не дійсний.</string>
@@ -558,4 +553,7 @@
     <string name="music_welcome_skip_hint">"І те, і те можна зробити пізніше кнопками облікового запису й налаштувань"</string>
     <string name="music_column_song">"Пісня"</string>
     <string name="music_column_time">"Час"</string>
+    <string name="music_lastfm_scan">Відскануйте код телефоном, а потім дозвольте доступ на сторінці Last.fm.</string>
+    <string name="music_lastfm_allow_here">Дозвольте доступ на сторінці Last.fm, а потім поверніться сюди.</string>
+    <string name="music_lastfm_open">Відкрити Last.fm</string>
 </resources>

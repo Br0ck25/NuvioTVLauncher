@@ -267,7 +267,6 @@
     <string name="music_gemini_recents">"சமீபத்தில் ஒலித்தவை"</string>
     <string name="music_integrations_setup_webdav">"WebDAV ஐ அமை"</string>
     <string name="music_integrations_add_source">"மூலத்தைச் சேர்"</string>
-    <string name="music_integrations_lastfm_username">"Last.fm பயனர்பெயர்"</string>
     <string name="music_integrations_close">"ஒருங்கிணைப்புகளை மூடு"</string>
     <string name="music_integrations_addons_help">"அவற்றின் பட்டியல்களைத் தேட BitChord பாணி ஆடான்களைச் சேர்க்கவும்."</string>
     <string name="music_integrations_spotify_sign_in_help">"Spotify-இன் சொந்தப் பக்கத்தில் உள்நுழைகிறீர்கள். உங்கள் கடவுச்சொல்லை Nuvio ஒருபோதும் பார்க்காது."</string>
@@ -276,14 +275,12 @@
     <string name="music_integrations_link_navidrome">"Navidrome ஐ இணை"</string>
     <string name="music_integrations_lastfm_help">"scrobble செய்ய Last.fm கணக்கால் உள்நுழையவும்."</string>
     <string name="music_integrations_relink">"மீண்டும் இணை"</string>
-    <string name="music_integrations_lastfm_password">"Last.fm கடவுச்சொல்"</string>
     <string name="music_integrations_webdav_help">"உங்கள் சேவையகத்தின் இசைக் கோப்புறையை ஸ்ட்ரீம் செய்யவும்."</string>
     <string name="music_integrations_navidrome_help">"Navidrome / Subsonic இசைச் சேவையகத்தை இணைக்கவும்."</string>
     <string name="music_integrations_log_in">"உள்நுழை"</string>
     <string name="music_integrations_turn_scrobbling_on">"scrobbling ஐ இயக்கு"</string>
     <string name="music_integrations_turn_scrobbling_off">"scrobbling ஐ அணை"</string>
     <string name="music_integrations_manage_sources">"மூலங்களை நிர்வகி"</string>
-    <string name="music_integrations_lastfm_privacy">"உங்கள் கடவுச்சொல் Last.fm க்கு ஒருமுறை அனுப்பப்படும்; சேமிக்கப்படாது. அமர்வு விசை மட்டும் இந்த TV இல் இருக்கும்."</string>
     <string name="music_integrations_lastfm_unavailable">"இந்தப் பதிப்பில் Last.fm உள்நுழைவு அமைக்கப்படவில்லை."</string>
     <string name="music_integrations_open_navidrome">"Navidrome ஐத் திற"</string>
     <string name="music_integrations_open_webdav">"WebDAV ஐத் திற"</string>
@@ -460,7 +457,6 @@
     <string name="music_integrations_addons_off">"அணைத்த ஆடான்கள்: %1$d"</string>
     <string name="music_downloads_preparing">"%1$d பாடல்களைத் தயார் செய்கிறது…"</string>
     <string name="music_phone_setup_failed">"ஃபோன் அமைப்புப் பக்கத்தைத் தொடங்க முடியவில்லை."</string>
-    <string name="music_phone_lastfm_signed_in">"Last.fm இல் %1$s ஆக உள்நுழைந்தீர்கள். Scrobbling ஆனில் உள்ளது."</string>
     <string name="music_party_channel_description">"கேட்கும் விருந்து திறந்திருக்கும்போது காட்டப்படும்"</string>
     <string name="music_party_notification_title">"விருந்து நடக்கிறது"</string>
     <string name="music_party_notification_text">"விருந்தினர்கள் விருந்துப் பக்கத்தில் இருந்து பாடல்களைச் சேர்க்கலாம்."</string>
@@ -513,7 +509,6 @@
     <string name="music_err_track_play">இந்தப் பாடலை இயக்க முடியவில்லை.</string>
     <string name="music_err_playback">இயக்கம் தோல்வி: %1$s</string>
     <string name="music_err_lastfm_build">இந்தப் பதிப்பில் Last.fm உள்நுழைவு அமைக்கப்படவில்லை.</string>
-    <string name="music_err_lastfm_enter">உங்கள் Last.fm பயனர்பெயரையும் கடவுச்சொல்லையும் உள்ளிடவும்.</string>
     <string name="music_err_lastfm_rejected">Last.fm கோரிக்கையை நிராகரித்தது.</string>
     <string name="music_err_lastfm_http">Last.fm HTTP %1$s திருப்பியளித்தது.</string>
     <string name="music_err_spotify_expired">Spotify உள்நுழைவு காலாவதியானது.</string>
@@ -554,4 +549,7 @@
     <string name="music_welcome_skip_hint">"இரண்டையும் பிறகு கணக்கு, அமைப்புகள் பொத்தான்களில் செய்யலாம்"</string>
     <string name="music_column_song">"பாடல்"</string>
     <string name="music_column_time">"நேரம்"</string>
+    <string name="music_lastfm_scan">உங்கள் ஃபோனில் குறியீட்டை ஸ்கேன் செய்து, Last.fm பக்கத்தில் அணுகலை அனுமதிக்கவும்.</string>
+    <string name="music_lastfm_allow_here">Last.fm பக்கத்தில் அணுகலை அனுமதித்து, பிறகு இங்கே திரும்பவும்.</string>
+    <string name="music_lastfm_open">Last.fm-ஐத் திற</string>
 </resources>

@@ -20,26 +20,22 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Album
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -47,9 +43,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.util.knownText
-import com.nuvio.tv.livetv.ui.plainError
-import com.nuvio.tv.mobile.rememberIsPhoneDevice
-import kotlinx.coroutines.launch
 
 /** Spotify, Last.fm, music sources, Navidrome and WebDAV in one place. */
 @Composable
@@ -67,14 +60,9 @@ internal fun MusicIntegrationsScreen(
     val emby by MusicEmby.config.collectAsState()
     val addons by MusicAddonRegistry.configs.collectAsState()
     val closeFocus = remember { FocusRequester() }
-    val lastFmLoginFocus = remember { FocusRequester() }
-    val scope = rememberCoroutineScope()
 
-    var lastFmUsername by remember { mutableStateOf("") }
-    var lastFmPassword by remember { mutableStateOf("") }
     var lastFmSigningIn by remember { mutableStateOf(false) }
     var lastFmMessage by remember { mutableStateOf<String?>(null) }
-    var lastFmError by remember { mutableStateOf<String?>(null) }
 
     var phoneTarget by remember { mutableStateOf<MusicPhoneTarget?>(null) }
 
@@ -182,87 +170,26 @@ internal fun MusicIntegrationsScreen(
                                 label = stringResource(R.string.music_account_sign_out),
                                 onClick = {
                                     MusicScrobbler.logout(context)
-                                    lastFmUsername = ""
-                                    lastFmPassword = ""
                                     lastFmMessage = context.getString(R.string.music_integrations_signed_out)
-                                    lastFmError = null
                                 }
                             )
                         }
                     } else {
-                        MusicPair(
-                            first = { width ->
-                                MusicTextField(
-                                    label = stringResource(R.string.music_integrations_username),
-                                    value = lastFmUsername,
-                                    placeholder = stringResource(R.string.music_integrations_lastfm_username),
-                                    onValueChange = { lastFmUsername = it },
-                                    modifier = width
-                                )
-                            },
-                            second = { width ->
-                                MusicTextField(
-                                    label = stringResource(R.string.music_integrations_password),
-                                    value = lastFmPassword,
-                                    placeholder = stringResource(R.string.music_integrations_lastfm_password),
-                                    onValueChange = { lastFmPassword = it },
-                                    password = true,
-                                    modifier = width,
-                                    downFocus = lastFmLoginFocus
-                                )
-                            }
-                        )
-                        Spacer(Modifier.height(8.dp))
-                        Text(
-                            text = stringResource(R.string.music_integrations_lastfm_privacy),
-                            color = MusicPalette.textMuted,
-                            fontSize = MusicType.Tiny,
-                            lineHeight = MusicType.SmallLine
-                        )
-                        Spacer(Modifier.height(12.dp))
                         MusicActions {
                             MusicButton(
                                 icon = Icons.Default.Favorite,
-                                label = if (lastFmSigningIn) stringResource(R.string.auth_email_signing_in)
-                                else stringResource(R.string.music_integrations_log_in),
-                                modifier = Modifier.focusRequester(lastFmLoginFocus),
-                                enabled = !lastFmSigningIn && lastFm.available,
+                                label = stringResource(R.string.music_integrations_log_in),
+                                enabled = lastFm.available,
                                 onClick = {
-                                    if (!lastFmSigningIn) {
-                                        lastFmSigningIn = true
-                                        lastFmError = null
-                                        lastFmMessage = null
-                                        scope.launch {
-                                            MusicScrobbler.login(context, lastFmUsername, lastFmPassword)
-                                                .fold(
-                                                    onSuccess = { account ->
-                                                        lastFmPassword = ""
-                                                        lastFmMessage = context.getString(R.string.music_integrations_signed_in_scrobbling, account)
-                                                        lastFmSigningIn = false
-                                                    },
-                                                    onFailure = { error ->
-                                                        lastFmError = plainError(context, error, context.getString(R.string.music_integrations_lastfm_rejected))
-                                                        lastFmSigningIn = false
-                                                    }
-                                                )
-                                        }
-                                    }
+                                    lastFmMessage = null
+                                    lastFmSigningIn = true
                                 }
-                            )
-                            if (!rememberIsPhoneDevice()) MusicButton( // This is the phone: you type here
-                                icon = Icons.Default.QrCode2,
-                                label = stringResource(R.string.music_link_with_phone),
-                                onClick = { phoneTarget = MusicPhoneTarget.LASTFM }
                             )
                         }
                     }
                     lastFmMessage?.let {
                         Spacer(Modifier.height(8.dp))
                         Text(text = knownText(it), color = MusicPalette.accent, fontSize = MusicType.Small)
-                    }
-                    lastFmError?.let {
-                        Spacer(Modifier.height(8.dp))
-                        Text(text = knownText(it), color = MusicPalette.error, fontSize = MusicType.Small)
                     }
                 }
 
@@ -308,6 +235,15 @@ internal fun MusicIntegrationsScreen(
             }
         }
         phoneTarget?.let { MusicPhoneLinkPanel(target = it, onClose = { phoneTarget = null }) }
+        if (lastFmSigningIn) {
+            MusicLastFmSignIn(
+                onClose = { lastFmSigningIn = false },
+                onSignedIn = { account ->
+                    lastFmSigningIn = false
+                    lastFmMessage = context.getString(R.string.music_integrations_signed_in_scrobbling, account)
+                }
+            )
+        }
     }
 }
 

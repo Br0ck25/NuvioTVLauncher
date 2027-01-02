@@ -267,7 +267,6 @@
     <string name="music_gemini_recents">"Redate recent"</string>
     <string name="music_integrations_setup_webdav">"Configurează WebDAV"</string>
     <string name="music_integrations_add_source">"Adaugă o sursă"</string>
-    <string name="music_integrations_lastfm_username">"Nume de utilizator Last.fm"</string>
     <string name="music_integrations_close">"Închide integrările"</string>
     <string name="music_integrations_addons_help">"Adaugă add-on-uri de tip BitChord ca să cauți în cataloagele lor."</string>
     <string name="music_integrations_spotify_sign_in_help">"Te conectezi pe pagina Spotify. Nuvio nu îți vede niciodată parola."</string>
@@ -276,14 +275,12 @@
     <string name="music_integrations_link_navidrome">"Asociază Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Conectează-te cu contul Last.fm pentru scrobbling."</string>
     <string name="music_integrations_relink">"Asociază din nou"</string>
-    <string name="music_integrations_lastfm_password">"Parola Last.fm"</string>
     <string name="music_integrations_webdav_help">"Redă în flux un folder de muzică de pe serverul tău."</string>
     <string name="music_integrations_navidrome_help">"Asociază un server de muzică Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Conectare"</string>
     <string name="music_integrations_turn_scrobbling_on">"Pornește scrobbling"</string>
     <string name="music_integrations_turn_scrobbling_off">"Oprește scrobbling"</string>
     <string name="music_integrations_manage_sources">"Gestionează sursele"</string>
-    <string name="music_integrations_lastfm_privacy">"Parola este trimisă o singură dată la Last.fm și nu este stocată niciodată. Doar cheia de sesiune rămâne pe acest TV."</string>
     <string name="music_integrations_lastfm_unavailable">"Conectarea la Last.fm nu este configurată în această versiune."</string>
     <string name="music_integrations_open_navidrome">"Deschide Navidrome"</string>
     <string name="music_integrations_open_webdav">"Deschide WebDAV"</string>
@@ -462,7 +459,6 @@
     <string name="music_integrations_addons_off">"Add-on-uri dezactivate: %1$d"</string>
     <string name="music_downloads_preparing">"Se pregătesc %1$d piese…"</string>
     <string name="music_phone_setup_failed">"Pagina de configurare pe telefon nu a putut porni."</string>
-    <string name="music_phone_lastfm_signed_in">"Conectat la Last.fm ca %1$s. Scrobbling este pornit."</string>
     <string name="music_party_channel_description">"Afișată cât timp o petrecere muzicală este deschisă"</string>
     <string name="music_party_notification_title">"Petrecerea e în toi"</string>
     <string name="music_party_notification_text">"Invitații pot adăuga melodii din pagina petrecerii."</string>
@@ -515,7 +511,6 @@
     <string name="music_err_track_play">Piesa nu a putut fi redată.</string>
     <string name="music_err_playback">Redarea a eșuat: %1$s</string>
     <string name="music_err_lastfm_build">Autentificarea Last.fm nu este configurată în această versiune.</string>
-    <string name="music_err_lastfm_enter">Introduceți numele de utilizator și parola Last.fm.</string>
     <string name="music_err_lastfm_rejected">Last.fm a respins cererea.</string>
     <string name="music_err_lastfm_http">Last.fm a returnat HTTP %1$s.</string>
     <string name="music_err_spotify_expired">Autentificarea Spotify a expirat.</string>
@@ -556,4 +551,7 @@
     <string name="music_welcome_skip_hint">"Le poți face pe amândouă mai târziu din butoanele de cont și setări"</string>
     <string name="music_column_song">"Melodie"</string>
     <string name="music_column_time">"Durată"</string>
+    <string name="music_lastfm_scan">Scanează codul cu telefonul, apoi permite accesul pe pagina Last.fm.</string>
+    <string name="music_lastfm_allow_here">Permite accesul pe pagina Last.fm, apoi revino aici.</string>
+    <string name="music_lastfm_open">Deschide Last.fm</string>
 </resources>

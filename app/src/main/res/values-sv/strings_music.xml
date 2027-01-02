@@ -265,7 +265,6 @@
     <string name="music_gemini_recents">"Nyligen spelat"</string>
     <string name="music_integrations_setup_webdav">"Konfigurera WebDAV"</string>
     <string name="music_integrations_add_source">"Lägg till en källa"</string>
-    <string name="music_integrations_lastfm_username">"Last.fm-användarnamn"</string>
     <string name="music_integrations_close">"Stäng integrationer"</string>
     <string name="music_integrations_addons_help">"Lägg till tillägg i BitChord-stil för att söka i deras kataloger."</string>
     <string name="music_integrations_spotify_sign_in_help">"Du loggar in på Spotifys egen sida. Nuvio ser aldrig ditt lösenord."</string>
@@ -274,14 +273,12 @@
     <string name="music_integrations_link_navidrome">"Koppla Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Logga in med ditt Last.fm-konto för att scrobbla."</string>
     <string name="music_integrations_relink">"Koppla om"</string>
-    <string name="music_integrations_lastfm_password">"Last.fm-lösenord"</string>
     <string name="music_integrations_webdav_help">"Strömma en musikmapp från din egen server."</string>
     <string name="music_integrations_navidrome_help">"Koppla en Navidrome-/Subsonic-musikserver."</string>
     <string name="music_integrations_log_in">"Logga in"</string>
     <string name="music_integrations_turn_scrobbling_on">"Slå på scrobbling"</string>
     <string name="music_integrations_turn_scrobbling_off">"Stäng av scrobbling"</string>
     <string name="music_integrations_manage_sources">"Hantera källor"</string>
-    <string name="music_integrations_lastfm_privacy">"Lösenordet skickas en gång till Last.fm och sparas aldrig. Bara sessionsnyckeln finns kvar på den här TV:n."</string>
     <string name="music_integrations_lastfm_unavailable">"Last.fm-inloggning är inte konfigurerad i den här versionen."</string>
     <string name="music_integrations_open_navidrome">"Öppna Navidrome"</string>
     <string name="music_integrations_open_webdav">"Öppna WebDAV"</string>
@@ -460,7 +457,6 @@
     <string name="music_integrations_addons_off">"Avstängda tillägg: %1$d"</string>
     <string name="music_downloads_preparing">"Förbereder %1$d spår…"</string>
     <string name="music_phone_setup_failed">"Det gick inte att starta telefonens konfigurationssida."</string>
-    <string name="music_phone_lastfm_signed_in">"Inloggad på Last.fm som %1$s. Scrobbling är på."</string>
     <string name="music_party_channel_description">"Visas medan en lyssningsfest är öppen"</string>
     <string name="music_party_notification_title">"Festen är igång"</string>
     <string name="music_party_notification_text">"Gäster kan lägga till låtar från festsidan."</string>
@@ -513,7 +509,6 @@
     <string name="music_err_track_play">Det gick inte att spela låten.</string>
     <string name="music_err_playback">Uppspelningen misslyckades: %1$s</string>
     <string name="music_err_lastfm_build">Last.fm-inloggning är inte inställd i den här versionen.</string>
-    <string name="music_err_lastfm_enter">Ange ditt användarnamn och lösenord för Last.fm.</string>
     <string name="music_err_lastfm_rejected">Last.fm nekade förfrågan.</string>
     <string name="music_err_lastfm_http">Last.fm svarade med HTTP %1$s.</string>
     <string name="music_err_spotify_expired">Spotify-inloggningen har gått ut.</string>
@@ -554,4 +549,7 @@
     <string name="music_welcome_skip_hint">"Du kan göra båda senare med konto- och inställningsknapparna"</string>
     <string name="music_column_song">"Låt"</string>
     <string name="music_column_time">"Tid"</string>
+    <string name="music_lastfm_scan">Skanna koden med din telefon och tillåt sedan åtkomst på Last.fm:s sida.</string>
+    <string name="music_lastfm_allow_here">Tillåt åtkomst på Last.fm:s sida och kom sedan tillbaka hit.</string>
+    <string name="music_lastfm_open">Öppna Last.fm</string>
 </resources>

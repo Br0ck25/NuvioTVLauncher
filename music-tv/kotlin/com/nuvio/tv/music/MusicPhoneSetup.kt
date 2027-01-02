@@ -25,7 +25,6 @@ import java.util.UUID
 
 enum class MusicPhoneTarget(@StringRes val label: Int, val path: String) {
     WEBDAV(R.string.music_integrations_webdav, "webdav"),
-    LASTFM(R.string.music_integrations_lastfm, "lastfm"),
     LISTENBRAINZ(R.string.music_listenbrainz, "listenbrainz"),
     EMBY(R.string.music_emby_name, "emby"),
     SOURCE(R.string.music_integrations_sources, "source"),
@@ -137,17 +136,6 @@ class MusicPhoneSetupStore internal constructor() {
                 }
                 result.map {
                     linked(app.withAppLocale().getString(R.string.music_phone_connected_to, MusicWebDav.config.value.url))
-                }
-            }
-            MusicPhoneTarget.LASTFM -> {
-                runBlocking {
-                    MusicScrobbler.login(
-                        app,
-                        fields.optString("lastfmUsername"),
-                        fields.optString("lastfmPassword")
-                    )
-                }.map { account ->
-                    linked(app.withAppLocale().getString(R.string.music_phone_lastfm_signed_in, account))
                 }
             }
             MusicPhoneTarget.LISTENBRAINZ -> {

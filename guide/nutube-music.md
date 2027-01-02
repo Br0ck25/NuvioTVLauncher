@@ -63,7 +63,7 @@ Music has its own page in the side menu, with top tabs, a queue and plain Back n
 - **Downloads and offline playback.**
 - **Synced lyrics and music videos:** follow the lyrics, then jump between the song and its video.
 - **Playlists, queue, radio and shuffle,** plus **Explore** for moods and genres and a search for any track.
-- **Last.fm scrobbling.**
+- **Last.fm scrobbling.** In Music › Integrations, pick **Log In** under Last.fm, scan the code with your phone and allow access on Last.fm's page. In the phone app the page opens by itself.
 - **Listening Party:** guests scan a code on the same Wi-Fi and add songs from a web page, with no app or account. Start it on the TV, or from the phone remote's party tab, where the queue shows who added each song. On the TV, Now Playing shows the code and the queue while the party is on.
 - **Its own YouTube sign-in,** separate from nuTube.
 

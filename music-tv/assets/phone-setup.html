@@ -70,13 +70,6 @@
         <input id="wd-pass" type="password" autocomplete="current-password" placeholder="optional">
       </div>
 
-      <div id="lastfm" class="target hidden">
-        <label for="lf-user">Username</label>
-        <input id="lf-user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Last.fm username">
-        <label for="lf-pass">Password</label>
-        <input id="lf-pass" type="password" autocomplete="current-password" placeholder="Last.fm password">
-      </div>
-
       <div id="listenbrainz" class="target hidden">
         <label for="lb-token">User token</label>
         <input id="lb-token" type="password" autocomplete="off" placeholder="From your ListenBrainz settings page">
@@ -124,7 +117,7 @@
 <script>
 (() => {
   const target = new URLSearchParams(location.search).get('target') || 'webdav';
-  if (!['webdav', 'lastfm', 'listenbrainz', 'emby', 'source', 'gemini'].includes(target)) {
+  if (!['webdav', 'listenbrainz', 'emby', 'source', 'gemini'].includes(target)) {
     document.getElementById('form').remove();
     document.getElementById('title').textContent = 'Invalid setup link';
     document.getElementById('lead').textContent = 'Open a new link from your TV.';
@@ -139,7 +132,6 @@
   const successText = document.getElementById('success-text');
   const notes = {
     webdav: 'The TV tests the folder before saving. Credentials are stored on the TV for streaming.',
-    lastfm: 'Sign in with your Last.fm account. The password is sent once to Last.fm and never stored; only the session key stays on the TV.',
     listenbrainz: 'Your token is on listenbrainz.org under Settings. Leave Server empty unless you run your own.',
     emby: 'The password is sent once to your server and never stored; only the key it gives back stays on the TV.',
     source: 'The TV tests the addon before adding it.',
@@ -147,7 +139,6 @@
   };
   const titles = {
     webdav: 'Link WebDAV',
-    lastfm: 'Link Last.fm',
     listenbrainz: 'Link ListenBrainz',
     emby: 'Link Emby or Jellyfin',
     source: 'Add a Music Source',
@@ -155,7 +146,6 @@
   };
   const leads = {
     webdav: 'Type the collection URL and credentials here instead of the TV remote.',
-    lastfm: 'Type your Last.fm username and password here instead of the TV remote.',
     listenbrainz: 'Paste your user token here instead of typing it with the TV remote.',
     emby: 'Type your server and login here instead of the TV remote.',
     source: 'Paste the addon URL here instead of typing it with the TV remote.',
@@ -181,10 +171,8 @@
       url: document.getElementById('wd-url').value.trim(),
       username: document.getElementById('wd-user').value.trim(),
       password: document.getElementById('wd-pass').value,
-      lastfmUsername: document.getElementById('lf-user').value.trim(),
       token: document.getElementById('lb-token').value.trim(),
       server: document.getElementById('lb-server').value.trim(),
-      lastfmPassword: document.getElementById('lf-pass').value,
       embyKind: document.getElementById('em-kind').value,
       embyServer: document.getElementById('em-server').value.trim(),
       embyUsername: document.getElementById('em-user').value.trim(),

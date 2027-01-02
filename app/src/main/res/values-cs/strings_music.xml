@@ -264,7 +264,6 @@
     <string name="music_gemini_recents">"Nedávno přehrané"</string>
     <string name="music_integrations_setup_webdav">"Nastavit WebDAV"</string>
     <string name="music_integrations_add_source">"Přidat zdroj"</string>
-    <string name="music_integrations_lastfm_username">"Jméno Last.fm"</string>
     <string name="music_integrations_close">"Zavřít integrace"</string>
     <string name="music_integrations_addons_help">"Přidejte doplňky typu BitChord a prohledávejte jejich katalogy."</string>
     <string name="music_integrations_spotify_sign_in_help">"Přihlásíš se na vlastní stránce Spotify. Nuvio tvoje heslo nikdy neuvidí."</string>
@@ -273,14 +272,12 @@
     <string name="music_integrations_link_navidrome">"Propojit Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Pro scrobblování se přihlaste účtem Last.fm."</string>
     <string name="music_integrations_relink">"Propojit znovu"</string>
-    <string name="music_integrations_lastfm_password">"Heslo Last.fm"</string>
     <string name="music_integrations_webdav_help">"Streamujte hudební složku z vlastního serveru."</string>
     <string name="music_integrations_navidrome_help">"Propojte hudební server Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Přihlásit se"</string>
     <string name="music_integrations_turn_scrobbling_on">"Zapnout scrobblování"</string>
     <string name="music_integrations_turn_scrobbling_off">"Vypnout scrobblování"</string>
     <string name="music_integrations_manage_sources">"Spravovat zdroje"</string>
-    <string name="music_integrations_lastfm_privacy">"Heslo se jednou odešle na Last.fm a nikdy se neukládá. Na této televizi zůstane jen klíč relace."</string>
     <string name="music_integrations_lastfm_unavailable">"Přihlášení k Last.fm není v tomto sestavení nastaveno."</string>
     <string name="music_integrations_open_navidrome">"Otevřít Navidrome"</string>
     <string name="music_integrations_open_webdav">"Otevřít WebDAV"</string>
@@ -464,7 +461,6 @@
     <string name="music_integrations_addons_off">"Vypnuté doplňky: %1$d"</string>
     <string name="music_downloads_preparing">"Příprava skladeb: %1$d…"</string>
     <string name="music_phone_setup_failed">"Stránku nastavení pro telefon se nepodařilo spustit."</string>
-    <string name="music_phone_lastfm_signed_in">"Přihlášeno k Last.fm jako %1$s. Scrobblování je zapnuto."</string>
     <string name="music_party_channel_description">"Zobrazuje se, když je otevřená poslechová párty"</string>
     <string name="music_party_notification_title">"Párty běží"</string>
     <string name="music_party_notification_text">"Hosté mohou přidávat skladby ze stránky párty."</string>
@@ -517,7 +513,6 @@
     <string name="music_err_track_play">Skladbu se nepodařilo přehrát.</string>
     <string name="music_err_playback">Přehrávání selhalo: %1$s</string>
     <string name="music_err_lastfm_build">Přihlášení k Last.fm není v této verzi nastavené.</string>
-    <string name="music_err_lastfm_enter">Zadejte své uživatelské jméno a heslo k Last.fm.</string>
     <string name="music_err_lastfm_rejected">Last.fm požadavek odmítlo.</string>
     <string name="music_err_lastfm_http">Last.fm vrátilo HTTP %1$s.</string>
     <string name="music_err_spotify_expired">Přihlášení ke Spotify vypršelo.</string>
@@ -558,4 +553,7 @@
     <string name="music_welcome_skip_hint">"Obojí můžete udělat později pomocí tlačítek účtu a nastavení"</string>
     <string name="music_column_song">"Skladba"</string>
     <string name="music_column_time">"Délka"</string>
+    <string name="music_lastfm_scan">Naskenujte kód telefonem a pak povolte přístup na stránce Last.fm.</string>
+    <string name="music_lastfm_allow_here">Povolte přístup na stránce Last.fm a pak se sem vraťte.</string>
+    <string name="music_lastfm_open">Otevřít Last.fm</string>
 </resources>

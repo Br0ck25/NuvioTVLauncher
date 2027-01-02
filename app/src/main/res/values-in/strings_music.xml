@@ -261,7 +261,6 @@
     <string name="music_gemini_recents">"Baru diputar"</string>
     <string name="music_integrations_setup_webdav">"Siapkan WebDAV"</string>
     <string name="music_integrations_add_source">"Tambah sumber"</string>
-    <string name="music_integrations_lastfm_username">"Nama pengguna Last.fm"</string>
     <string name="music_integrations_close">"Tutup integrasi"</string>
     <string name="music_integrations_addons_help">"Tambahkan addon bergaya BitChord untuk mencari katalognya."</string>
     <string name="music_integrations_spotify_sign_in_help">"Kamu masuk di halaman Spotify sendiri. Nuvio tidak pernah melihat kata sandimu."</string>
@@ -270,14 +269,12 @@
     <string name="music_integrations_link_navidrome">"Tautkan Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Masuk dengan akun Last.fm Anda untuk scrobbling."</string>
     <string name="music_integrations_relink">"Tautkan ulang"</string>
-    <string name="music_integrations_lastfm_password">"Kata sandi Last.fm"</string>
     <string name="music_integrations_webdav_help">"Putar folder musik dari server Anda sendiri."</string>
     <string name="music_integrations_navidrome_help">"Tautkan server musik Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Masuk"</string>
     <string name="music_integrations_turn_scrobbling_on">"Aktifkan scrobbling"</string>
     <string name="music_integrations_turn_scrobbling_off">"Matikan scrobbling"</string>
     <string name="music_integrations_manage_sources">"Kelola sumber"</string>
-    <string name="music_integrations_lastfm_privacy">"Kata sandi Anda dikirim sekali ke Last.fm dan tidak pernah disimpan. Hanya kunci sesi yang ada di TV ini."</string>
     <string name="music_integrations_lastfm_unavailable">"Masuk Last.fm tidak dikonfigurasi di versi ini."</string>
     <string name="music_integrations_open_navidrome">"Buka Navidrome"</string>
     <string name="music_integrations_open_webdav">"Buka WebDAV"</string>
@@ -458,7 +455,6 @@
     <string name="music_integrations_addons_off">"Addon dinonaktifkan: %1$d"</string>
     <string name="music_downloads_preparing">"Menyiapkan %1$d lagu…"</string>
     <string name="music_phone_setup_failed">"Tidak dapat memulai halaman penyiapan ponsel."</string>
-    <string name="music_phone_lastfm_signed_in">"Masuk ke Last.fm sebagai %1$s. Scrobbling aktif."</string>
     <string name="music_party_channel_description">"Ditampilkan selama pesta dengar terbuka"</string>
     <string name="music_party_notification_title">"Pesta sedang berlangsung"</string>
     <string name="music_party_notification_text">"Tamu bisa menambah lagu dari halaman pesta."</string>
@@ -511,7 +507,6 @@
     <string name="music_err_track_play">Lagu ini tidak dapat diputar.</string>
     <string name="music_err_playback">Pemutaran gagal: %1$s</string>
     <string name="music_err_lastfm_build">Login Last.fm belum diatur di versi ini.</string>
-    <string name="music_err_lastfm_enter">Masukkan nama pengguna dan kata sandi Last.fm Anda.</string>
     <string name="music_err_lastfm_rejected">Last.fm menolak permintaan.</string>
     <string name="music_err_lastfm_http">Last.fm mengembalikan HTTP %1$s.</string>
     <string name="music_err_spotify_expired">Sesi masuk Spotify sudah berakhir.</string>
@@ -552,4 +547,7 @@
     <string name="music_welcome_skip_hint">"Anda dapat melakukan keduanya nanti lewat tombol akun dan setelan"</string>
     <string name="music_column_song">"Lagu"</string>
     <string name="music_column_time">"Durasi"</string>
+    <string name="music_lastfm_scan">Pindai kode dengan ponsel Anda, lalu izinkan akses di halaman Last.fm.</string>
+    <string name="music_lastfm_allow_here">Izinkan akses di halaman Last.fm, lalu kembali ke sini.</string>
+    <string name="music_lastfm_open">Buka Last.fm</string>
 </resources>

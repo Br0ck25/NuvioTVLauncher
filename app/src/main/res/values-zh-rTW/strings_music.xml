@@ -265,7 +265,6 @@
     <string name="music_gemini_recents">"最近播放"</string>
     <string name="music_integrations_setup_webdav">"設定 WebDAV"</string>
     <string name="music_integrations_add_source">"新增來源"</string>
-    <string name="music_integrations_lastfm_username">"Last.fm 使用者名稱"</string>
     <string name="music_integrations_close">"關閉整合"</string>
     <string name="music_integrations_addons_help">"新增 BitChord 類擴充套件以搜尋其曲庫。"</string>
     <string name="music_integrations_spotify_sign_in_help">"你在 Spotify 自己的頁面登入。Nuvio 絕不會看到你的密碼。"</string>
@@ -274,14 +273,12 @@
     <string name="music_integrations_link_navidrome">"連結 Navidrome"</string>
     <string name="music_integrations_lastfm_help">"登入 Last.fm 帳戶以記錄收聽（scrobble）。"</string>
     <string name="music_integrations_relink">"重新連結"</string>
-    <string name="music_integrations_lastfm_password">"Last.fm 密碼"</string>
     <string name="music_integrations_webdav_help">"從你自己的伺服器串流音樂資料夾。"</string>
     <string name="music_integrations_navidrome_help">"連結 Navidrome / Subsonic 音樂伺服器。"</string>
     <string name="music_integrations_log_in">"登入"</string>
     <string name="music_integrations_turn_scrobbling_on">"開啟 scrobble"</string>
     <string name="music_integrations_turn_scrobbling_off">"關閉 scrobble"</string>
     <string name="music_integrations_manage_sources">"管理來源"</string>
-    <string name="music_integrations_lastfm_privacy">"你的密碼只會傳送給 Last.fm 一次，絕不儲存。這台電視只保留工作階段金鑰。"</string>
     <string name="music_integrations_lastfm_unavailable">"此版本未設定 Last.fm 登入。"</string>
     <string name="music_integrations_open_navidrome">"開啟 Navidrome"</string>
     <string name="music_integrations_open_webdav">"開啟 WebDAV"</string>
@@ -458,7 +455,6 @@
     <string name="music_integrations_addons_off">"已關閉擴充套件：%1$d"</string>
     <string name="music_downloads_preparing">"正在準備 %1$d 首曲目…"</string>
     <string name="music_phone_setup_failed">"無法啟動手機設定頁面。"</string>
-    <string name="music_phone_lastfm_signed_in">"已以 %1$s 登入 Last.fm。Scrobble 已開啟。"</string>
     <string name="music_party_channel_description">"聽歌派對進行期間顯示"</string>
     <string name="music_party_notification_title">"派對進行中"</string>
     <string name="music_party_notification_text">"賓客可從派對頁面加歌。"</string>
@@ -511,7 +507,6 @@
     <string name="music_err_track_play">無法播放這首曲目。</string>
     <string name="music_err_playback">播放失敗：%1$s</string>
     <string name="music_err_lastfm_build">此版本未設定 Last.fm 登入。</string>
-    <string name="music_err_lastfm_enter">請輸入你的 Last.fm 使用者名稱和密碼。</string>
     <string name="music_err_lastfm_rejected">Last.fm 拒絕了請求。</string>
     <string name="music_err_lastfm_http">Last.fm 傳回 HTTP %1$s。</string>
     <string name="music_err_spotify_expired">Spotify 登入已過期。</string>
@@ -552,4 +547,7 @@
     <string name="music_welcome_skip_hint">"稍後可透過帳號和設定按鈕完成這兩項"</string>
     <string name="music_column_song">"歌曲"</string>
     <string name="music_column_time">"時長"</string>
+    <string name="music_lastfm_scan">用手機掃描 QR 碼，然後在 Last.fm 頁面上允許存取。</string>
+    <string name="music_lastfm_allow_here">在 Last.fm 頁面上允許存取，然後返回這裡。</string>
+    <string name="music_lastfm_open">開啟 Last.fm</string>
 </resources>

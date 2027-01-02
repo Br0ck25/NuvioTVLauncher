@@ -265,7 +265,6 @@
     <string name="music_gemini_recents">"最近播放"</string>
     <string name="music_integrations_setup_webdav">"设置 WebDAV"</string>
     <string name="music_integrations_add_source">"添加来源"</string>
-    <string name="music_integrations_lastfm_username">"Last.fm 用户名"</string>
     <string name="music_integrations_close">"关闭集成"</string>
     <string name="music_integrations_addons_help">"添加 BitChord 类扩展以搜索其曲库。"</string>
     <string name="music_integrations_spotify_sign_in_help">"你在 Spotify 自己的页面上登录。Nuvio 绝不会看到你的密码。"</string>
@@ -274,14 +273,12 @@
     <string name="music_integrations_link_navidrome">"关联 Navidrome"</string>
     <string name="music_integrations_lastfm_help">"登录 Last.fm 账户以记录播放（scrobble）。"</string>
     <string name="music_integrations_relink">"重新关联"</string>
-    <string name="music_integrations_lastfm_password">"Last.fm 密码"</string>
     <string name="music_integrations_webdav_help">"从你自己的服务器串流音乐文件夹。"</string>
     <string name="music_integrations_navidrome_help">"关联 Navidrome / Subsonic 音乐服务器。"</string>
     <string name="music_integrations_log_in">"登录"</string>
     <string name="music_integrations_turn_scrobbling_on">"开启 scrobble"</string>
     <string name="music_integrations_turn_scrobbling_off">"关闭 scrobble"</string>
     <string name="music_integrations_manage_sources">"管理来源"</string>
-    <string name="music_integrations_lastfm_privacy">"你的密码只发送给 Last.fm 一次，从不保存。此电视上只保留会话密钥。"</string>
     <string name="music_integrations_lastfm_unavailable">"此版本未配置 Last.fm 登录。"</string>
     <string name="music_integrations_open_navidrome">"打开 Navidrome"</string>
     <string name="music_integrations_open_webdav">"打开 WebDAV"</string>
@@ -458,7 +455,6 @@
     <string name="music_integrations_addons_off">"已关闭扩展：%1$d"</string>
     <string name="music_downloads_preparing">"正在准备 %1$d 首曲目…"</string>
     <string name="music_phone_setup_failed">"无法启动手机设置页面。"</string>
-    <string name="music_phone_lastfm_signed_in">"已以 %1$s 登录 Last.fm。Scrobble 已开启。"</string>
     <string name="music_party_channel_description">"听歌派对进行期间显示"</string>
     <string name="music_party_notification_title">"派对进行中"</string>
     <string name="music_party_notification_text">"客人可从派对页面添加歌曲。"</string>
@@ -511,7 +507,6 @@
     <string name="music_err_track_play">无法播放这首曲目。</string>
     <string name="music_err_playback">播放失败：%1$s</string>
     <string name="music_err_lastfm_build">此版本未配置 Last.fm 登录。</string>
-    <string name="music_err_lastfm_enter">请输入你的 Last.fm 用户名和密码。</string>
     <string name="music_err_lastfm_rejected">Last.fm 拒绝了请求。</string>
     <string name="music_err_lastfm_http">Last.fm 返回了 HTTP %1$s。</string>
     <string name="music_err_spotify_expired">Spotify 登录已过期。</string>
@@ -552,4 +547,7 @@
     <string name="music_welcome_skip_hint">"稍后可通过账号和设置按钮完成这两项"</string>
     <string name="music_column_song">"歌曲"</string>
     <string name="music_column_time">"时长"</string>
+    <string name="music_lastfm_scan">用手机扫描二维码，然后在 Last.fm 页面上允许访问。</string>
+    <string name="music_lastfm_allow_here">在 Last.fm 页面上允许访问，然后返回这里。</string>
+    <string name="music_lastfm_open">打开 Last.fm</string>
 </resources>

@@ -82,30 +82,7 @@ internal fun MusicPhoneLinkPanel(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             val qr = rememberMusicQr(state.url)
-            Box(
-                Modifier
-                    .size(200.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(MusicLook.QrPaper)
-                    .padding(12.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                if (qr != null) {
-                    Image(
-                        bitmap = qr,
-                        contentDescription = stringResource(R.string.music_phone_qr),
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                } else {
-                    Icon(
-                        Icons.Default.QrCode2,
-                        contentDescription = null,
-                        tint = MusicPalette.background,
-                        modifier = Modifier.size(84.dp)
-                    )
-                }
-            }
+            MusicQrPaper(qr)
             Spacer(Modifier.height(10.dp))
             Text(
                 text = state.url ?: state.error?.let { knownText(it) } ?: stringResource(R.string.music_phone_starting),
@@ -148,6 +125,35 @@ internal fun MusicPhoneLinkPanel(
                 label = stringResource(R.string.music_done),
                 modifier = Modifier.focusRequester(closeFocus),
                 onClick = onClose
+            )
+        }
+    }
+}
+
+/** The code to scan on its white paper, or an icon while there is none yet. */
+@Composable
+internal fun MusicQrPaper(qr: androidx.compose.ui.graphics.ImageBitmap?) {
+    Box(
+        Modifier
+            .size(200.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(MusicLook.QrPaper)
+            .padding(12.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        if (qr != null) {
+            Image(
+                bitmap = qr,
+                contentDescription = stringResource(R.string.music_phone_qr),
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxSize()
+            )
+        } else {
+            Icon(
+                Icons.Default.QrCode2,
+                contentDescription = null,
+                tint = MusicPalette.background,
+                modifier = Modifier.size(84.dp)
             )
         }
     }

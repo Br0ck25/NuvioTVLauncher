@@ -214,14 +214,12 @@
     <string name="music_sources_prefer_title">"Preferuj odtwarzanie z addonu"</string>
     <string name="music_integrations_setup_webdav">"Skonfiguruj WebDAV"</string>
     <string name="music_integrations_add_source">"Dodaj źródło"</string>
-    <string name="music_integrations_lastfm_username">"Nazwa użytkownika Last.fm"</string>
     <string name="music_integrations_connected_to">"Połączono z %1$s"</string>
     <string name="music_integrations_close">"Zamknij integracje"</string>
     <string name="music_integrations_addons_help">"Dodaj addony w stylu BitChord, aby przeszukiwać ich katalogi."</string>
     <string name="music_integrations_link_navidrome">"Połącz Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Zaloguj się kontem Last.fm, aby scrobblować."</string>
     <string name="music_integrations_username">"Nazwa użytkownika"</string>
-    <string name="music_integrations_lastfm_password">"Hasło Last.fm"</string>
     <string name="music_integrations_webdav_help">"Streamuj folder muzyczny z własnego serwera."</string>
     <string name="music_integrations_password">"Hasło"</string>
     <string name="music_integrations_navidrome_help">"Połącz serwer muzyczny Navidrome / Subsonic."</string>
@@ -229,7 +227,6 @@
     <string name="music_integrations_turn_scrobbling_on">"Włącz scrobbling"</string>
     <string name="music_integrations_turn_scrobbling_off">"Wyłącz scrobbling"</string>
     <string name="music_integrations_manage_sources">"Zarządzaj źródłami"</string>
-    <string name="music_integrations_lastfm_privacy">"Hasło jest wysyłane raz do Last.fm i nigdy nie jest zapisywane. Na tym telewizorze pozostaje tylko klucz sesji."</string>
     <string name="music_integrations_lastfm_unavailable">"Logowanie Last.fm nie jest skonfigurowane w tej wersji."</string>
     <string name="music_integrations_open_navidrome">"Otwórz Navidrome"</string>
     <string name="music_integrations_open_webdav">"Otwórz WebDAV"</string>
@@ -418,7 +415,6 @@
     <string name="music_drive_removed">"Dostęp do Dysku Google został usunięty. Połącz ponownie."</string>
     <string name="music_phone_setup_failed">"Nie można uruchomić strony konfiguracji telefonu."</string>
     <string name="music_phone_connected_to">"Połączono z %1$s"</string>
-    <string name="music_phone_lastfm_signed_in">"Zalogowano się do Last.fm jako %1$s. Scrobbling jest włączony."</string>
     <string name="music_party_channel_description">"Wyświetlane, gdy otwarta jest grupa odsłuchowa"</string>
     <string name="music_party_notification_title">"Impreza jest na żywo"</string>
     <string name="music_party_notification_text">"Goście mogą dodawać utwory ze strony imprezy."</string>
@@ -511,7 +507,6 @@
     <string name="music_err_track_play">Nie udało się odtworzyć tego utworu.</string>
     <string name="music_err_playback">Błąd odtwarzania: %1$s</string>
     <string name="music_err_lastfm_build">Logowanie do Last.fm nie jest skonfigurowane w tej wersji.</string>
-    <string name="music_err_lastfm_enter">Wpisz nazwę użytkownika i hasło Last.fm.</string>
     <string name="music_err_lastfm_rejected">Last.fm odrzuciło żądanie.</string>
     <string name="music_err_lastfm_http">Last.fm zwróciło HTTP %1$s.</string>
     <string name="music_err_spotify_expired">Logowanie do Spotify wygasło.</string>
@@ -570,4 +565,7 @@
     <string name="music_party_add_failed">Nie udało się dodać %1$s. Spróbuj innego utworu.</string>
     <string name="music_party_vote_skip">Głosuj za pominięciem</string>
     <string name="music_party_voted">Zagłosowano za pominięciem</string>
+    <string name="music_lastfm_scan">Zeskanuj kod telefonem, a potem zezwól na dostęp na stronie Last.fm.</string>
+    <string name="music_lastfm_allow_here">Zezwól na dostęp na stronie Last.fm, a potem wróć tutaj.</string>
+    <string name="music_lastfm_open">Otwórz Last.fm</string>
 </resources>

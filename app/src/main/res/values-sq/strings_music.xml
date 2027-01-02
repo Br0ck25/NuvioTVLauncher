@@ -264,7 +264,6 @@
     <string name="music_gemini_recents">"Të luajtura së fundi"</string>
     <string name="music_integrations_setup_webdav">"Konfiguro WebDAV"</string>
     <string name="music_integrations_add_source">"Shto një burim"</string>
-    <string name="music_integrations_lastfm_username">"Emri i përdoruesit në Last.fm"</string>
     <string name="music_integrations_close">"Mbyll integrimet"</string>
     <string name="music_integrations_addons_help">"Shto shtesa të tipit BitChord për të kërkuar në katalogët e tyre."</string>
     <string name="music_integrations_spotify_sign_in_help">"Hyn në faqen e vetë Spotify. Nuvio nuk e sheh kurrë fjalëkalimin tënd."</string>
@@ -273,14 +272,12 @@
     <string name="music_integrations_link_navidrome">"Lidh Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Hyr me llogarinë Last.fm për scrobbling."</string>
     <string name="music_integrations_relink">"Rilidh"</string>
-    <string name="music_integrations_lastfm_password">"Fjalëkalimi i Last.fm"</string>
     <string name="music_integrations_webdav_help">"Transmeto një dosje muzike nga serveri yt."</string>
     <string name="music_integrations_navidrome_help">"Lidh një server muzike Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Hyr"</string>
     <string name="music_integrations_turn_scrobbling_on">"Aktivizo scrobbling"</string>
     <string name="music_integrations_turn_scrobbling_off">"Çaktivizo scrobbling"</string>
     <string name="music_integrations_manage_sources">"Menaxho burimet"</string>
-    <string name="music_integrations_lastfm_privacy">"Fjalëkalimi dërgohet një herë te Last.fm dhe nuk ruhet kurrë. Në këtë televizor mbetet vetëm çelësi i sesionit."</string>
     <string name="music_integrations_lastfm_unavailable">"Hyrja në Last.fm nuk është konfiguruar në këtë version."</string>
     <string name="music_integrations_open_navidrome">"Hap Navidrome"</string>
     <string name="music_integrations_open_webdav">"Hap WebDAV"</string>
@@ -460,7 +457,6 @@
     <string name="music_integrations_addons_off">"Shtesa të çaktivizuara: %1$d"</string>
     <string name="music_downloads_preparing">"Po përgatiten %1$d këngë…"</string>
     <string name="music_phone_setup_failed">"Faqja e konfigurimit me telefon nuk u nis dot."</string>
-    <string name="music_phone_lastfm_signed_in">"Hyre në Last.fm si %1$s. Scrobbling është aktiv."</string>
     <string name="music_party_channel_description">"Shfaqet kur një festë dëgjimi është e hapur"</string>
     <string name="music_party_notification_title">"Festa është në zhvillim"</string>
     <string name="music_party_notification_text">"Mysafirët mund të shtojnë këngë nga faqja e festës."</string>
@@ -513,7 +509,6 @@
     <string name="music_err_track_play">Kjo këngë nuk u luajt dot.</string>
     <string name="music_err_playback">Luajtja dështoi: %1$s</string>
     <string name="music_err_lastfm_build">Hyrja në Last.fm nuk është konfiguruar në këtë version.</string>
-    <string name="music_err_lastfm_enter">Shkruaj emrin e përdoruesit dhe fjalëkalimin e Last.fm.</string>
     <string name="music_err_lastfm_rejected">Last.fm e refuzoi kërkesën.</string>
     <string name="music_err_lastfm_http">Last.fm ktheu HTTP %1$s.</string>
     <string name="music_err_spotify_expired">Hyrja në Spotify ka skaduar.</string>
@@ -554,4 +549,7 @@
     <string name="music_welcome_skip_hint">"Mund t'i bësh të dyja më vonë me butonat e llogarisë dhe cilësimeve"</string>
     <string name="music_column_song">"Kënga"</string>
     <string name="music_column_time">"Koha"</string>
+    <string name="music_lastfm_scan">Skano kodin me telefonin tënd, pastaj lejo qasjen në faqen e Last.fm.</string>
+    <string name="music_lastfm_allow_here">Lejo qasjen në faqen e Last.fm, pastaj kthehu këtu.</string>
+    <string name="music_lastfm_open">Hap Last.fm</string>
 </resources>

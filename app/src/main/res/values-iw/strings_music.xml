@@ -267,7 +267,6 @@
     <string name="music_gemini_recents">"הושמעו לאחרונה"</string>
     <string name="music_integrations_setup_webdav">"הגדרת WebDAV"</string>
     <string name="music_integrations_add_source">"הוספת מקור"</string>
-    <string name="music_integrations_lastfm_username">"שם משתמש ב-Last.fm"</string>
     <string name="music_integrations_close">"סגירת שילובים"</string>
     <string name="music_integrations_addons_help">"הוסיפו תוספים בסגנון BitChord כדי לחפש בקטלוגים שלהם."</string>
     <string name="music_integrations_spotify_sign_in_help">"ההתחברות היא בדף של Spotify עצמה. Nuvio אף פעם לא רואה את הסיסמה שלך."</string>
@@ -276,14 +275,12 @@
     <string name="music_integrations_link_navidrome">"קישור Navidrome"</string>
     <string name="music_integrations_lastfm_help">"התחברו עם חשבון Last.fm כדי לתעד האזנות (scrobble)."</string>
     <string name="music_integrations_relink">"קישור מחדש"</string>
-    <string name="music_integrations_lastfm_password">"סיסמה ל-Last.fm"</string>
     <string name="music_integrations_webdav_help">"הזרמת תיקיית מוזיקה מהשרת שלך."</string>
     <string name="music_integrations_navidrome_help">"קישור שרת מוזיקה של Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"התחברות"</string>
     <string name="music_integrations_turn_scrobbling_on">"הפעלת scrobbling"</string>
     <string name="music_integrations_turn_scrobbling_off">"כיבוי scrobbling"</string>
     <string name="music_integrations_manage_sources">"ניהול מקורות"</string>
-    <string name="music_integrations_lastfm_privacy">"הסיסמה נשלחת פעם אחת ל-Last.fm ולעולם לא נשמרת. רק מפתח ההפעלה נשאר בטלוויזיה הזו."</string>
     <string name="music_integrations_lastfm_unavailable">"ההתחברות ל-Last.fm לא מוגדרת בגרסה זו."</string>
     <string name="music_integrations_open_navidrome">"פתיחת Navidrome"</string>
     <string name="music_integrations_open_webdav">"פתיחת WebDAV"</string>
@@ -464,7 +461,6 @@
     <string name="music_integrations_addons_off">"תוספים כבויים: %1$d"</string>
     <string name="music_downloads_preparing">"מכין %1$d רצועות…"</string>
     <string name="music_phone_setup_failed">"לא ניתן היה להפעיל את עמוד ההגדרה בטלפון."</string>
-    <string name="music_phone_lastfm_signed_in">"מחובר ל-Last.fm בתור %1$s. ה-scrobbling פועל."</string>
     <string name="music_party_channel_description">"מוצג כשמסיבת האזנה פתוחה"</string>
     <string name="music_party_notification_title">"המסיבה פעילה"</string>
     <string name="music_party_notification_text">"אורחים יכולים להוסיף שירים מעמוד המסיבה."</string>
@@ -517,7 +513,6 @@
     <string name="music_err_track_play">לא ניתן היה לנגן את הרצועה הזו.</string>
     <string name="music_err_playback">ההפעלה נכשלה: %1$s</string>
     <string name="music_err_lastfm_build">ההתחברות ל-Last.fm אינה מוגדרת בגרסה הזו.</string>
-    <string name="music_err_lastfm_enter">הזינו את שם המשתמש והסיסמה של Last.fm.</string>
     <string name="music_err_lastfm_rejected">Last.fm דחה את הבקשה.</string>
     <string name="music_err_lastfm_http">Last.fm החזיר HTTP %1$s.</string>
     <string name="music_err_spotify_expired">ההתחברות ל-Spotify פגה.</string>
@@ -558,4 +553,7 @@
     <string name="music_welcome_skip_hint">"אפשר לעשות את שניהם מאוחר יותר דרך לחצני החשבון וההגדרות"</string>
     <string name="music_column_song">"שיר"</string>
     <string name="music_column_time">"משך"</string>
+    <string name="music_lastfm_scan">סרקו את הקוד בטלפון ואז אשרו גישה בדף של Last.fm.</string>
+    <string name="music_lastfm_allow_here">אשרו גישה בדף של Last.fm ואז חזרו לכאן.</string>
+    <string name="music_lastfm_open">פתיחת Last.fm</string>
 </resources>

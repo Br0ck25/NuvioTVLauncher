@@ -267,7 +267,6 @@
     <string name="music_gemini_recents">"Neseniai klausyta"</string>
     <string name="music_integrations_setup_webdav">"Nustatyti WebDAV"</string>
     <string name="music_integrations_add_source">"Pridėti šaltinį"</string>
-    <string name="music_integrations_lastfm_username">"Last.fm naudotojo vardas"</string>
     <string name="music_integrations_close">"Uždaryti integracijas"</string>
     <string name="music_integrations_addons_help">"Pridėkite BitChord tipo priedų, kad ieškotumėte jų kataloguose."</string>
     <string name="music_integrations_spotify_sign_in_help">"Prisijungi pačios „Spotify“ puslapyje. „Nuvio“ niekada nemato tavo slaptažodžio."</string>
@@ -276,14 +275,12 @@
     <string name="music_integrations_link_navidrome">"Susieti Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Prisijunkite su Last.fm paskyra, kad būtų registruojama klausymo istorija."</string>
     <string name="music_integrations_relink">"Susieti iš naujo"</string>
-    <string name="music_integrations_lastfm_password">"Last.fm slaptažodis"</string>
     <string name="music_integrations_webdav_help">"Transliuokite muzikos aplanką iš savo serverio."</string>
     <string name="music_integrations_navidrome_help">"Susiekite Navidrome / Subsonic muzikos serverį."</string>
     <string name="music_integrations_log_in">"Prisijungti"</string>
     <string name="music_integrations_turn_scrobbling_on">"Įjungti klausymo registravimą"</string>
     <string name="music_integrations_turn_scrobbling_off">"Išjungti klausymo registravimą"</string>
     <string name="music_integrations_manage_sources">"Tvarkyti šaltinius"</string>
-    <string name="music_integrations_lastfm_privacy">"Slaptažodis į Last.fm siunčiamas vieną kartą ir niekada neišsaugomas. Šiame televizoriuje lieka tik seanso raktas."</string>
     <string name="music_integrations_lastfm_unavailable">"Šioje versijoje prisijungimas prie Last.fm nesukonfigūruotas."</string>
     <string name="music_integrations_open_navidrome">"Atidaryti Navidrome"</string>
     <string name="music_integrations_open_webdav">"Atidaryti WebDAV"</string>
@@ -464,7 +461,6 @@
     <string name="music_integrations_addons_off">"Išjungta priedų: %1$d"</string>
     <string name="music_downloads_preparing">"Ruošiama kūrinių: %1$d…"</string>
     <string name="music_phone_setup_failed">"Nepavyko paleisti telefono sąrankos puslapio."</string>
-    <string name="music_phone_lastfm_signed_in">"Prie Last.fm prisijungta kaip %1$s. Klausymo registravimas įjungtas."</string>
     <string name="music_party_channel_description">"Rodoma, kol vyksta klausymo vakarėlis"</string>
     <string name="music_party_notification_title">"Vakarėlis vyksta"</string>
     <string name="music_party_notification_text">"Svečiai gali pridėti dainų vakarėlio puslapyje."</string>
@@ -517,7 +513,6 @@
     <string name="music_err_track_play">Nepavyko paleisti šio kūrinio.</string>
     <string name="music_err_playback">Atkūrimas nepavyko: %1$s</string>
     <string name="music_err_lastfm_build">Prisijungimas prie „Last.fm“ šioje versijoje nesukonfigūruotas.</string>
-    <string name="music_err_lastfm_enter">Įveskite „Last.fm“ naudotojo vardą ir slaptažodį.</string>
     <string name="music_err_lastfm_rejected">„Last.fm“ atmetė užklausą.</string>
     <string name="music_err_lastfm_http">„Last.fm“ grąžino HTTP %1$s.</string>
     <string name="music_err_spotify_expired">„Spotify“ prisijungimas nebegalioja.</string>
@@ -558,4 +553,7 @@
     <string name="music_welcome_skip_hint">"Abu veiksmus galėsite atlikti vėliau paskyros ir nustatymų mygtukais"</string>
     <string name="music_column_song">"Daina"</string>
     <string name="music_column_time">"Trukmė"</string>
+    <string name="music_lastfm_scan">Nuskaitykite kodą telefonu ir leiskite prieigą Last.fm puslapyje.</string>
+    <string name="music_lastfm_allow_here">Leiskite prieigą Last.fm puslapyje, tada grįžkite čia.</string>
+    <string name="music_lastfm_open">Atidaryti Last.fm</string>
 </resources>

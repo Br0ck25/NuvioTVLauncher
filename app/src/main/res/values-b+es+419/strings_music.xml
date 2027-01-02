@@ -233,12 +233,10 @@
     <string name="music_gemini_playlists">"Playlists"</string>
     <string name="music_integrations_setup_webdav">"Configurar WebDAV"</string>
     <string name="music_integrations_add_source">"Agregar una fuente"</string>
-    <string name="music_integrations_lastfm_username">"Usuario de Last.fm"</string>
     <string name="music_integrations_connected_to">"Conectado a %1$s"</string>
     <string name="music_integrations_close">"Cerrar integraciones"</string>
     <string name="music_integrations_link_navidrome">"Conectar Navidrome"</string>
     <string name="music_integrations_relink">"Volver a vincular"</string>
-    <string name="music_integrations_lastfm_password">"Contraseña de Last.fm"</string>
     <string name="music_integrations_navidrome_help">"Conecta un servidor de música Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Iniciar sesión"</string>
     <string name="music_integrations_turn_scrobbling_on">"Activar scrobbling"</string>
@@ -429,7 +427,6 @@
     <string name="music_spotify_both_ways">"Las canciones a las que les das o quitas me gusta en Nuvio también cambian en Spotify, y viceversa."</string>
     <string name="music_integrations_lastfm_help">"Inicia sesión con tu cuenta de Last.fm para hacer scrobbling."</string>
     <string name="music_integrations_webdav_help">"Reproduce una carpeta de música desde tu propio servidor."</string>
-    <string name="music_integrations_lastfm_privacy">"Tu contraseña se envía una vez a Last.fm y nunca se guarda. Solo la clave de sesión queda en este televisor."</string>
     <string name="music_integrations_lastfm_unavailable">"El inicio de sesión de Last.fm no está configurado en esta versión."</string>
     <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, importación de playlists y tu propio servidor."</string>
     <string name="music_account_scan_or_go">"Escanea el código con tu teléfono o ve a %1$s e ingresa:"</string>
@@ -478,7 +475,6 @@
     <string name="music_drive_already_there">"Todo ya está en Drive (%1$d ya estaban)."</string>
     <string name="music_drive_no_refresh">"Google no devolvió un token de actualización. Intenta conectarlo de nuevo."</string>
     <string name="music_drive_removed">"Se quitó el acceso a Google Drive. Conéctalo de nuevo."</string>
-    <string name="music_phone_lastfm_signed_in">"Sesión iniciada en Last.fm como %1$s. El scrobbling está activado."</string>
     <string name="music_err_addon_manifest">No se pudo leer el manifiesto del addon.</string>
     <string name="music_err_addon_url">Esa no es una URL de addon válida.</string>
     <string name="music_err_addon_bitchord">Este addon exige la verificación de la app BitChord, que Nuvio no puede ofrecer.</string>
@@ -515,7 +511,6 @@
     <string name="music_err_track_play">No se pudo reproducir esta canción.</string>
     <string name="music_err_playback">Error de reproducción: %1$s</string>
     <string name="music_err_lastfm_build">El inicio de sesión de Last.fm no está configurado en esta versión.</string>
-    <string name="music_err_lastfm_enter">Ingresa tu usuario y contraseña de Last.fm.</string>
     <string name="music_err_lastfm_rejected">Last.fm rechazó la solicitud.</string>
     <string name="music_err_lastfm_http">Last.fm devolvió HTTP %1$s.</string>
     <string name="music_err_spotify_expired">La sesión de Spotify venció.</string>
@@ -560,4 +555,7 @@
     <string name="music_welcome_skip_hint">"Puedes hacer ambas cosas después con los botones de cuenta y configuración"</string>
     <string name="music_column_song">"Canción"</string>
     <string name="music_column_time">"Duración"</string>
+    <string name="music_lastfm_scan">Escanea el código con tu teléfono y permite el acceso en la página de Last.fm.</string>
+    <string name="music_lastfm_allow_here">Permite el acceso en la página de Last.fm y vuelve aquí.</string>
+    <string name="music_lastfm_open">Abrir Last.fm</string>
 </resources>

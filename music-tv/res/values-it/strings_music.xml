@@ -214,14 +214,12 @@
     <string name="music_sources_prefer_title">"Preferisci la riproduzione dall’addon"</string>
     <string name="music_integrations_setup_webdav">"Configura WebDAV"</string>
     <string name="music_integrations_add_source">"Aggiungi una fonte"</string>
-    <string name="music_integrations_lastfm_username">"Nome utente Last.fm"</string>
     <string name="music_integrations_connected_to">"Connesso a %1$s"</string>
     <string name="music_integrations_close">"Chiudi integrazioni"</string>
     <string name="music_integrations_addons_help">"Aggiungi addon in stile BitChord per cercare nei loro cataloghi."</string>
     <string name="music_integrations_link_navidrome">"Collega Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Accedi con il tuo account Last.fm per fare scrobbling."</string>
     <string name="music_integrations_username">"Nome utente"</string>
-    <string name="music_integrations_lastfm_password">"Password Last.fm"</string>
     <string name="music_integrations_webdav_help">"Riproduci una cartella musicale dal tuo server."</string>
     <string name="music_integrations_password">"Password"</string>
     <string name="music_integrations_navidrome_help">"Collega un server musicale Navidrome / Subsonic."</string>
@@ -229,7 +227,6 @@
     <string name="music_integrations_turn_scrobbling_on">"Attiva scrobbling"</string>
     <string name="music_integrations_turn_scrobbling_off">"Disattiva scrobbling"</string>
     <string name="music_integrations_manage_sources">"Gestisci fonti"</string>
-    <string name="music_integrations_lastfm_privacy">"La password viene inviata una sola volta a Last.fm e non viene mai salvata. Solo la chiave di sessione resta su questo televisore."</string>
     <string name="music_integrations_lastfm_unavailable">"L’accesso a Last.fm non è configurato in questa versione."</string>
     <string name="music_integrations_open_navidrome">"Apri Navidrome"</string>
     <string name="music_integrations_open_webdav">"Apri WebDAV"</string>
@@ -416,7 +413,6 @@
     <string name="music_drive_removed">"L'accesso a Google Drive è stato rimosso. Connettiti di nuovo."</string>
     <string name="music_phone_setup_failed">"Impossibile avviare la pagina di configurazione del telefono."</string>
     <string name="music_phone_connected_to">"Connesso a %1$s"</string>
-    <string name="music_phone_lastfm_signed_in">"Accesso a Last.fm come %1$s. Lo scrobbling è attivo."</string>
     <string name="music_party_channel_description">"Visualizzato mentre un gruppo di ascolto è aperto"</string>
     <string name="music_party_notification_title">"La festa è in diretta"</string>
     <string name="music_party_notification_text">"Gli ospiti possono aggiungere brani dalla pagina della festa."</string>
@@ -507,7 +503,6 @@
     <string name="music_err_track_play">Impossibile riprodurre questo brano.</string>
     <string name="music_err_playback">Riproduzione non riuscita: %1$s</string>
     <string name="music_err_lastfm_build">L\'accesso a Last.fm non è configurato in questa versione.</string>
-    <string name="music_err_lastfm_enter">Inserisci nome utente e password di Last.fm.</string>
     <string name="music_err_lastfm_rejected">Last.fm ha rifiutato la richiesta.</string>
     <string name="music_err_lastfm_http">Last.fm ha restituito HTTP %1$s.</string>
     <string name="music_err_spotify_expired">L\'accesso a Spotify è scaduto.</string>
@@ -566,4 +561,7 @@
     <string name="music_party_add_failed">Impossibile aggiungere %1$s. Prova un altro brano.</string>
     <string name="music_party_vote_skip">Vota per saltare</string>
     <string name="music_party_voted">Hai votato per saltare</string>
+    <string name="music_lastfm_scan">Scansiona il codice con il telefono, poi consenti l\'accesso nella pagina di Last.fm.</string>
+    <string name="music_lastfm_allow_here">Consenti l\'accesso nella pagina di Last.fm, poi torna qui.</string>
+    <string name="music_lastfm_open">Apri Last.fm</string>
 </resources>

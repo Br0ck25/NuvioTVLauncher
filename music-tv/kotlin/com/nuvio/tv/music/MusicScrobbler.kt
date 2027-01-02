@@ -24,6 +24,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.FormBody
 import okhttp3.Request
+import org.json.JSONException
 import org.json.JSONObject
 import java.io.IOException
 import java.security.MessageDigest
@@ -48,13 +49,18 @@ data class LastFmConfig(
         get() = BuildConfig.LASTFM_API_KEY.isNotBlank() && BuildConfig.LASTFM_SECRET.isNotBlank()
 }
 
+/** A sign-in that waits to be allowed: [url] is Last.fm's page for it. */
+data class LastFmSignIn(val token: String, val url: String)
+
+/** Last.fm said no, with its own error number. */
+internal class LastFmError(val code: Int, message: String) : IOException(message)
+
 /**
  * Last.fm scrobbling for the Music section.
  *
- * The user signs in with their Last.fm username and password once; [login] exchanges those for a
- * session key through `auth.getMobileSession` and stores only that key. A track is scrobbled once
- * it passes half its duration (or four minutes, whichever comes first) and is at least 30 seconds
- * long.
+ * The user allows the app once on Last.fm's own page ([startSignIn], [finishSignIn]); only the session key that gives is
+ * stored. A track is scrobbled once it passes half its duration (or four minutes, whichever comes first) and is at least
+ * 30 seconds long.
  */
 class MusicScrobblerStore internal constructor(private val library: MusicRuntime) {
     private val TAG = "MusicScrobbler"
@@ -64,6 +70,8 @@ class MusicScrobblerStore internal constructor(private val library: MusicRuntime
     private val KEY_SESSION = "session_key"
     private val KEY_ENABLED = "enabled"
     private val ENDPOINT = "https://ws.audioscrobbler.com/2.0/"
+    /** Last.fm's error for a token nobody has allowed yet. */
+    private val NOT_ALLOWED_YET = 14
 
     private val _config = MutableStateFlow(LastFmConfig())
     val config: StateFlow<LastFmConfig> = _config.asStateFlow()
@@ -106,43 +114,45 @@ class MusicScrobblerStore internal constructor(private val library: MusicRuntime
         }
     }
 
+    /** The app's Last.fm key and secret, and where it asks. A test sets its own. */
+    internal var credentials = BuildConfig.LASTFM_API_KEY.trim() to BuildConfig.LASTFM_SECRET.trim()
+    internal var endpoint = ENDPOINT
+
     /**
-     * Signs in with Last.fm and enables scrobbling.
-     *
-     * Returns the account name on success, or a failure carrying the message Last.fm returned.
+     * Starts a sign-in: the page on which the person allows this app on their account. Last.fm takes a typed name and
+     * password only from keys it has changed by hand (error 4 for every other one), so there is no form for those.
      */
-    suspend fun login(context: Context, username: String, password: String): Result<String> =
-        withContext(Dispatchers.IO) {
-            val apiKey = BuildConfig.LASTFM_API_KEY.trim()
-            val secret = BuildConfig.LASTFM_SECRET.trim()
-            if (apiKey.isBlank() || secret.isBlank()) {
-                return@withContext Result.failure(
-                    IllegalStateException("Last.fm login isn't configured for this build.")
-                )
-            }
-            val name = username.trim()
-            if (name.isBlank() || password.isBlank()) {
-                return@withContext Result.failure(
-                    IllegalArgumentException("Enter your Last.fm username and password.")
-                )
-            }
-            runCatching {
-                val body = execute(
-                    params = linkedMapOf(
-                        "method" to "auth.getMobileSession",
-                        "api_key" to apiKey,
-                        "username" to name,
-                        "password" to password
-                    ),
-                    secret = secret
-                )
-                val session = JSONObject(body).getJSONObject("session")
-                val account = session.optString("name").takeIf { it.isNotBlank() } ?: name
-                val key = session.getString("key")
-                saveSession(context, account, key, enabled = true)
-                account
-            }
+    suspend fun startSignIn(): Result<LastFmSignIn> = withContext(Dispatchers.IO) {
+        val (apiKey, secret) = credentials
+        if (apiKey.isBlank() || secret.isBlank()) {
+            return@withContext Result.failure(IllegalStateException("Last.fm login isn't configured for this build."))
         }
+        runCatching {
+            val token = JSONObject(execute(mapOf("method" to "auth.getToken", "api_key" to apiKey), secret)).getString("token")
+            LastFmSignIn(token, "https://www.last.fm/api/auth/?api_key=$apiKey&token=$token")
+        }
+    }
+
+    /**
+     * Signs in and turns scrobbling on once [token] was allowed: the account's name, or null while it wasn't yet (or
+     * Last.fm couldn't be reached just now). Fails when the token can't be used any more.
+     */
+    suspend fun finishSignIn(context: Context, token: String): Result<String?> = withContext(Dispatchers.IO) {
+        val (apiKey, secret) = credentials
+        try {
+            val body = execute(mapOf("method" to "auth.getSession", "api_key" to apiKey, "token" to token), secret)
+            val session = JSONObject(body).getJSONObject("session")
+            val account = session.getString("name")
+            saveSession(context, account, session.getString("key"), enabled = true)
+            Result.success(account)
+        } catch (e: LastFmError) {
+            if (e.code == NOT_ALLOWED_YET) Result.success(null) else Result.failure(e)
+        } catch (e: IOException) {
+            Result.success(null)
+        } catch (e: JSONException) {
+            Result.failure(e)
+        }
+    }
 
     fun setEnabled(context: Context, enabled: Boolean) {
         if (enabled && !_config.value.configured) return
@@ -293,7 +303,7 @@ class MusicScrobblerStore internal constructor(private val library: MusicRuntime
             add("format", "json")
         }.build()
         val request = Request.Builder()
-            .url(ENDPOINT)
+            .url(endpoint)
             .post(form)
             .header("User-Agent", "NuvioOne/1.0")
             .build()
@@ -305,7 +315,7 @@ class MusicScrobblerStore internal constructor(private val library: MusicRuntime
                 val error = runCatching { JSONObject(body) }.getOrNull()
                 val message = error?.optString("message").orEmpty()
                     .ifBlank { "Last.fm rejected the request." }
-                throw IOException(message)
+                throw LastFmError(error?.optInt("error") ?: 0, message)
             }
             if (!response.isSuccessful) {
                 throw IOException("Last.fm returned HTTP ${response.code}.")

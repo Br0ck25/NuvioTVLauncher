@@ -214,14 +214,12 @@
     <string name="music_sources_prefer_title">"Eklenti oynatmayı tercih et"</string>
     <string name="music_integrations_setup_webdav">"WebDAV’ı ayarla"</string>
     <string name="music_integrations_add_source">"Kaynak ekle"</string>
-    <string name="music_integrations_lastfm_username">"Last.fm kullanıcı adı"</string>
     <string name="music_integrations_connected_to">"%1$s ile bağlı"</string>
     <string name="music_integrations_close">"Entegrasyonları kapat"</string>
     <string name="music_integrations_addons_help">"Kataloglarında arama yapmak için BitChord tarzı eklentiler ekleyin."</string>
     <string name="music_integrations_link_navidrome">"Navidrome bağla"</string>
     <string name="music_integrations_lastfm_help">"Scrobble yapmak için Last.fm hesabınızla giriş yapın."</string>
     <string name="music_integrations_username">"Kullanıcı adı"</string>
-    <string name="music_integrations_lastfm_password">"Last.fm parolası"</string>
     <string name="music_integrations_webdav_help">"Kendi sunucunuzdan bir müzik klasörü yayınlayın."</string>
     <string name="music_integrations_password">"Parola"</string>
     <string name="music_integrations_navidrome_help">"Navidrome / Subsonic müzik sunucusu bağlayın."</string>
@@ -229,7 +227,6 @@
     <string name="music_integrations_turn_scrobbling_on">"Scrobbling’i aç"</string>
     <string name="music_integrations_turn_scrobbling_off">"Scrobbling’i kapat"</string>
     <string name="music_integrations_manage_sources">"Kaynakları yönet"</string>
-    <string name="music_integrations_lastfm_privacy">"Parolanız Last.fm’e bir kez gönderilir ve hiç saklanmaz. Bu televizyonda yalnızca oturum anahtarı kalır."</string>
     <string name="music_integrations_lastfm_unavailable">"Last.fm girişi bu sürümde yapılandırılmamış."</string>
     <string name="music_integrations_open_navidrome">"Navidrome’u aç"</string>
     <string name="music_integrations_open_webdav">"WebDAV’ı aç"</string>
@@ -416,7 +413,6 @@
     <string name="music_drive_removed">"Google Drive erişimi kaldırıldı. Tekrar bağlanın."</string>
     <string name="music_phone_setup_failed">"Telefon kurulum sayfası başlatılamadı."</string>
     <string name="music_phone_connected_to">"%1$s'ye bağlanıldı"</string>
-    <string name="music_phone_lastfm_signed_in">"Last.fm'e %1$s olarak giriş yaptım. Skroblama açık."</string>
     <string name="music_party_channel_description">"Dinleme partisi açıkken gösterilir"</string>
     <string name="music_party_notification_title">"Parti canlı"</string>
     <string name="music_party_notification_text">"Konuklar parti sayfasından şarkı ekleyebilirler."</string>
@@ -507,7 +503,6 @@
     <string name="music_err_track_play">Bu parça çalınamadı.</string>
     <string name="music_err_playback">Oynatma başarısız: %1$s</string>
     <string name="music_err_lastfm_build">Last.fm girişi bu sürümde yapılandırılmamış.</string>
-    <string name="music_err_lastfm_enter">Last.fm kullanıcı adınızı ve parolanızı girin.</string>
     <string name="music_err_lastfm_rejected">Last.fm isteği reddetti.</string>
     <string name="music_err_lastfm_http">Last.fm HTTP %1$s döndürdü.</string>
     <string name="music_err_spotify_expired">Spotify oturumunun süresi doldu.</string>
@@ -566,4 +561,7 @@
     <string name="music_party_add_failed">%1$s eklenemedi. Başka bir şarkı dene.</string>
     <string name="music_party_vote_skip">Atlamak İçin Oy Ver</string>
     <string name="music_party_voted">Atlamak için oy verdin</string>
+    <string name="music_lastfm_scan">Kodu telefonunuzla tarayın, ardından Last.fm sayfasında erişime izin verin.</string>
+    <string name="music_lastfm_allow_here">Last.fm sayfasında erişime izin verin, ardından buraya dönün.</string>
+    <string name="music_lastfm_open">Last.fm\'i Aç</string>
 </resources>

@@ -266,7 +266,6 @@
     <string name="music_gemini_recents">"Nedavno puštano"</string>
     <string name="music_integrations_setup_webdav">"Podesi WebDAV"</string>
     <string name="music_integrations_add_source">"Dodaj izvor"</string>
-    <string name="music_integrations_lastfm_username">"Last.fm korisničko ime"</string>
     <string name="music_integrations_close">"Zatvori integracije"</string>
     <string name="music_integrations_addons_help">"Dodajte dodatke u BitChord stilu da biste pretraživali njihove kataloge."</string>
     <string name="music_integrations_spotify_sign_in_help">"Prijavljuješ se na Spotify-jevoj stranici. Nuvio nikada ne vidi tvoju lozinku."</string>
@@ -275,14 +274,12 @@
     <string name="music_integrations_link_navidrome">"Poveži Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Prijavite se Last.fm nalogom da biste koristili scrobbling."</string>
     <string name="music_integrations_relink">"Poveži ponovo"</string>
-    <string name="music_integrations_lastfm_password">"Last.fm lozinka"</string>
     <string name="music_integrations_webdav_help">"Strimujte muzički folder sa sopstvenog servera."</string>
     <string name="music_integrations_navidrome_help">"Povežite Navidrome / Subsonic muzički server."</string>
     <string name="music_integrations_log_in">"Prijavi se"</string>
     <string name="music_integrations_turn_scrobbling_on">"Uključi scrobbling"</string>
     <string name="music_integrations_turn_scrobbling_off">"Isključi scrobbling"</string>
     <string name="music_integrations_manage_sources">"Upravljaj izvorima"</string>
-    <string name="music_integrations_lastfm_privacy">"Lozinka se šalje Last.fm samo jednom i nikad se ne čuva. Na televizoru ostaje samo ključ sesije."</string>
     <string name="music_integrations_lastfm_unavailable">"Prijava na Last.fm nije podešena u ovoj verziji."</string>
     <string name="music_integrations_open_navidrome">"Otvori Navidrome"</string>
     <string name="music_integrations_open_webdav">"Otvori WebDAV"</string>
@@ -461,7 +458,6 @@
     <string name="music_integrations_addons_off">"Isključenih dodataka: %1$d"</string>
     <string name="music_downloads_preparing">"Priprema se pesama: %1$d…"</string>
     <string name="music_phone_setup_failed">"Nije bilo moguće pokrenuti stranicu za podešavanje telefonom."</string>
-    <string name="music_phone_lastfm_signed_in">"Prijavljeni ste na Last.fm kao %1$s. Scrobbling je uključen."</string>
     <string name="music_party_channel_description">"Prikazuje se dok je muzička žurka otvorena"</string>
     <string name="music_party_notification_title">"Žurka je u toku"</string>
     <string name="music_party_notification_text">"Gosti mogu dodavati pesme sa stranice žurke."</string>
@@ -515,7 +511,6 @@
     <string name="music_err_track_play">Nije bilo moguće pustiti ovu pesmu.</string>
     <string name="music_err_playback">Reprodukcija nije uspela: %1$s</string>
     <string name="music_err_lastfm_build">Prijava na Last.fm nije podešena u ovoj verziji.</string>
-    <string name="music_err_lastfm_enter">Unesite korisničko ime i lozinku za Last.fm.</string>
     <string name="music_err_lastfm_rejected">Last.fm je odbio zahtev.</string>
     <string name="music_err_lastfm_http">Last.fm je vratio HTTP %1$s.</string>
     <string name="music_err_spotify_expired">Prijava na Spotify je istekla.</string>
@@ -556,4 +551,7 @@
     <string name="music_welcome_skip_hint">"Oboje možete uraditi kasnije pomoću dugmadi za nalog i podešavanja"</string>
     <string name="music_column_song">"Pesma"</string>
     <string name="music_column_time">"Trajanje"</string>
+    <string name="music_lastfm_scan">Skenirajte kod telefonom, pa dozvolite pristup na stranici Last.fm-a.</string>
+    <string name="music_lastfm_allow_here">Dozvolite pristup na stranici Last.fm-a, pa se vratite ovde.</string>
+    <string name="music_lastfm_open">Otvori Last.fm</string>
 </resources>

@@ -267,7 +267,6 @@
     <string name="music_gemini_recents">"最近再生した項目"</string>
     <string name="music_integrations_setup_webdav">"WebDAVを設定"</string>
     <string name="music_integrations_add_source">"ソースを追加"</string>
-    <string name="music_integrations_lastfm_username">"Last.fm ユーザー名"</string>
     <string name="music_integrations_close">"連携を閉じる"</string>
     <string name="music_integrations_addons_help">"BitChord形式のアドオンを追加して、そのカタログを検索します。"</string>
     <string name="music_integrations_spotify_sign_in_help">"Spotifyのページでサインインします。Nuvioがパスワードを見ることはありません。"</string>
@@ -276,14 +275,12 @@
     <string name="music_integrations_link_navidrome">"Navidromeを連携"</string>
     <string name="music_integrations_lastfm_help">"Last.fmアカウントでログインすると scrobble できます。"</string>
     <string name="music_integrations_relink">"再連携"</string>
-    <string name="music_integrations_lastfm_password">"Last.fm パスワード"</string>
     <string name="music_integrations_webdav_help">"自分のサーバーの音楽フォルダから再生します。"</string>
     <string name="music_integrations_navidrome_help">"Navidrome / Subsonic 音楽サーバーを連携します。"</string>
     <string name="music_integrations_log_in">"ログイン"</string>
     <string name="music_integrations_turn_scrobbling_on">"scrobble をオンにする"</string>
     <string name="music_integrations_turn_scrobbling_off">"scrobble をオフにする"</string>
     <string name="music_integrations_manage_sources">"ソースを管理"</string>
-    <string name="music_integrations_lastfm_privacy">"パスワードは Last.fm に一度だけ送信され、保存されません。このTVに残るのはセッションキーだけです。"</string>
     <string name="music_integrations_lastfm_unavailable">"このビルドでは Last.fm のサインインが設定されていません。"</string>
     <string name="music_integrations_open_navidrome">"Navidromeを開く"</string>
     <string name="music_integrations_open_webdav">"WebDAVを開く"</string>
@@ -458,7 +455,6 @@
     <string name="music_integrations_addons_off">"オフのアドオン: %1$d"</string>
     <string name="music_downloads_preparing">"%1$d曲を準備中…"</string>
     <string name="music_phone_setup_failed">"スマホ設定ページを開始できませんでした。"</string>
-    <string name="music_phone_lastfm_signed_in">"%1$sとして Last.fm にサインインしました。scrobble はオンです。"</string>
     <string name="music_party_channel_description">"リスニングパーティーの開催中に表示されます"</string>
     <string name="music_party_notification_title">"パーティー開催中"</string>
     <string name="music_party_notification_text">"ゲストはパーティーページから曲を追加できます。"</string>
@@ -511,7 +507,6 @@
     <string name="music_err_track_play">この曲を再生できませんでした。</string>
     <string name="music_err_playback">再生に失敗しました: %1$s</string>
     <string name="music_err_lastfm_build">このビルドではLast.fmのログインが設定されていません。</string>
-    <string name="music_err_lastfm_enter">Last.fmのユーザー名とパスワードを入力してください。</string>
     <string name="music_err_lastfm_rejected">Last.fmがリクエストを拒否しました。</string>
     <string name="music_err_lastfm_http">Last.fmがHTTP %1$sを返しました。</string>
     <string name="music_err_spotify_expired">Spotifyのサインインの有効期限が切れました。</string>
@@ -552,4 +547,7 @@
     <string name="music_welcome_skip_hint">"どちらも後からアカウントボタンと設定ボタンで行えます"</string>
     <string name="music_column_song">"曲"</string>
     <string name="music_column_time">"時間"</string>
+    <string name="music_lastfm_scan">スマートフォンでコードをスキャンし、Last.fmのページでアクセスを許可してください。</string>
+    <string name="music_lastfm_allow_here">Last.fmのページでアクセスを許可してから、ここに戻ってください。</string>
+    <string name="music_lastfm_open">Last.fmを開く</string>
 </resources>
