@@ -85,16 +85,22 @@ class PlayerWindowTest {
         compose.onNodeWithText("Player page").assertIsDisplayed()
     }
 
-    @Test fun `a TV's window is for nuTube, not for films`() {
-        assertFalse(MobileMode.phoneDevice)
-        assertTrue(PlayerWindow.canShrink(player()))
-        assertFalse(PlayerWindow.canShrink(player(nuTube = false)))
+    @Test fun `the window is for nuTube and for films, on a TV and on a phone`() {
+        for (phone in listOf(false, true)) {
+            MobileMode.phoneDevice = phone
+            assertTrue(PlayerWindow.canShrink(player()))
+            assertTrue(PlayerWindow.canShrink(player(nuTube = false)))
+        }
     }
 
-    @Test fun `a phone's window is for both`() {
-        MobileMode.phoneDevice = true
-        assertTrue(PlayerWindow.canShrink(player()))
-        assertTrue(PlayerWindow.canShrink(player(nuTube = false)))
+    @Test fun `on a TV a film goes to the window and back without stopping`() {
+        val film = player(nuTube = false)
+        compose.runOnIdle { assertTrue(PlayerWindow.shrink(context, film)) }
+        compose.onNodeWithText("Home page").assertIsDisplayed()
+        assertTrue(PlayerWindow.shows(film))
+        compose.runOnIdle { PlayerWindow.session!!.expand() }
+        compose.onNodeWithText("Player page").assertIsDisplayed()
+        verify(exactly = 0) { film.stopAndRelease() }
     }
 
     @Test fun `on a phone nuTube's window keeps its player, and the sound still goes on behind a turned-off screen`() {

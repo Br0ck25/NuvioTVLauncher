@@ -6,7 +6,7 @@
     <string name="pip_close">Sluiten</string>
     <string name="pip_hold_back_hint">Houd &lt;b&gt;Terug&lt;/b&gt; voor bediening</string>
     <string name="pip_size_title">Grootte van beeld-in-beeld</string>
-    <string name="pip_size_sub">Hoe groot het kleine venster is, voor nuTube en Live TV. Houd Terug ingedrukt terwijl het in beeld is voor de knoppen: pauze, volledig scherm, verplaatsen en sluiten.</string>
+    <string name="pip_size_sub">Hoe groot het kleine venster is. Houd Terug ingedrukt terwijl het in beeld is voor de knoppen: pauze, volledig scherm, verplaatsen en sluiten.</string>
     <string name="pip_size_small">Klein</string>
     <string name="pip_size_medium">Middel</string>
     <string name="pip_size_large">Groot</string>

@@ -38,8 +38,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
 /**
- * What Nuvio's player shows, carried on in the small window ([PipWindowHost]): a film, show, On Demand title or
- * recording on a phone, a nuTube video on both. The player isn't closed for it: its page is put aside with everything
+ * What Nuvio's player shows, carried on in the small window ([PipWindowHost]): a film, show, On Demand title,
+ * recording or nuTube video, on a phone and on a TV. The player isn't closed for it: its page is put aside with everything
  * it has (Navigation keeps a page's view model while its state is saved), only its picture moves, and full screen brings
  * the same page back. So nothing loads again, the place is kept, and a torrent or a debrid link goes on over the one
  * connection it has.
@@ -93,11 +93,8 @@ internal object PlayerWindow {
     /** [player] is in the window, so nothing else has to carry its video on. */
     fun shows(player: PlayerViewModel): Boolean = session?.let { it.player === player && it.picture } == true
 
-    /** Whether this player can go on in the window: anything on a phone, nuTube on a TV. */
-    fun canShrink(player: PlayerViewModel): Boolean = (MobileMode.phoneDevice || player.isYouTubePlayback()) && canGoOn(player)
-
-    /** Started, not on MPV (its picture can't move) and not tunneled (that needs the player's own surface). */
-    private fun canGoOn(player: PlayerViewModel): Boolean {
+    /** Whether this player can go on without its page: started, not on MPV (its picture can't move) and not tunneled (that needs the player's own surface). */
+    fun canShrink(player: PlayerViewModel): Boolean {
         val state = player.uiState.value
         val timeline = player.playbackTimeline.value
         return player.exoPlayer != null && state.error == null && state.internalPlayerEngine != InternalPlayerEngine.MVP_PLAYER &&
@@ -112,7 +109,7 @@ internal object PlayerWindow {
     }
 
     /** From the player's page to its sound alone, until the background sound takes over. False when it can't. */
-    fun keepSound(player: PlayerViewModel): Boolean = canGoOn(player) && leavePage(player, picture = false)
+    fun keepSound(player: PlayerViewModel): Boolean = canShrink(player) && leavePage(player, picture = false)
 
     private fun leavePage(player: PlayerViewModel, picture: Boolean): Boolean {
         val nav = navController ?: return false

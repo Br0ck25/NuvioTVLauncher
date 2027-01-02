@@ -6,7 +6,7 @@
     <string name="pip_close">Luk</string>
     <string name="pip_hold_back_hint">Hold &lt;b&gt;Tilbage&lt;/b&gt; for betjening</string>
     <string name="pip_size_title">Størrelse på billede-i-billede</string>
-    <string name="pip_size_sub">Hvor stort det lille vindue er, til nuTube og live-tv. Hold Tilbage, mens det er på skærmen, for knapperne: pause, fuld skærm, flyt og luk.</string>
+    <string name="pip_size_sub">Hvor stort det lille vindue er. Hold Tilbage, mens det er på skærmen, for knapperne: pause, fuld skærm, flyt og luk.</string>
     <string name="pip_size_small">Lille</string>
     <string name="pip_size_medium">Mellem</string>
     <string name="pip_size_large">Stor</string>

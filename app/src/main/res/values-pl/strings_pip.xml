@@ -6,7 +6,7 @@
     <string name="pip_close">Zamknij</string>
     <string name="pip_hold_back_hint">Przytrzymaj &lt;b&gt;Wstecz&lt;/b&gt;, aby sterować</string>
     <string name="pip_size_title">Rozmiar obrazu w obrazie</string>
-    <string name="pip_size_sub">Wielkość małego okna dla nuTube i TV na żywo. Gdy jest na ekranie, przytrzymaj Wstecz, aby zobaczyć przyciski: pauza, pełny ekran, przesuń i zamknij.</string>
+    <string name="pip_size_sub">Wielkość małego okna. Gdy jest na ekranie, przytrzymaj Wstecz, aby zobaczyć przyciski: pauza, pełny ekran, przesuń i zamknij.</string>
     <string name="pip_size_small">Mały</string>
     <string name="pip_size_medium">Średni</string>
     <string name="pip_size_large">Duży</string>

@@ -344,7 +344,7 @@ The right side is now a details card: a big backdrop with the title, year, ratin
 | **OK** while **Skip commercials** pops up (bottom right, while watching one) | Skip to the end of the commercial break · any other button works as usual |
 
 ### Picture-in-Picture
-Press the **Picture-in-Picture** button in the nuTube player, or on the Live TV play bar (**OK** in full screen). The video shrinks to a small window that stays up while you use the rest of Nuvio. nuTube's **headphones** button carries on with the sound alone.
+Press the **Picture-in-Picture** button in the player: a movie, a show, a channel you made in Discover, a recording or a nuTube video, or on the Live TV play bar (**OK** in full screen). It isn't there with the MPV player or with tunneling on. The video shrinks to a small window that stays up while you use the rest of Nuvio. nuTube's **headphones** button carries on with the sound alone.
 
 | Button | Action |
 |---|---|

@@ -6,7 +6,7 @@
     <string name="pip_close">Tutup</string>
     <string name="pip_hold_back_hint">Tahan &lt;b&gt;Kembali&lt;/b&gt; untuk Kontrol</string>
     <string name="pip_size_title">Ukuran Picture-in-Picture</string>
-    <string name="pip_size_sub">Seberapa besar jendela kecil untuk nuTube dan TV Langsung. Tahan Kembali saat tampil untuk tombolnya: jeda, layar penuh, pindah, dan tutup.</string>
+    <string name="pip_size_sub">Seberapa besar jendela kecil. Tahan Kembali saat tampil untuk tombolnya: jeda, layar penuh, pindah, dan tutup.</string>
     <string name="pip_size_small">Kecil</string>
     <string name="pip_size_medium">Sedang</string>
     <string name="pip_size_large">Besar</string>

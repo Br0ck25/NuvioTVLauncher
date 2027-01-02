@@ -6,7 +6,7 @@
     <string name="pip_close">إغلاق</string>
     <string name="pip_hold_back_hint">اضغط مطولًا على &lt;b&gt;الرجوع&lt;/b&gt; للتحكم</string>
     <string name="pip_size_title">حجم الصورة داخل الصورة</string>
-    <string name="pip_size_sub">حجم النافذة الصغيرة لكل من nuTube والبث المباشر. اضغط مطولًا على الرجوع وهي على الشاشة لإظهار أزرارها: إيقاف مؤقت، ملء الشاشة، نقل، إغلاق.</string>
+    <string name="pip_size_sub">حجم النافذة الصغيرة. اضغط مطولًا على الرجوع وهي على الشاشة لإظهار أزرارها: إيقاف مؤقت، ملء الشاشة، نقل، إغلاق.</string>
     <string name="pip_size_small">صغير</string>
     <string name="pip_size_medium">متوسط</string>
     <string name="pip_size_large">كبير</string>

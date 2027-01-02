@@ -86,6 +86,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.material.icons.filled.PictureInPictureAlt
 import androidx.compose.material.icons.filled.PlaylistAdd
 
 /** How far above the controls the dark fade behind them starts. */
@@ -589,6 +590,19 @@ internal fun PlayerControlsOverlay(
                     }
 
                     if (!partyActive) MoveVideoButton(progressUpTarget, onButtonsDown, onResetHideTimer)
+
+                    // TV: the small window, to look around while this plays on (a phone has its own way there; nuTube its own button).
+                    if (!showYouTubeButton && !partyActive && !rememberIsPhoneDevice() && com.nuvio.tv.launcher.PlayerWindow.canShrink(viewModel)) {
+                        val context = LocalContext.current
+                        ControlButton(
+                            icon = Icons.Default.PictureInPictureAlt,
+                            contentDescription = stringResource(R.string.pip_title),
+                            onClick = { com.nuvio.tv.launcher.PlayerWindow.shrink(context, viewModel) },
+                            upFocusRequester = progressUpTarget,
+                            onDownKey = onButtonsDown,
+                            onFocused = onResetHideTimer
+                        )
+                    }
 
                     val moreDialogRtl = isRtlLayout()
                     AnimatedVisibility(
