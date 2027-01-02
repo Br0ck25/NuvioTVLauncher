@@ -477,6 +477,10 @@
     <string name="home_assistant_no_answer">Home Assistant ने जवाब नहीं दिया। पता जाँचें और देखें कि डिवाइस उसी नेटवर्क पर है।</string>
     <string name="home_assistant_no_cameras">Home Assistant में अभी कोई कैमरा नहीं है।</string>
     <string name="cameras_done">हो गया</string>
+    <string name="camera_enter_address">पता दर्ज करें</string>
+    <string name="camera_enter_address_sub">आपके कैमरे का पता, या जिस हब या रिकॉर्डर से वह जुड़ा है उसका, साथ में उसके अपने ऐप में सेट नाम और पासवर्ड।</string>
+    <string name="camera_no_answer">उस पते पर किसी कैमरे ने जवाब नहीं दिया। पता जाँचें, और देखें कि कैमरे या हब के अपने ऐप में ONVIF या HTTPS चालू है।</string>
+    <string name="camera_choose">कैमरे चुनें</string>
     <string name="camera_phone_title">फ़ोन से कैमरे जोड़ें</string>
     <string name="camera_phone_sub">उसी Wi-Fi वाले फ़ोन से स्कैन करें।</string>
     <string name="camera_phone_link_heading">कैमरा लिंक</string>

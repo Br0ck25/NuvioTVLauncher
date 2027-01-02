@@ -33,6 +33,10 @@ internal enum class LookPiece(@param:StringRes val title: Int, val icon: ImageVe
     APP_ICON(R.string.appearance_app_icon_and_banner, Icons.Default.Image, resets = false),
     SCREENSAVER(R.string.quick_settings_screensaver, Icons.Default.Wallpaper, resets = false);
 
+    /** What the page is called: a phone held [upright] has only the font on [TEXT]. */
+    @StringRes
+    fun titleFor(upright: Boolean): Int = if (this == TEXT && upright) R.string.appearance_font else title
+
     companion object {
         fun of(name: String?): LookPiece? = entries.firstOrNull { it.name == name }
 

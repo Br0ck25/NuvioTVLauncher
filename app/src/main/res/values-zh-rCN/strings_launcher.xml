@@ -474,6 +474,10 @@
     <string name="home_assistant_no_answer">Home Assistant 无响应。请检查地址以及设备是否在同一网络。</string>
     <string name="home_assistant_no_cameras">Home Assistant 中还没有摄像头。</string>
     <string name="cameras_done">完成</string>
+    <string name="camera_enter_address">输入地址</string>
+    <string name="camera_enter_address_sub">摄像头的地址，或它所连接的中枢或录像机的地址，以及在其应用中设置的用户名和密码。</string>
+    <string name="camera_no_answer">该地址没有摄像头应答。请检查地址，并确认摄像头或中枢的应用中已开启 ONVIF 或 HTTPS。</string>
+    <string name="camera_choose">选择摄像头</string>
     <string name="camera_phone_title">用手机添加摄像头</string>
     <string name="camera_phone_sub">用同一 Wi-Fi 下的手机扫描。</string>
     <string name="camera_phone_link_heading">摄像头链接</string>

@@ -141,6 +141,14 @@ private fun FormDialog(title: Int, onDismiss: () -> Unit, subtitle: Int? = null,
     }
 }
 
+/** A dialog's rows, scrolling when there are many, with room for the first and last one to grow when highlighted. */
+@Composable
+private fun ColumnScope.RowList(content: @Composable ColumnScope.() -> Unit) = Column(
+    Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(vertical = NuvioTheme.spacing.sm),
+    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
+    content = content
+)
+
 @Composable
 private fun LinkDialog(onDone: () -> Unit) {
     val context = LocalContext.current
@@ -244,7 +252,7 @@ private fun HomeAssistantDialog(onDone: () -> Unit) {
     }
     FormDialog(R.string.home_assistant_title, onDone) { first ->
         val cameras = found
-        Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        RowList {
             when {
                 problem != null -> problem?.let { Note(it) }
                 cameras == null -> Note(R.string.camera_checking)
@@ -262,12 +270,13 @@ private fun FindCamerasDialog(onDone: () -> Unit) {
     var search by remember { mutableStateOf(0) }
     var found by remember { mutableStateOf<List<OnvifCameras.Found>?>(null) }
     var chosen by remember { mutableStateOf<OnvifCameras.Found?>(null) }
+    var typing by remember { mutableStateOf(false) }
     LaunchedEffect(search) {
         found = null
         found = OnvifCameras.find()
     }
-    chosen?.let { camera ->
-        CameraLoginDialog(camera, onBack = { chosen = null }, onAdded = onDone)
+    if (chosen != null || typing) {
+        CameraLoginDialog(chosen, onBack = { chosen = null; typing = false }, onAdded = onDone)
         return
     }
     FormDialog(R.string.cameras_find, onDone) { first ->
@@ -276,7 +285,7 @@ private fun FindCamerasDialog(onDone: () -> Unit) {
         when {
             cameras == null -> Note(R.string.cameras_searching)
             cameras.isEmpty() -> Note(R.string.cameras_none_found)
-            else -> Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+            else -> RowList {
                 cameras.forEachIndexed { index, camera ->
                     NuvioMenuRow(
                         camera.name,
@@ -287,44 +296,76 @@ private fun FindCamerasDialog(onDone: () -> Unit) {
                 }
             }
         }
-        if (cameras != null) NuvioMenuRow(
-            stringResource(R.string.cameras_search_again),
-            onClick = { search++ },
-            modifier = if (cameras.isEmpty()) Modifier.focusRequester(first) else Modifier
-        )
+        if (cameras != null) {
+            NuvioMenuRow(
+                stringResource(R.string.cameras_search_again),
+                onClick = { search++ },
+                modifier = if (cameras.isEmpty()) Modifier.focusRequester(first) else Modifier
+            )
+            NuvioMenuRow(stringResource(R.string.camera_enter_address), onClick = { typing = true })
+        }
     }
 }
 
+/** The login of [found], or of what is at an address typed here; a hub or recorder then shows its cameras to pick from. */
 @Composable
-private fun CameraLoginDialog(found: OnvifCameras.Found, onBack: () -> Unit, onAdded: () -> Unit) {
+private fun CameraLoginDialog(found: OnvifCameras.Found?, onBack: () -> Unit, onAdded: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var user by remember { mutableStateOf("admin") }
     var password by remember { mutableStateOf("") }
     var message by remember { mutableStateOf<Int?>(null) }
+    var address by remember { mutableStateOf(found?.address.orEmpty()) }
+    var several by remember { mutableStateOf<List<Camera>?>(null) }
+    several?.let { cameras ->
+        PickCamerasDialog(cameras, onAdded)
+        return
+    }
     val add = {
         if (message != R.string.camera_checking) scope.launch {
             message = R.string.camera_checking
             message = try {
-                Cameras.add(context, OnvifCameras.cameras(found, user.trim(), password))
-                onAdded()
+                val cameras = camerasAt(address, found, user.trim(), password)
+                if (cameras.size > 1) several = cameras else {
+                    Cameras.add(context, cameras)
+                    onAdded()
+                }
                 null
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (_: OnvifCameras.WrongLogin) {
                 R.string.camera_wrong_login
+            } catch (_: NoCameraThere) {
+                R.string.camera_no_answer
             } catch (_: Exception) {
                 R.string.camera_no_stream
             }
         }
         Unit
     }
-    NuvioDialog(onDismiss = onBack, title = found.name, subtitle = stringResource(R.string.camera_login_sub), contentSpacing = NuvioTheme.spacing.md) {
+    NuvioDialog(
+        onDismiss = onBack,
+        title = found?.name ?: stringResource(R.string.camera_enter_address),
+        subtitle = stringResource(if (found == null) R.string.camera_enter_address_sub else R.string.camera_login_sub),
+        contentSpacing = NuvioTheme.spacing.md
+    ) {
         val first = remember { FocusRequester() }
         LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
+        if (found == null) LiveTextField(address, { address = it }, stringResource(R.string.camera_phone_address_label), first)
         LiveTextField(user, { user = it }, stringResource(R.string.camera_user))
-        LiveTextField(password, { password = it }, stringResource(R.string.camera_password), first, password = true, onDone = add)
+        LiveTextField(password, { password = it }, stringResource(R.string.camera_password), first.takeIf { found != null }, password = true, onDone = add)
         message?.let { Note(it) }
         NuvioMenuRow(stringResource(R.string.camera_add), onClick = add)
+    }
+}
+
+/** A hub's or recorder's cameras: OK adds one, or takes it off again. */
+@Composable
+private fun PickCamerasDialog(cameras: List<Camera>, onDone: () -> Unit) {
+    FormDialog(R.string.camera_choose, onDone) { first ->
+        RowList {
+            cameras.forEachIndexed { index, camera -> PickRow(camera, if (index == 0) Modifier.focusRequester(first) else Modifier) }
+        }
+        NuvioMenuRow(stringResource(R.string.cameras_done), onClick = onDone)
     }
 }

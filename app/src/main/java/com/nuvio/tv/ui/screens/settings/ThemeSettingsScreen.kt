@@ -114,7 +114,7 @@ fun ThemeSettingsContent(
 
             val summaries = lookSummaries(uiState)
             val pieceTile: @Composable (LookPiece, Modifier) -> Unit = { piece, room ->
-                val title = stringResource(piece.title)
+                val title = stringResource(piece.titleFor(upright))
                 LookTile(title, summaries(piece), { open(piece) }, room.settingsSearchTarget(title, enabled = true))
             }
             val blackTitle = stringResource(R.string.look_black_background)

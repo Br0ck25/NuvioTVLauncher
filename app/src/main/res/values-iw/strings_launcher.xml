@@ -483,6 +483,10 @@
     <string name="home_assistant_no_answer">Home Assistant לא ענה. בדקו את הכתובת ושהמכשיר באותה רשת.</string>
     <string name="home_assistant_no_cameras">ב-Home Assistant עדיין אין מצלמות.</string>
     <string name="cameras_done">סיום</string>
+    <string name="camera_enter_address">הזנת כתובת</string>
+    <string name="camera_enter_address_sub">הכתובת של המצלמה, או של הרכזת או המקליט שאליהם היא מחוברת, עם השם והסיסמה שהוגדרו באפליקציה שלהם.</string>
+    <string name="camera_no_answer">אף מצלמה לא ענתה בכתובת הזו. כדאי לבדוק אותה, ושהאפשרות ONVIF או HTTPS מופעלת באפליקציה של המצלמה או הרכזת.</string>
+    <string name="camera_choose">בחירת מצלמות</string>
     <string name="camera_phone_title">הוספת מצלמות מהטלפון</string>
     <string name="camera_phone_sub">סרקו בטלפון שמחובר לאותה רשת Wi-Fi.</string>
     <string name="camera_phone_link_heading">קישור למצלמה</string>

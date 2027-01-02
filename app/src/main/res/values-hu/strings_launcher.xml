@@ -477,6 +477,10 @@
     <string name="home_assistant_no_answer">A Home Assistant nem válaszolt. Ellenőrizd a címet, és hogy az eszköz ugyanazon a hálózaton van-e.</string>
     <string name="home_assistant_no_cameras">A Home Assistantban még nincsenek kamerák.</string>
     <string name="cameras_done">Kész</string>
+    <string name="camera_enter_address">Cím megadása</string>
+    <string name="camera_enter_address_sub">A kamera címe, vagy azé a központé vagy rögzítőé, amelyhez csatlakozik, a saját alkalmazásában beállított névvel és jelszóval.</string>
+    <string name="camera_no_answer">Ezen a címen nem válaszolt kamera. Ellenőrizd a címet, és hogy az ONVIF vagy a HTTPS be van-e kapcsolva a kamera vagy a központ alkalmazásában.</string>
+    <string name="camera_choose">Kamerák kiválasztása</string>
     <string name="camera_phone_title">Kamerák hozzáadása telefonról</string>
     <string name="camera_phone_sub">Olvasd be egy azonos Wi-Fi-n lévő telefonnal.</string>
     <string name="camera_phone_link_heading">Kamerahivatkozás</string>

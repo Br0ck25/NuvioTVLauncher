@@ -480,6 +480,10 @@
     <string name="home_assistant_no_answer">Home Assistant non ha risposto. Controlla l\'indirizzo e che il dispositivo sia sulla stessa rete.</string>
     <string name="home_assistant_no_cameras">Home Assistant non ha ancora telecamere.</string>
     <string name="cameras_done">Fine</string>
+    <string name="camera_enter_address">Inserisci un indirizzo</string>
+    <string name="camera_enter_address_sub">L\'indirizzo della telecamera, o della centrale o del registratore a cui è collegata, con il nome e la password della sua app.</string>
+    <string name="camera_no_answer">Nessuna telecamera ha risposto a quell\'indirizzo. Controllalo, e che ONVIF o HTTPS sia attivo nell\'app della telecamera o della centrale.</string>
+    <string name="camera_choose">Scegli le telecamere</string>
     <string name="camera_phone_title">Aggiungi telecamere dal telefono</string>
     <string name="camera_phone_sub">Inquadra con un telefono sullo stesso Wi-Fi.</string>
     <string name="camera_phone_link_heading">Link della telecamera</string>

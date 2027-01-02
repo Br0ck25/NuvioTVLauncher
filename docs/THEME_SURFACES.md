@@ -334,11 +334,11 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 266 in 68 files.
+`NuvioMenuRow`. 270 in 68 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
-  - `CamerasPanel.kt` ×17
+  - `CamerasPanel.kt` ×19
 - `launcher/`
   - `SidebarPageMenu.kt` ×2
 - `livetv/calendar/`
@@ -381,13 +381,13 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/discover/`
   - `DiscoverAddToMix.kt` ×5
   - `DiscoverHero.kt`
-  - `DiscoverMixScreen.kt` ×10
+  - `DiscoverMixScreen.kt` ×11
   - `DiscoverPageParts.kt`
   - `DiscoverScreenDialogs.kt`
   - `PhoneMixOwn.kt`
 - `ui/screens/home/`
   - `GearSleepTimer.kt`
-  - `HomeMixMenu.kt` ×5
+  - `HomeMixMenu.kt` ×6
   - `HomePosterOptionsDialog.kt` ×6
   - `HomeQuickSettings.kt` ×6
   - `HomeTvInputs.kt`

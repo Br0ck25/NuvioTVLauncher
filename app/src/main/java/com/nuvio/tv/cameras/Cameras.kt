@@ -7,6 +7,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 /** A camera on the home network. [link] is its live stream (rtsp://, or an http link), or `ha://camera.x` for one of Home Assistant's. */
 @Serializable
@@ -90,12 +92,28 @@ internal fun cameraFrom(name: String, link: String): Camera? {
     return Camera(name.trim().ifEmpty { host }, address)
 }
 
+/** Nothing that has cameras answers at the address. */
+internal class NoCameraThere : Exception()
+
+/**
+ * The cameras at [typed], an address on the home network: one for a camera, every connected one for a hub or recorder.
+ * [found] when a search found it there. Throws [NoCameraThere], [OnvifCameras.WrongLogin], or another exception when there's no video.
+ */
+internal suspend fun camerasAt(typed: String, found: OnvifCameras.Found?, user: String, password: String): List<Camera> {
+    val address = HomeAssistantCameras.address(typed)?.toHttpUrlOrNull() ?: throw NoCameraThere()
+    val ownPort = address.port != HttpUrl.defaultPort(address.scheme)
+    ReolinkCameras.list(address, ownPort, user, password)?.takeIf { it.isNotEmpty() }?.let { return it }
+    return OnvifCameras.cameras(found ?: OnvifCameras.at(address, ownPort) ?: throw NoCameraThere(), user, password)
+}
+
 private val PLAYABLE = listOf("rtsp://", "http://", "https://")
 
 /**
  * The camera's small second stream, where its link shows which one it is (Dahua and Amcrest `subtype=0`, Hikvision
- * channel 101): light enough to play beside a film. Other links stay as they are.
+ * channel 101, Reolink `_main`): light enough to play beside a film. Other links stay as they are.
  */
 internal fun lightLink(link: String): String = link
     .replace(Regex("subtype=0\\b", RegexOption.IGNORE_CASE), "subtype=1")
     .replace(Regex("(/Streaming/Channels/\\d+)01\\b", RegexOption.IGNORE_CASE)) { it.groupValues[1] + "02" }
+    // Reolink's small stream is H.264 whatever the big one is.
+    .replace(Regex("/(h26[45])?(Preview_\\d+)_main\\b", RegexOption.IGNORE_CASE)) { "/${if (it.groupValues[1].isEmpty()) "" else "h264"}${it.groupValues[2]}_sub" }

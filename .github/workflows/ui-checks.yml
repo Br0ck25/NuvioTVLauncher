@@ -65,7 +65,7 @@ jobs:
           - group: live
             tests: com.nuvio.tv.livetv.calendar.* com.nuvio.tv.livetv.home.* com.nuvio.tv.livetv.mui.* com.nuvio.tv.livetv.ondemand.OnDemandFingerScrollTest com.nuvio.tv.livetv.sync.* com.nuvio.tv.livetv.ui.*
           - group: phone and nuTube
-            tests: com.nuvio.tv.mobile.* com.nuvio.tv.youtube.* com.nuvio.tv.launcher.* com.nuvio.tv.radio.* com.nuvio.tv.music.* com.nuvio.tv.SideMenu*
+            tests: com.nuvio.tv.mobile.* com.nuvio.tv.youtube.* com.nuvio.tv.launcher.* com.nuvio.tv.cameras.* com.nuvio.tv.radio.* com.nuvio.tv.music.* com.nuvio.tv.SideMenu*
     steps:
       - uses: actions/checkout@v4
         with:

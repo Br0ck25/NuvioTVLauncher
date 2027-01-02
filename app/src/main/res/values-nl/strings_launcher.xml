@@ -477,6 +477,10 @@
     <string name="home_assistant_no_answer">Home Assistant antwoordde niet. Controleer het adres en of het apparaat op hetzelfde netwerk zit.</string>
     <string name="home_assistant_no_cameras">Home Assistant heeft nog geen camera\'s.</string>
     <string name="cameras_done">Klaar</string>
+    <string name="camera_enter_address">Adres invoeren</string>
+    <string name="camera_enter_address_sub">Het adres van je camera, of van de hub of recorder waarop die zit, met de naam en het wachtwoord uit de eigen app.</string>
+    <string name="camera_no_answer">Op dat adres antwoordde geen camera. Controleer het, en of ONVIF of HTTPS aanstaat in de app van de camera of hub.</string>
+    <string name="camera_choose">Camera\'s kiezen</string>
     <string name="camera_phone_title">Camera\'s toevoegen vanaf je telefoon</string>
     <string name="camera_phone_sub">Scan dit met een telefoon op hetzelfde wifi-netwerk.</string>
     <string name="camera_phone_link_heading">Cameralink</string>

@@ -35,7 +35,7 @@ internal fun settingsSearchCatalogue(
 
     /** A piece of Themes & Look, whose page a result opens. */
     fun look(piece: LookPiece, items: SettingsSearchGroup.() -> Unit) {
-        if (piece in pieces) group(SettingsCategory.APPEARANCE, piece.name, string(piece.title), items = items)
+        if (piece in pieces) group(SettingsCategory.APPEARANCE, piece.name, string(piece.titleFor(upright)), items = items)
     }
 
     fun layout(section: LayoutSection, items: SettingsSearchGroup.() -> Unit) =
@@ -421,9 +421,9 @@ internal fun settingsSearchCatalogue(
         row(R.string.playback_osd_clock, R.string.playback_show_clock_sub)
     }
     look(LookPiece.TEXT) {
-        row(R.string.appearance_font, R.string.appearance_font_subtitle)
         if (!upright) row(R.string.launcher_settings_interface_size, R.string.launcher_settings_interface_size_desc)
         if (!upright) row(R.string.launcher_settings_text_size, R.string.launcher_settings_text_size_desc)
+        row(R.string.appearance_font, R.string.appearance_font_subtitle)
     }
     look(LookPiece.APP_ICON) { row(R.string.appearance_app_icon_and_banner, R.string.appearance_app_icon_and_banner_subtitle) }
     look(LookPiece.SCREENSAVER) {

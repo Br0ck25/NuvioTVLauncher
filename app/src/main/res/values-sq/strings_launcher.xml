@@ -477,6 +477,10 @@
     <string name="home_assistant_no_answer">Home Assistant nuk u përgjigj. Kontrollo adresën dhe që pajisja të jetë në të njëjtin rrjet.</string>
     <string name="home_assistant_no_cameras">Home Assistant nuk ka ende kamera.</string>
     <string name="cameras_done">U krye</string>
+    <string name="camera_enter_address">Shkruaj një adresë</string>
+    <string name="camera_enter_address_sub">Adresa e kamerës, ose e qendrës a regjistruesit ku është lidhur, me emrin dhe fjalëkalimin nga aplikacioni i vet.</string>
+    <string name="camera_no_answer">Asnjë kamerë nuk u përgjigj në atë adresë. Kontrolloje, dhe nëse ONVIF ose HTTPS është aktiv në aplikacionin e kamerës ose të qendrës.</string>
+    <string name="camera_choose">Zgjidh kamerat</string>
     <string name="camera_phone_title">Shto kamera nga telefoni</string>
     <string name="camera_phone_sub">Skano me një telefon në të njëjtin Wi-Fi.</string>
     <string name="camera_phone_link_heading">Lidhja e kamerës</string>
