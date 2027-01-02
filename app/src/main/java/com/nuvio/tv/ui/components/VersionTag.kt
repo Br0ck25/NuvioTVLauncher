@@ -21,14 +21,13 @@ import kotlin.math.roundToInt
  */
 internal class VersionTag(context: Context, place: Place) {
     /** Where the logo is, and the label's size there on a phone and on a TV, which is read from the couch. Over the profiles the logo is small. */
-    enum class Place(val phoneSize: Float, val tvSize: Float) { Launch(1.2f, 1.5f), Profiles(1.6f, 2f) }
+    enum class Place(val phoneSize: Float, val tvSize: Float) { Launch(1.2f, 1.5f), Profiles(1.6f, 1.77f) }
 
     private val size = if (MobileMode.isPhoneDevice(context)) place.phoneSize else place.tvSize
     private val height = 42f * size
-    private val top = 967.5f
     private val letters: List<Path>
+    private val kindLetters: Int // How many of them name the kind of app, before the version
     private val left: Float
-    private val right = TEXT_RIGHT + 18f * size
     private val ink = Paint(Paint.ANTI_ALIAS_FLAG)
     private val glass = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rim = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2f }
@@ -44,27 +43,31 @@ internal class VersionTag(context: Context, place: Place) {
         val bounds = RectF()
         var x = 0f
         val drawn = mutableListOf<Path>()
+        var kind = 0
         for (char in text(context)) {
             if (char == ' ') {
+                kind = drawn.size
                 x += cap * 0.62f - LETTER_GAP * size
                 continue
             }
             val letter = Path().also { paint.getTextPath(char.toString(), 0, 1, 0f, 0f, it) }
             letter.computeBounds(bounds, true)
-            letter.offset(x - bounds.left, top + (height + cap) / 2f)
+            letter.offset(x - bounds.left, TOP + (height + cap) / 2f)
             x += bounds.width() + LETTER_GAP * size
             drawn += letter
         }
         val width = x - LETTER_GAP * size
-        drawn.forEach { it.offset(TEXT_RIGHT - width, 0f) } // It ends where the A ends
+        val edge = 18f * size
+        drawn.forEach { it.offset(RIGHT - edge - width, 0f) }
         letters = drawn
-        left = TEXT_RIGHT - width - 18f * size
+        kindLetters = kind
+        left = RIGHT - width - 2f * edge
         glass.shader = fade(0.13f, 0.5f, 0.055f, 0.04f)
         rim.shader = fade(0.34f, 0.55f, 0.10f, 0.16f)
     }
 
     private fun fade(from: Float, at: Float, middle: Float, to: Float) = LinearGradient(
-        0f, top, 0f, top + height, intArrayOf(white(from), white(middle), white(to)), floatArrayOf(0f, at, 1f), Shader.TileMode.CLAMP
+        0f, TOP, 0f, TOP + height, intArrayOf(white(from), white(middle), white(to)), floatArrayOf(0f, at, 1f), Shader.TileMode.CLAMP
     )
 
     private fun white(alpha: Float) = Color.argb((alpha * 255).roundToInt(), 255, 255, 255)
@@ -80,8 +83,8 @@ internal class VersionTag(context: Context, place: Place) {
         LaunchMotion.logoScale(frame).let { canvas.scale(it, it) }
         canvas.translate(LaunchMotion.WORD_SHIFT / 2f - centre, LaunchMotion.wordRise(frame) - centre)
         // The glass grows out from under the A, and the letters slide into it from its end.
-        val width = height + (right - left - height) * LaunchMotion.easeOut(LaunchMotion.part(frame, 74f, 92f))
-        pill.set(right - width, top, right, top + height)
+        val width = height + (RIGHT - left - height) * LaunchMotion.easeOut(LaunchMotion.part(frame, 74f, 92f))
+        pill.set(RIGHT - width, TOP, RIGHT, TOP + height)
         for (paint in arrayOf(glass, rim)) {
             paint.alpha = (shown * 255).roundToInt()
             canvas.drawRoundRect(pill, height / 2f, height / 2f, paint)
@@ -90,7 +93,7 @@ internal class VersionTag(context: Context, place: Place) {
             val from = 80f + (letters.size - 1 - i) * 6f / letters.size
             val arrived = LaunchMotion.easeOut(LaunchMotion.part(frame, from, from + 11f))
             if (arrived <= 0f) return@forEachIndexed
-            ink.color = INK
+            ink.color = if (i < kindLetters) KIND_INK else VERSION_INK
             ink.alpha = (arrived * 255).roundToInt()
             canvas.save()
             canvas.translate(18f * (1f - arrived), 0f)
@@ -103,8 +106,10 @@ internal class VersionTag(context: Context, place: Place) {
     companion object {
         private const val CAP_HEIGHT = 0.7f // Of the font
         private const val LETTER_GAP = 5f
-        private const val TEXT_RIGHT = 1306.4f
-        private val INK = Color.rgb(180, 175, 198) // theme-check: ok: the brand's launch animation
+        private const val RIGHT = 1306.4f // The glass ends where the A ends
+        private const val TOP = 987f // Further from ULTRA than ULTRA is from NUVIO, or it reads as the logo's third line
+        private val KIND_INK = Color.rgb(150, 150, 176) // theme-check: ok: the brand's launch animation
+        private val VERSION_INK = Color.rgb(226, 224, 240) // theme-check: ok: the brand's launch animation
 
         internal fun text(context: Context): String {
             val kind = when {
