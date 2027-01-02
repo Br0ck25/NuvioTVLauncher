@@ -64,7 +64,6 @@ Everything since 1.3.0-beta.4.
 - Channels you make in Discover can be in Live TV too: turn on Show in Live TV in the channel's Options, or hold OK on it in Home's Channels row. They play their episodes in a random order, one after another, and have a schedule in the TV Guide. Channels made from lists have the same switch, and it syncs to your other devices. (Asked for by goodfella333.)
 - Multiview plays more than live channels: movies, shows, On Demand, nuTube videos, recordings and the channels you make yourself. Its panel has a Videos tab with what you're watching, your Library, nuTube and recordings, and a search for everything else. Hold OK on a title and choose Add to Multiview to set it aside. Videos can be paused and moved back and forward, and keep their place.
 - Live TV settings: the number beside List Channels is right as soon as you make or delete one, one list reads "1 list", and Movie and Series in the names of your lists have a capital.
-- Multiview: channels made from lists are no longer offered, as they can't play there.
 - Cameras: a camera or recorder that the search doesn't find can be added by its address. Reolink hubs and recorders (Home Hub, NVR) list their cameras by name, and you pick which ones to add.
 - Search on a TV: the keyboard opens when you press OK on the search box, not just by moving over it, so the filter beside it can be reached. Back closes the keyboard and stays on the box.
 
