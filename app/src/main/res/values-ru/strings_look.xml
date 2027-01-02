@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">Чёрный AMOLED</string>
-    <string name="look_fine_tune">Точная настройка</string>
+    <string name="look_piece_by_piece">Настроить по частям</string>
     <string name="look_one_theme">Одна тема везде</string>
     <string name="look_same_as_theme">Как основная тема</string>
     <string name="look_posters">Постеры и карточки</string>

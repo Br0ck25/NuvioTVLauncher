@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import androidx.compose.ui.graphics.graphicsLayer
 import com.nuvio.tv.ui.components.artwork.CONTROL_ALPHA
 import androidx.compose.ui.graphics.BlendMode
 import com.nuvio.tv.LIGHT_GLASS_LIMIT
@@ -10,8 +11,6 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,7 +20,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.layout
 import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -121,27 +119,24 @@ private fun Modifier.frostedPanel(
     shape: Shape, fill: Brush, fillOverFrost: Brush, rim: Brush, rimWidth: Dp, sheen: Brush? = null, blurs: Boolean, dimmed: Boolean = false
 ): Modifier {
     if (!blurs) return clip(shape).paintedOnce(fill, sheen).border(rimWidth, rim, shape)
-    val frost by rememberFrost(enabled = blurs)
-    val fade = remember { Animatable(0f) }
-    LaunchedEffect(frost) { if (frost != null) fade.animateTo(1f, tween(FROST_FADE_MS)) else fade.snapTo(0f) }
+    val frost = rememberFrost()
     var position by remember { mutableStateOf(Offset.Zero) }
     return this
         .onGloballyPositioned { position = it.positionOnScreen() }
+        .graphicsLayer { alpha = if (frost.waits) 0f else 1f }
         .clip(shape)
         .drawBehind {
-            val behind = frost
-            val shown = if (behind == null) 0f else fade.value
-            if (shown < 1f) drawRect(fill)
-            if (behind != null && shown > 0f) {
+            val behind = frost.copy
+            if (behind == null) drawRect(fill) else {
                 // The part of the copy that is under the panel, so it lines up with the page around it.
                 translate(behind.origin.x - position.x, behind.origin.y - position.y) {
-                    drawImage(behind.image, dstOffset = IntOffset.Zero, dstSize = behind.size, alpha = shown)
+                    drawImage(behind.image, dstOffset = IntOffset.Zero, dstSize = behind.size)
                 }
                 if (dimmed) {
-                    drawRect(LIGHT_GLASS_DIM, alpha = shown, blendMode = BlendMode.Modulate)
-                    drawRect(LIGHT_GLASS_LIMIT, alpha = shown, blendMode = BlendMode.Darken)
+                    drawRect(LIGHT_GLASS_DIM, blendMode = BlendMode.Modulate)
+                    drawRect(LIGHT_GLASS_LIMIT, blendMode = BlendMode.Darken)
                 }
-                drawRect(fillOverFrost, alpha = shown)
+                drawRect(fillOverFrost)
             }
             sheen?.let { drawRect(it) }
         }
@@ -241,8 +236,6 @@ private fun skinNavEntry(focused: Boolean, selected: Boolean) = when {
     selected -> NuvioTheme.partSkin.navSelected
     else -> null
 }
-
-private const val FROST_FADE_MS = 220
 
 /** How far the side menu's pill floats over the start of this page: pages paint under it (docs/THEMES.md). */
 val LocalPageUnderMenu = compositionLocalOf { 0.dp }

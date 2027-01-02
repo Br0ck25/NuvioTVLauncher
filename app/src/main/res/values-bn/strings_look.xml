@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">AMOLED কালো</string>
-    <string name="look_fine_tune">ফাইন-টিউন</string>
+    <string name="look_piece_by_piece">অংশ ধরে ধরে কাস্টমাইজ করুন</string>
     <string name="look_one_theme">সব জায়গায় একটি থিম ব্যবহার করুন</string>
     <string name="look_same_as_theme">মূল থিমের মতোই</string>
     <string name="look_posters">পোস্টার ও কার্ড</string>

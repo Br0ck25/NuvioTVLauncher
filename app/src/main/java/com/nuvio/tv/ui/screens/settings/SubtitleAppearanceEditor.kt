@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -50,6 +51,7 @@ import com.nuvio.tv.ui.screens.player.rememberSubtitleFontFamily
 import com.nuvio.tv.ui.screens.player.rememberSubtitleFonts
 import com.nuvio.tv.ui.screens.player.selectedSubtitleBackgroundPreset
 import com.nuvio.tv.ui.screens.player.subtitleBackgroundColorFor
+import com.nuvio.tv.ui.screens.player.subtitleBottomPlacement
 import com.nuvio.tv.ui.screens.player.subtitleFontIds
 import com.nuvio.tv.ui.screens.player.subtitleFontLabel
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -339,6 +341,7 @@ private fun SubtitleColorSwatchRow(
             itemsIndexed(colors, key = { _, color -> color.toArgb() }) { index, color ->
                 ColorOption(
                     color = color,
+                    isTransparent = color.alpha == 0f,
                     isSelected = color.toArgb() == selectedColor,
                     onClick = { onColorSelected(color) },
                     modifier = if (index == 0) Modifier.focusRequester(firstSwatchFocusRequester) else Modifier
@@ -354,7 +357,7 @@ private fun SubtitleAppearancePreview(
     modifier: Modifier = Modifier
 ) {
     val textSizePx = with(LocalDensity.current) { (SUBTITLE_BASE_TEXT_SP * style.size / 100f).sp.toPx() }
-    Box(
+    BoxWithConstraints(
         modifier = modifier
             .clip(RoundedCornerShape(NuvioTheme.radii.lg))
             .background(PreviewBackdrop)
@@ -374,7 +377,8 @@ private fun SubtitleAppearancePreview(
             fontFamily = rememberSubtitleFontFamily(style.fontId), // theme-check: ok: a preview in the chosen font
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.xl)
+                .padding(horizontal = NuvioTheme.spacing.md)
+                .padding(bottom = maxHeight * subtitleBottomPlacement(constraints.maxHeight, style.verticalOffset, liftPx = 0f).run { insetPx(constraints.maxHeight) / constraints.maxHeight })
         )
     }
 }

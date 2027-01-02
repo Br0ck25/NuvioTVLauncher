@@ -156,13 +156,15 @@
     <string name="setup_computer_intro">"Num computador no mesmo Wi-Fi e com ADB instalado, ligue-se a esta TV e execute o comando abaixo."</string>
     <string name="launcher_tool_check_home">"Testar o botão Início"</string>
     <string name="launcher_tool_check_home_desc">"Mostra que launcher abre quando prime Início."</string>
+    <string name="launcher_tool_stock">"O launcher da TV"</string>
+    <string name="launcher_tool_stock_desc">"Volte a ele, desligue-o ou remova-o."</string>
     <string name="launcher_tool_restore">"Voltar ao launcher da TV"</string>
     <string name="launcher_tool_restore_desc">"Início volta a abrir o launcher que veio com a TV. Faça isto antes de desinstalar o Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Desligar o launcher da TV"</string>
     <string name="launcher_tool_uninstall_stock">"Remover o launcher da TV"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Como desligar, mas continua desligado depois de reiniciar (um Chromecast volta a ligá-lo)."</string>
     <string name="launcher_tool_enable_stock">"Voltar a ligar o launcher da TV"</string>
-    <string name="launcher_tool_enable_stock_desc">"Anula as duas opções acima. Use se Início mostrar um ecrã preto."</string>
+    <string name="launcher_tool_enable_stock_desc">"Use se Início mostrar um ecrã preto."</string>
     <string name="launcher_tool_needs_pairing">"Estas ferramentas precisam que a configuração pelo telemóvel tenha sido feita uma vez nesta TV. Selecione Botão Início acima, configure com o telemóvel e tente de novo."</string>
     <string name="launcher_tool_confirm">"Sim, fazer"</string>
     <string name="wizard_later">"Pode fazer isto mais tarde em Definições → Launcher."</string>
@@ -235,7 +237,7 @@
     <string name="launcher_settings_row_size">"Tamanho dos cartões da fila de apps"</string>
     <string name="launcher_settings_row_orientation">"Orientação da fila de apps"</string>
     <string name="launcher_settings_row_orientation_desc">"Mosaicos de apps na horizontal ou na vertical na fila de apps do Início e na página de apps, seja qual for o formato dos cartazes."</string>
-    <string name="launcher_settings_row_size_desc">"O tamanho das apps na fila de apps do Início, nos tamanhos dos cartões de cartaz."</string>
+    <string name="launcher_settings_row_size_desc">"O tamanho das apps na fila de apps do Início."</string>
     <string name="launcher_settings_background_glow_desc">"Atrás do Início enquanto uma app está realçada: um brilho ténue nas cores do seu tema."</string>
     <string name="launcher_settings_background_artwork_desc">"Atrás do Início enquanto uma app está realçada: a imagem dessa app, desfocada."</string>
     <string name="launcher_settings_background_custom_desc">"Atrás do Início enquanto uma app está realçada: uma imagem sua."</string>
@@ -638,7 +640,7 @@
     <string name="radio_favorite">Favorito</string>
     <string name="radio_favorited">Nos favoritos</string>
     <string name="radio_stations">Estações de rádio</string>
-    <string name="launcher_tool_stock_off_desc">"O Início só pode então abrir o Nuvio. A app de configuração da Google é desligada em conjunto, porque ocuparia o lugar dele. Se no fim o Início não abrir o Nuvio, tudo volta a ser ligado."</string>
+    <string name="launcher_tool_stock_off_desc">"O Início só pode então abrir o Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Desligar o launcher da TV e a app de configuração da Google? A transmissão e o Google Home podem deixar de funcionar até os voltar a ligar em Definições → Launcher → Ferramentas do botão Início."</string>
     <string name="launcher_tool_stock_remove_confirm">"Remover o launcher da TV e a app de configuração da Google para este utilizador? A transmissão e o Google Home podem deixar de funcionar até os voltar a ligar em Definições → Launcher → Ferramentas do botão Início."</string>
     <string name="launcher_tool_stock_off">"Concluído. O Início abre o Nuvio e o launcher da TV está desligado. Reinicie a TV uma vez para confirmar que o Nuvio aparece."</string>

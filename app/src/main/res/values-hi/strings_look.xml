@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">AMOLED काला</string>
-    <string name="look_fine_tune">"बारीक़ समायोजन"</string>
+    <string name="look_piece_by_piece">एक-एक हिस्सा कस्टमाइज़ करें</string>
     <string name="look_one_theme">हर जगह एक ही थीम इस्तेमाल करें</string>
     <string name="look_same_as_theme">मुख्य थीम जैसा ही</string>
     <string name="look_posters">पोस्टर और कार्ड</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">Đen AMOLED</string>
-    <string name="look_fine_tune">Tinh chỉnh</string>
+    <string name="look_piece_by_piece">Tùy chỉnh từng phần</string>
     <string name="look_one_theme">Dùng một chủ đề ở mọi nơi</string>
     <string name="look_same_as_theme">Giống chủ đề chính</string>
     <string name="look_posters">Áp phích &amp; Thẻ</string>

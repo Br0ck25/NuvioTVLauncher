@@ -12,14 +12,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assertContentDescriptionContains
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.dp
@@ -39,6 +37,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import kotlin.math.abs
 import org.robolectric.annotation.Config
+import io.mockk.verify
 
 /** Settings > Themes & Look on every screen. */
 class ThemesAndLookPageTest : EveryScreen("themes and look") {
@@ -70,7 +69,7 @@ class LookPiecePageTest : EveryScreen("look piece home") {
     /** Each piece, seen as it opens and at its end. */
     private fun each(screen: String, upright: Boolean, check: () -> Unit) {
         compose.setContent { NuvioTheme { Page() } }
-        val wrong = (LookPiece.shown(upright, essential = false) + listOfNotNull(LookPiece.PHONE.takeIf { !upright })).mapNotNull {
+        val wrong = LookPiece.shown(upright, essential = false).mapNotNull {
             runCatching {
                 piece = it
                 settle()
@@ -126,23 +125,7 @@ class LookPiecePageTest : EveryScreen("look piece home") {
         each("own phone", upright = true) { compose.assertTapsFit() }
     }
 
-    @Test @Config(qualifiers = Screens.TV) fun `the remote goes through the phones' theme`() {
-        asTelevision()
-        piece = LookPiece.PHONE
-        compose.setContent { NuvioTheme { Page() } }
-        settle()
-        fun press(key: Key) { compose.onRoot().performKeyInput { pressKey(key) }; settle() }
-        press(Key.DirectionDown); press(Key.DirectionRight)
-        compose.picture("phone theme lit")
-        compose.onNode(isFocused()).assertContentDescriptionContains("Glass")
-        press(Key.DirectionDown)
-        compose.picture("phone color lit")
-        press(Key.DirectionDown)
-        compose.picture("phone black lit")
-        compose.onNode(isFocused()).assertTextContains("AMOLED Black")
-    }
-
-    /** From the sidebar's theme row into its list, to the last choice. */
+    /** Right steps the sidebar's theme, on the row itself. */
     @Test @Config(qualifiers = Screens.TV) fun `the remote picks a theme for the sidebar`() {
         asTelevision()
         harness = SettingsScreenHarness(modernSidebar = true)
@@ -152,14 +135,9 @@ class LookPiecePageTest : EveryScreen("look piece home") {
         fun press(key: Key) { compose.onAllNodes(isRoot()).onLast().performKeyInput { pressKey(key) }; settle() }
         press(Key.DirectionDown)
         compose.picture("sidebar theme lit")
-        compose.onNode(isFocused()).assertTextContains("Same as Main Theme")
-        press(Key.DirectionCenter)
-        compose.picture("sidebar theme list")
-        listOf("Classic", "Glass", "Light Glass", "Material").forEach { name ->
-            press(Key.DirectionDown)
-            compose.onAllNodes(isFocused()).onLast().assertTextContains(name)
-        }
-        compose.picture("sidebar theme list end")
+        compose.onNode(isFocused()).assertTextContains("Same as Main Theme", substring = true)
+        press(Key.DirectionRight)
+        verify { harness.themes.onEvent(ThemeSettingsEvent.SelectOwnSkin(SkinPiece.SIDEBAR, AppSkin.CLASSIC)) }
         compose.assertNothingCutOff { settle() }
     }
 }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">AMOLED-sort</string>
-    <string name="look_fine_tune">"Finjuster"</string>
+    <string name="look_piece_by_piece">Tilpas del for del</string>
     <string name="look_one_theme">Brug ét tema overalt</string>
     <string name="look_same_as_theme">Samme som hovedtemaet</string>
     <string name="look_posters">Plakater og kort</string>

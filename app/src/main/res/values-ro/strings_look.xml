@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">Negru AMOLED</string>
-    <string name="look_fine_tune">Reglaj fin</string>
+    <string name="look_piece_by_piece">Personalizează bucată cu bucată</string>
     <string name="look_one_theme">O singură temă peste tot</string>
     <string name="look_same_as_theme">La fel ca tema principală</string>
     <string name="look_posters">Postere și carduri</string>

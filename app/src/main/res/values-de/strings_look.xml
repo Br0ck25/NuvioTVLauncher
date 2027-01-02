@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">AMOLED-Schwarz</string>
-    <string name="look_fine_tune">"Feinabstimmung"</string>
+    <string name="look_piece_by_piece">Stück für Stück anpassen</string>
     <string name="look_one_theme">Überall ein Design verwenden</string>
     <string name="look_same_as_theme">Wie das Hauptdesign</string>
     <string name="look_posters">Poster &amp; Karten</string>

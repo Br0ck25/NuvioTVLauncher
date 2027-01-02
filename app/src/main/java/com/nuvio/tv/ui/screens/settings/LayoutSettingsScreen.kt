@@ -15,13 +15,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Reorder
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -63,25 +61,19 @@ fun LayoutSettingsContent(
     var expandedSections by rememberSaveable(jump?.destination?.section) {
         mutableStateOf(listOfNotNull(jump?.destination?.section))
     }
-    // The Home Content row that opened another screen: focus goes back to it, not to the first section.
-    var returnRow by rememberSaveable { mutableStateOf<String?>(null) }
-    var leaving by remember { mutableStateOf(false) } // Not kept, so it is false again on the way back
-    val returnFocus = returnRow?.takeIf { LayoutSection.HOME_CONTENT.name in expandedSections }?.let { initialFocusRequester }
     val homeRows: @Composable () -> Unit = {
         @Composable
-        fun HomeRow(key: String, title: Int, subtitle: Int, icon: ImageVector, open: () -> Unit) = SettingsActionRow(
+        fun HomeRow(title: Int, subtitle: Int, icon: ImageVector, open: () -> Unit) = SettingsActionRow(
             title = stringResource(title),
             subtitle = stringResource(subtitle),
-            onClick = { returnRow = key; leaving = true; open() },
-            leadingIcon = icon,
-            modifier = (if (returnFocus != null && returnRow == key) Modifier.focusRequester(returnFocus) else Modifier)
-                .onFocusChanged { if (it.isFocused && !leaving && returnRow == key) returnRow = null }
+            onClick = open,
+            leadingIcon = icon
         )
         onNavigateToCatalogOrder?.let {
-            HomeRow("rows", R.string.settings_home_screen_rows, R.string.settings_home_screen_rows_subtitle, Icons.Default.Reorder, it)
+            HomeRow(R.string.settings_home_screen_rows, R.string.settings_home_screen_rows_subtitle, Icons.Default.Reorder, it)
         }
         onNavigateToCollections?.let {
-            HomeRow("collections", R.string.collections_card_title, R.string.collections_card_subtitle, Icons.Default.FolderOpen, it)
+            HomeRow(R.string.collections_card_title, R.string.collections_card_subtitle, Icons.Default.FolderOpen, it)
         }
     }
     Column(
@@ -121,7 +113,7 @@ fun LayoutSettingsContent(
                                         expandedSections + section.name
                                     }
                                 },
-                                focusRequester = if (section == sections.first() && returnFocus == null) initialFocusRequester else null,
+                                focusRequester = if (section == sections.first()) initialFocusRequester else null,
                                 modifier = Modifier.testTag(LayoutSettingsTestTags.section(section))
                             ) {
                                 if (section == LayoutSection.HOME_CONTENT) homeRows()

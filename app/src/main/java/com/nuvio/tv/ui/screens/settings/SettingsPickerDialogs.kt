@@ -73,6 +73,7 @@ import kotlin.math.roundToInt
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.components.skinFocusFill
+import androidx.compose.material.icons.filled.Block
 
 @Composable
 internal fun LanguageSelectionDialog(
@@ -286,6 +287,7 @@ internal fun ColorSelectionDialog(
 internal fun ColorOption(
     color: Color,
     isSelected: Boolean,
+    /** No color at all: a crossed circle. */
     isTransparent: Boolean = false,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -299,7 +301,7 @@ internal fun ColorOption(
     } else {
         formatHexColor(color.toArgb() and 0xFFFFFF)
     }
-    val swatchDescription = stringResource(R.string.cd_color_swatch, swatchColorLabel)
+    val swatchDescription = if (isTransparent) stringResource(R.string.launcher_settings_none) else stringResource(R.string.cd_color_swatch, swatchColorLabel)
 
     Card( // theme-check: ok: a see-through ring round a colour, larger than NuvioColorDot
         onClick = onClick,
@@ -337,9 +339,9 @@ internal fun ColorOption(
                     modifier = Modifier
                         .size(40.dp)
                         .clip(CircleShape)
-                        .background(Color.Gray)
-                        .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, CircleShape)
-                )
+                        .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, CircleShape),
+                    contentAlignment = Alignment.Center
+                ) { if (!isSelected) Icon(Icons.Default.Block, contentDescription = null, tint = NuvioTheme.colors.TextSecondary) }
             } else {
                 Box(
                     modifier = Modifier

@@ -34,6 +34,11 @@ internal object DebuggingStatus {
         family(context).let { it == TvFamily.GOOGLE_TV || it == TvFamily.SHIELD } ||
             DeviceCommands.SETUP_FALLBACKS.any { installed(context, it) } || LauncherSetup.stockTurnedOff(context)
 
+    /** The TV's own launcher is turned off or removed, from here or any other way. */
+    fun ownLauncherOff(context: Context): Boolean = DeviceCommands.STOCK_LAUNCHERS.none { pkg ->
+        runCatching { context.packageManager.getApplicationInfo(pkg, 0).enabled }.getOrDefault(false)
+    }
+
     /**
      * The TV keeps sending Home to its own launcher whoever holds Android's Home role (Shield, Google TV), so asking for
      * the role only bounces the user out to that launcher. Setup goes straight to the Home button override there.

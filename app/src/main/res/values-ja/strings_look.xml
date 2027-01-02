@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">AMOLEDブラック</string>
-    <string name="look_fine_tune">微調整</string>
+    <string name="look_piece_by_piece">パーツごとにカスタマイズ</string>
     <string name="look_one_theme">すべて同じテーマにする</string>
     <string name="look_same_as_theme">メインテーマと同じ</string>
     <string name="look_posters">ポスターとカード</string>

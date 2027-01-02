@@ -159,13 +159,15 @@
     <string name="setup_computer_intro">"Trên máy tính cùng mạng Wi-Fi và đã cài ADB, kết nối với TV này rồi chạy lệnh bên dưới."</string>
     <string name="launcher_tool_check_home">"Kiểm tra nút Home"</string>
     <string name="launcher_tool_check_home_desc">"Cho biết trình khởi chạy nào mở khi bạn nhấn Home."</string>
+    <string name="launcher_tool_stock">"Trình khởi chạy của TV"</string>
+    <string name="launcher_tool_stock_desc">"Quay về, tắt hoặc gỡ bỏ."</string>
     <string name="launcher_tool_restore">"Quay về trình khởi chạy của TV"</string>
     <string name="launcher_tool_restore_desc">"Nút Home sẽ lại mở trình khởi chạy có sẵn của TV. Hãy làm việc này trước khi gỡ Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Tắt trình khởi chạy của TV"</string>
     <string name="launcher_tool_uninstall_stock">"Gỡ trình khởi chạy của TV"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Giống như tắt, nhưng vẫn tắt sau khi khởi động lại (Chromecast sẽ bật lại)."</string>
     <string name="launcher_tool_enable_stock">"Bật lại trình khởi chạy của TV"</string>
-    <string name="launcher_tool_enable_stock_desc">"Hoàn tác cả hai mục trên. Dùng khi Home hiện màn hình đen."</string>
+    <string name="launcher_tool_enable_stock_desc">"Dùng khi Home hiện màn hình đen."</string>
     <string name="launcher_tool_needs_pairing">"Các công cụ này cần chạy thiết lập bằng điện thoại một lần trên TV này. Chọn Nút Home ở trên, thiết lập bằng điện thoại rồi thử lại."</string>
     <string name="launcher_tool_confirm">"Có, làm đi"</string>
     <string name="wizard_later">"Bạn có thể làm những việc này sau trong Cài đặt → Trình khởi chạy."</string>
@@ -238,7 +240,7 @@
     <string name="launcher_settings_row_size">"Cỡ thẻ hàng ứng dụng"</string>
     <string name="launcher_settings_row_orientation">"Hướng hàng ứng dụng"</string>
     <string name="launcher_settings_row_orientation_desc">"Ô ứng dụng ngang hoặc dọc trên hàng ứng dụng của Trang chủ và trang ứng dụng, bất kể thẻ poster dùng kiểu nào."</string>
-    <string name="launcher_settings_row_size_desc">"Kích cỡ ứng dụng trên hàng ứng dụng của Trang chủ, theo các cỡ của thẻ poster."</string>
+    <string name="launcher_settings_row_size_desc">"Kích cỡ ứng dụng trên hàng ứng dụng của Trang chủ."</string>
     <string name="launcher_settings_background_glow_desc">"Phía sau Trang chủ khi chọn ứng dụng: ánh sáng mờ theo màu chủ đề."</string>
     <string name="launcher_settings_background_artwork_desc">"Phía sau Trang chủ khi chọn ứng dụng: hình của chính ứng dụng đó, làm mờ."</string>
     <string name="launcher_settings_background_custom_desc">"Phía sau Trang chủ khi chọn ứng dụng: hình của riêng bạn."</string>
@@ -632,7 +634,7 @@
     <string name="radio_favorite">Yêu thích</string>
     <string name="radio_favorited">Đã thích</string>
     <string name="radio_stations">Đài radio</string>
-    <string name="launcher_tool_stock_off_desc">"Khi đó nút Home chỉ có thể mở Nuvio. Ứng dụng thiết lập của Google cũng được tắt theo, vì nó sẽ chiếm nút Home. Nếu cuối cùng nút Home không mở Nuvio, mọi thứ sẽ được bật lại."</string>
+    <string name="launcher_tool_stock_off_desc">"Khi đó nút Home chỉ có thể mở Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Tắt trình khởi chạy của TV và ứng dụng thiết lập của Google? Tính năng truyền và Google Home có thể ngừng hoạt động cho đến khi bạn bật lại trong Cài đặt → Trình khởi chạy → Công cụ nút Home."</string>
     <string name="launcher_tool_stock_remove_confirm">"Gỡ trình khởi chạy của TV và ứng dụng thiết lập của Google cho người dùng này? Tính năng truyền và Google Home có thể ngừng hoạt động cho đến khi bạn bật lại trong Cài đặt → Trình khởi chạy → Công cụ nút Home."</string>
     <string name="launcher_tool_stock_off">"Xong. Nút Home mở Nuvio và trình khởi chạy của TV đã tắt. Hãy khởi động lại TV một lần để kiểm tra Nuvio có hiện lên không."</string>

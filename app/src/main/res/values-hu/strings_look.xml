@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">AMOLED fekete</string>
-    <string name="look_fine_tune">Finomhangolás</string>
+    <string name="look_piece_by_piece">Testreszabás részenként</string>
     <string name="look_one_theme">Egy téma mindenhol</string>
     <string name="look_same_as_theme">A fő témával megegyező</string>
     <string name="look_posters">Plakátok és kártyák</string>

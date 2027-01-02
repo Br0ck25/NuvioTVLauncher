@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.components.CardPage
 import androidx.tv.material3.Text
@@ -110,7 +111,6 @@ private fun LookPieceContent(piece: LookPiece) {
 
     val rows: @Composable () -> Unit = {
         when (piece) {
-            LookPiece.PHONE -> LookSection { PhoneLookRows(theme, themeModel::onEvent) }
             LookPiece.SIDEBAR -> LookSection { SidebarRows(layout, theme, layoutModel::onEvent, themeModel::onEvent, live, lookModel::updateLive) }
             LookPiece.MENU_BAR -> {
                 LookSection(stringResource(R.string.phone_bar_style)) { BarStyleRows() }
@@ -217,14 +217,13 @@ private fun Choices(piece: LookPiece, first: FocusRequester, onReset: (LookPiece
     val scroll = rememberScrollState()
     var asking by remember { mutableStateOf(false) }
     val resetTitle = stringResource(R.string.look_reset, stringResource(piece.title))
-    Box(modifier) {
-        Column(Modifier.fillMaxSize().settingsArrowRoom(scroll).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Column(Modifier.fillMaxWidth().focusRequester(first).focusGroup(), verticalArrangement = Arrangement.spacedBy(14.dp)) { rows() }
-            if (piece.resets) SettingsGroupCard(Modifier.fillMaxWidth()) {
-                SettingsActionRow(title = resetTitle, subtitle = null, onClick = { asking = true }, trailingIcon = Icons.Default.Restore)
-            }
+    // No arrows: with room kept for them the rows would start below the preview beside them
+    val edges = if (rememberIsPhoneDevice()) Modifier.settingsArrowRoom(scroll) else Modifier.listEdgeFade(scroll)
+    Column(modifier.then(edges).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Column(Modifier.fillMaxWidth().focusRequester(first).focusGroup(), verticalArrangement = Arrangement.spacedBy(14.dp)) { rows() }
+        if (piece.resets) SettingsGroupCard(Modifier.fillMaxWidth()) {
+            SettingsActionRow(title = resetTitle, subtitle = null, onClick = { asking = true }, trailingIcon = Icons.Default.Restore)
         }
-        SettingsVerticalScrollIndicators(state = scroll)
     }
     if (asking) NuvioMenuDialog(title = resetTitle, subtitle = stringResource(R.string.look_reset_sub), onDismiss = { asking = false }, suppressFirstKeyUp = false) {
         val start = remember { FocusRequester() }

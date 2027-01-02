@@ -34,7 +34,7 @@ internal fun settingsSearchCatalogue(
 
     /** A piece of Themes & Look, whose page a result opens. */
     fun look(piece: LookPiece, items: SettingsSearchGroup.() -> Unit) {
-        if (piece in pieces || piece == LookPiece.PHONE) group(SettingsCategory.APPEARANCE, piece.name, string(piece.title), items = items)
+        if (piece in pieces) group(SettingsCategory.APPEARANCE, piece.name, string(piece.title), items = items)
     }
 
     fun layout(section: LayoutSection, items: SettingsSearchGroup.() -> Unit) =
@@ -263,7 +263,6 @@ internal fun settingsSearchCatalogue(
         row(string(R.string.look_black_background), string(R.string.appearance_amoled_mode_subtitle) + " Black Background, AMOLED Mode, Pure Black Surfaces")
         if (com.nuvio.tv.mobile.MobileMode.phoneDevice) row(R.string.look_same_as_tv, R.string.look_same_as_tv_sub)
     }
-    if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) look(LookPiece.PHONE) { row(R.string.look_same_as_tv, R.string.look_same_as_tv_sub) }
     look(LookPiece.SIDEBAR) {
         if (!phone) row(string(R.string.layout_modern_sidebar), string(R.string.look_modern) + " " + string(R.string.theme_classic))
         row(string(R.string.look_theme), string(R.string.layout_modern_sidebar_blur) + " Sidebar Glass, Dark Glass, Light Glass")

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">AMOLED 纯黑</string>
-    <string name="look_fine_tune">微调</string>
+    <string name="look_piece_by_piece">逐项自定义</string>
     <string name="look_one_theme">全部使用同一主题</string>
     <string name="look_same_as_theme">与主要主题相同</string>
     <string name="look_posters">海报与卡片</string>

@@ -158,13 +158,15 @@
     <string name="setup_computer_intro">"在同一 Wi-Fi 下已安裝 ADB 的電腦上，連線至此電視，然後執行下面的指令。"</string>
     <string name="launcher_tool_check_home">"檢查主畫面鍵"</string>
     <string name="launcher_tool_check_home_desc">"顯示按主畫面鍵時會開啟哪個啟動器。"</string>
+    <string name="launcher_tool_stock">"電視內建的啟動器"</string>
+    <string name="launcher_tool_stock_desc">"恢復使用、關閉或移除它。"</string>
     <string name="launcher_tool_restore">"恢復電視內建的啟動器"</string>
     <string name="launcher_tool_restore_desc">"主畫面鍵會重新開啟電視原本的啟動器。請在解除安裝 Nuvio 之前執行此操作。"</string>
     <string name="launcher_tool_disable_stock">"關閉電視內建的啟動器"</string>
     <string name="launcher_tool_uninstall_stock">"移除電視內建的啟動器"</string>
     <string name="launcher_tool_uninstall_stock_desc">"與關閉相同，但重新啟動後仍保持關閉（Chromecast 會重新開啟它）。"</string>
     <string name="launcher_tool_enable_stock">"重新開啟電視內建的啟動器"</string>
-    <string name="launcher_tool_enable_stock_desc">"復原以上兩項。如果主畫面出現黑屏，請使用此項。"</string>
+    <string name="launcher_tool_enable_stock_desc">"如果主畫面出現黑屏，請使用此項。"</string>
     <string name="launcher_tool_needs_pairing">"這些工具需要先在此電視上完成一次手機設定。請選取上方的「主畫面鍵」，用手機完成設定，然後重試。"</string>
     <string name="launcher_tool_confirm">"是，執行"</string>
     <string name="wizard_later">"你可以稍後在設定 → 啟動器中完成這些操作。"</string>
@@ -237,7 +239,7 @@
     <string name="launcher_settings_row_size">"應用程式列卡片大小"</string>
     <string name="launcher_settings_row_orientation">"應用程式列方向"</string>
     <string name="launcher_settings_row_orientation_desc">"首頁應用程式列和應用程式頁面使用橫向或直向圖塊，不受海報卡片影響。"</string>
-    <string name="launcher_settings_row_size_desc">"首頁應用程式列中應用程式的大小，與海報卡片的尺寸相同。"</string>
+    <string name="launcher_settings_row_size_desc">"首頁應用程式列中應用程式的大小。"</string>
     <string name="launcher_settings_background_glow_desc">"應用程式醒目顯示時首頁後方：主題顏色的柔和光暈。"</string>
     <string name="launcher_settings_background_artwork_desc">"應用程式醒目顯示時首頁後方：該應用程式自己的圖像，經過模糊處理。"</string>
     <string name="launcher_settings_background_custom_desc">"應用程式醒目顯示時首頁後方：你自己的圖片。"</string>
@@ -632,7 +634,7 @@
     <string name="radio_favorite">收藏</string>
     <string name="radio_favorited">已收藏</string>
     <string name="radio_stations">廣播電台</string>
-    <string name="launcher_tool_stock_off_desc">"之後主畫面鍵只能開啟 Nuvio。Google 的設定應用程式會一併關閉，因為它會佔用主畫面鍵。如果最後主畫面鍵沒有開啟 Nuvio，一切都會重新開啟。"</string>
+    <string name="launcher_tool_stock_off_desc">"之後主畫面鍵只能開啟 Nuvio。"</string>
     <string name="launcher_tool_stock_off_confirm">"要關閉電視內建的啟動器和 Google 的設定應用程式嗎？在您透過「設定 → 啟動器 → 主畫面鍵工具」重新開啟之前，投放和 Google Home 可能無法使用。"</string>
     <string name="launcher_tool_stock_remove_confirm">"要為此使用者移除電視內建的啟動器和 Google 的設定應用程式嗎？在您透過「設定 → 啟動器 → 主畫面鍵工具」重新開啟之前，投放和 Google Home 可能無法使用。"</string>
     <string name="launcher_tool_stock_off">"完成。主畫面鍵會開啟 Nuvio，電視內建的啟動器已關閉。請重新啟動電視一次，確認 Nuvio 會出現。"</string>

@@ -35,6 +35,8 @@ import androidx.tv.material3.Icon
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Block
 
 /*
  * What the video player's panels and pop-ups are built of (docs/THEME.md, "Shared parts"). Everything here lies over a
@@ -136,7 +138,8 @@ fun NuvioColorDot(
     content: @Composable () -> Unit = {}
 ) {
     var focused by remember { mutableStateOf(false) }
-    val spoken = stringResource(R.string.cd_color_swatch, colorCode(color))
+    val none = color.alpha == 0f
+    val spoken = if (none) stringResource(R.string.launcher_settings_none) else stringResource(R.string.cd_color_swatch, colorCode(color))
     Card(
         onClick = onClick,
         modifier = modifier
@@ -160,7 +163,10 @@ fun NuvioColorDot(
         border = CardDefaults.border(focusedBorder = Border.None),
         scale = CardDefaults.scale(focusedScale = lift, pressedScale = 1f)
     ) {
-        Box(Modifier.size(size), contentAlignment = Alignment.Center) { content() }
+        Box(Modifier.size(size), contentAlignment = Alignment.Center) {
+            if (none) Icon(Icons.Default.Block, contentDescription = null, tint = NuvioTheme.colors.TextSecondary)
+            content()
+        }
     }
 }
 

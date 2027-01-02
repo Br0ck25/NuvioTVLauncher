@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">Noir AMOLED</string>
-    <string name="look_fine_tune">Réglage fin</string>
+    <string name="look_piece_by_piece">Personnaliser élément par élément</string>
     <string name="look_one_theme">Utiliser un seul thème partout</string>
     <string name="look_same_as_theme">Identique au thème principal</string>
     <string name="look_posters">Affiches et cartes</string>

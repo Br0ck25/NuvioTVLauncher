@@ -657,7 +657,7 @@ internal fun ModernRowSection(
 
                     when (val payload = item.payload) {
                         is ModernPayload.InstalledApp -> {
-                            // Apps row Compact..Large = the poster card Width's Compact..Large: the same scale this layout
+                            // At the same scale this layout
                             // gives a catalog poster, landscape or portrait by the Apps row's own setting (Settings › Launcher).
                             val appsRowWidth = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.dp
                             val appsLandscape = com.nuvio.tv.core.apps.rememberAppsRowLandscape(home = true)

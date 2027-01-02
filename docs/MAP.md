@@ -952,7 +952,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), runsOver(), pageRowFade(), textEndFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), scrollArrowRoomDown(), clearOfFades(), +3
 - `SelectedTabFocus.kt`: LocalSelectedTab, TabLine(), selectedTabFocus()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
-- `SkinFrost.kt`: Frost, rememberFrost(), blurredArt()
+- `SkinFrost.kt`: Frost, rememberFrost(), FrostOnItsWay, blurredArt()
 - `SkinSurfaces.kt`: SkinPanelKind, skinPanel(), darkGlassPanel(), skinCard(), skinPanelAround(), drawFocusGlow(), skinControlBorder(), skinRestFill(), skinFocusFill(), skinControlRing(), +7
 - `StartScrim.kt`: startScrim(), fadeSide()
 - `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
@@ -1347,7 +1347,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppIconSplashPreview.kt`: AppIconSplashPreview(), LauncherColourToggle()
 - `AppLanguageRow.kt`: AppLanguageRow()
-- `AppTileStyleDialog.kt`: AppTileStyleDialog()
+- `AppTileStyleDialog.kt`: AppTileStyleDialog(), AppTilePicture()
 - `BackgroundModeRow.kt`: BackgroundModeRow()
 - `ButtonCaptureDialog.kt`: ButtonCaptureDialog(), KnownRemoteButtonPickerDialog(), ButtonActionPickerDialog(), InstalledAppSelectorDialog(), ConfirmButtonMapperActionDialog(), CategorySectionLabel(), DialogOptionCard()
 - `ButtonMapperLabels.kt`: formatButtonActionLabel(), formatCapabilityBadge(), formatCategoryName()
@@ -1372,8 +1372,8 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvSettingsParts.kt`: LiveTvPage, LiveTabRow(), LocalLiveFlat, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), +20
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `LookApps.kt`: LookApps(), label()
-- `LookLiveTv.kt`: nextGuideDarkness(), guideDarknessLabel(), LookLiveTv(), withStockLook()
-- `LookPhone.kt`: PhoneLookRows(), SameAsTvRow(), PhonePreview()
+- `LookLiveTv.kt`: guideDarknessLabel(), LookLiveTv(), withStockLook()
+- `LookPhone.kt`: SameAsTvRow()
 - `LookPiece.kt`: LookPiece
 - `LookPieceScreen.kt`: LookPieceScreen(), LookSection()
 - `LookPieceTheme.kt`: nameOrSame(), PieceThemeRow(), SidebarThemeRow(), LightGlass, sidebarTheme()
@@ -1391,8 +1391,8 @@ shared helpers: `docs/HELPERS.md`.
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
 - `PreviewGuide.kt`: GuidePreview(), Badge(), Progress()
-- `PreviewHome.kt`: HomePreview(), PageCardsLook, CardsPreview(), SCORES
-- `PreviewKit.kt`: LastChange, rememberLastChange(), pointsTo(), Part(), PreviewWindow(), PreviewText(), PreviewScore(), PreviewRow(), FilmCard(), PREVIEW_ROOM
+- `PreviewHome.kt`: HomePreview(), PageTint(), PageCardsLook, CardsPreview(), SCORES
+- `PreviewKit.kt`: LastChange, rememberLastChange(), PreviewMarks, PreviewMark, LocalPreviewMarks, pointsTo(), drawsMarks(), Part(), PreviewWindow(), PreviewText(), +4
 - `PreviewMenus.kt`: SidebarPreview(), MenuBarPreview(), QuickSettingsPreview(), SettingsPreview(), MiniRow(), AppsPreview()
 - `PreviewPages.kt`: TitlePreview(), PlayerPreview(), previewTime(), TextPreview(), IconPreview(), ScreensaverPreview(), ADDON
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
@@ -2349,7 +2349,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RecordingsSettingsSectionTest.kt`: RecordingsSettingsSectionTest
 - `RowAfterDeletedTest.kt`: RowAfterDeletedTest
 - `SettingsPartsBuiltTest.kt`: SettingsPartsBuiltTest
-- `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness
+- `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness, ownApps
 - `SettingsScreenTest.kt`: SettingsScreenTest
 - `SettingsSearchLandingTest.kt`: SettingsSearchLandingTest
 - `SetupSyncRowsTest.kt`: SetupSyncRowsTest
@@ -3451,7 +3451,7 @@ shared helpers: `docs/HELPERS.md`.
 - `StartupSyncPreferences.kt`: StartupSyncState, StartupSyncPreferences
 - `StreamBadgeSettingsDataStore.kt`: StreamBadgeSettingsDataStore
 - `StreamLinkCacheDataStore.kt`: CachedStreamLink, StreamLinkCacheDataStore
-- `ThemeDataStore.kt`: PhoneLook, ThemeDataStore
+- `ThemeDataStore.kt`: ThemeDataStore
 - `TmdbSettingsDataStore.kt`: TmdbSettingsDataStore
 - `TrackPreferenceDataStore.kt`: TrackPreferenceDataStore, PersistedTrackPreference, toTrackPreference()
 - `TrailerSettingsDataStore.kt`: TrailerSettingsDataStore, TrailerSettings
@@ -4908,7 +4908,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvSettingsContent.kt`: settingsLocale, RecordingSettingsScreen(), LiveTvSettingsContent()
 - `MDBListSettingsScreen.kt`: MDBListSettingsContent(), MDBListSettingsBody(), maskApiKey(), ratingProviderLabel()
 - `MDBListSettingsViewModel.kt`: MDBListSettingsViewModel, MDBListSettingsUiState, MDBListSettingsEvent
-- `MainSettingsSearch.kt`: SettingsSearchDestination, SettingsSearchResult, SettingsSearchJump, LocalSettingsSearchJump, rememberSettingsSearchListState(), settingsSearchTarget(), MainSettingsSearch(), findSettings()
+- `MainSettingsSearch.kt`: SettingsSearchDestination, SettingsSearchResult, SettingsSearchJump, LocalSettingsSearchJump, SettingsPlace, LocalSettingsPlace, rememberSettingsSearchListState(), settingsSearchTarget(), MainSettingsSearch(), findSettings()
 - `MdbListAccountDialog.kt`: MdbListAccountDialog()
 - `MdbListLibraryListsDialog.kt`: MdbListLibraryListsDialog()
 - `MdbListTrackerViewModel.kt`: MdbListTrackerUiState, MdbListLibraryListsUiState, MdbListTrackerViewModel
@@ -4940,7 +4940,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ServerSignInDialog.kt`: ServerSignInRequest, ServerSignInDialog()
 - `ServerSignInSteps.kt`: ServerSignInCode(), ServerSignInPicker(), ServerSignInPin(), ServerSignInStatus()
 - `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup()
-- `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +23
+- `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +24
 - `SettingsPickerDialogs.kt`: LanguageSelectionDialog(), ColorSelectionDialog(), ColorOption()
 - `SettingsScreen.kt`: SettingsSectionSpec, SettingsScreen(), SettingsOpenAt
 - `SettingsScrollIndicators.kt`: settingsRowArrowRoom(), settingsArrowRoom(), settingsScrollArrows(), SettingsVerticalScrollIndicators(), SettingsHorizontalScrollIndicators()

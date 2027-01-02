@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">Czerń AMOLED</string>
-    <string name="look_fine_tune">Dostrojenie</string>
+    <string name="look_piece_by_piece">Dostosuj element po elemencie</string>
     <string name="look_one_theme">Jeden motyw wszędzie</string>
     <string name="look_same_as_theme">Jak motyw główny</string>
     <string name="look_posters">Plakaty i karty</string>

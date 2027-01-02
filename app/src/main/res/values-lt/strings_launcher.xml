@@ -155,13 +155,15 @@
     <string name="setup_computer_intro">"Kompiuteryje, kuris yra tame pačiame Wi-Fi tinkle ir turi ADB, prisijunkite prie šio TV, tada įvykdykite toliau pateiktą komandą."</string>
     <string name="launcher_tool_check_home">"Patikrinti pradžios mygtuką"</string>
     <string name="launcher_tool_check_home_desc">"Parodo, kuris paleidiklis atsidaro paspaudus pradžios mygtuką."</string>
+    <string name="launcher_tool_stock">"TV paleidiklis"</string>
+    <string name="launcher_tool_stock_desc">"Grįžkite prie jo, išjunkite arba pašalinkite."</string>
     <string name="launcher_tool_restore">"Grįžti prie TV paleidiklio"</string>
     <string name="launcher_tool_restore_desc">"Pradžios mygtukas vėl atidarys paleidiklį, su kuriuo buvo TV. Atlikite tai prieš pašalindami Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Išjungti TV paleidiklį"</string>
     <string name="launcher_tool_uninstall_stock">"Pašalinti TV paleidiklį"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Tas pats kaip išjungimas, bet lieka išjungtas ir paleidus iš naujo („Chromecast“ jį vėl įjungia)."</string>
     <string name="launcher_tool_enable_stock">"Vėl įjungti TV paleidiklį"</string>
-    <string name="launcher_tool_enable_stock_desc">"Atšaukia abu aukščiau nurodytus veiksmus. Naudokite, jei pradžios mygtukas rodo juodą ekraną."</string>
+    <string name="launcher_tool_enable_stock_desc">"Naudokite, jei pradžios mygtukas rodo juodą ekraną."</string>
     <string name="launcher_tool_needs_pairing">"Šiems įrankiams reikia, kad šiame TV kartą būtų atliktas nustatymas telefonu. Aukščiau pasirinkite „Pradžios mygtukas“, nustatykite telefonu ir bandykite dar kartą."</string>
     <string name="launcher_tool_confirm">"Taip, atlikti"</string>
     <string name="wizard_later">"Visa tai galite atlikti vėliau: Nustatymai → Paleidiklis."</string>
@@ -234,7 +236,7 @@
     <string name="launcher_settings_row_size">"Programų eilutės kortelių dydis"</string>
     <string name="launcher_settings_row_orientation">"Programų eilutės orientacija"</string>
     <string name="launcher_settings_row_orientation_desc">"Horizontalios arba vertikalios programų plytelės Pagrindinio eilutėje ir Programų puslapyje, nepriklausomai nuo plakatų kortelių."</string>
-    <string name="launcher_settings_row_size_desc">"Programų dydis Pagrindinio eilutėje pagal plakatų kortelių dydžius."</string>
+    <string name="launcher_settings_row_size_desc">"Programų dydis Pagrindinio eilutėje."</string>
     <string name="launcher_settings_background_glow_desc">"Už Pagrindinio, kai programa pažymėta: blausus švytėjimas jūsų temos spalvomis."</string>
     <string name="launcher_settings_background_artwork_desc">"Už Pagrindinio, kai programa pažymėta: jos pačios paveikslėlis, sulietas."</string>
     <string name="launcher_settings_background_custom_desc">"Už Pagrindinio, kai programa pažymėta: jūsų paveikslėlis."</string>
@@ -641,7 +643,7 @@
     <string name="radio_favorite">Mėgstamas</string>
     <string name="radio_favorited">Mėgstamuose</string>
     <string name="radio_stations">Radijo stotys</string>
-    <string name="launcher_tool_stock_off_desc">"Tada pradžios mygtukas gali atidaryti tik Nuvio. Kartu išjungiama ir „Google“ sąrankos programa, nes ji perimtų mygtuką. Jei pradžios mygtukas galiausiai neatidaro Nuvio, viskas vėl įjungiama."</string>
+    <string name="launcher_tool_stock_off_desc">"Tada pradžios mygtukas gali atidaryti tik Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"Išjungti TV paleidiklį ir „Google“ sąrankos programą? Perdavimas ir „Google Home“ gali neveikti, kol jų vėl neįjungsite čia: Nustatymai → Paleidiklis → Pradžios mygtuko įrankiai."</string>
     <string name="launcher_tool_stock_remove_confirm">"Pašalinti TV paleidiklį ir „Google“ sąrankos programą šiam naudotojui? Perdavimas ir „Google Home“ gali neveikti, kol jų vėl neįjungsite čia: Nustatymai → Paleidiklis → Pradžios mygtuko įrankiai."</string>
     <string name="launcher_tool_stock_off">"Atlikta. Pradžios mygtukas atidaro Nuvio, o TV paleidiklis išjungtas. Vieną kartą paleiskite TV iš naujo ir patikrinkite, ar pasirodo Nuvio."</string>

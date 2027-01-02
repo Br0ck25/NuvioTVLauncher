@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">Preto AMOLED</string>
-    <string name="look_fine_tune">"Ajuste fino"</string>
+    <string name="look_piece_by_piece">Personalizar parte por parte</string>
     <string name="look_one_theme">Usar um só tema em todo o lado</string>
     <string name="look_same_as_theme">Igual ao tema principal</string>
     <string name="look_posters">Pósteres e cartões</string>

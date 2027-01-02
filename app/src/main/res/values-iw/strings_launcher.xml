@@ -161,13 +161,15 @@
     <string name="setup_computer_intro">"במחשב עם ADB באותה רשת Wi-Fi, התחברו לטלוויזיה הזו והריצו את הפקודה שלמטה."</string>
     <string name="launcher_tool_check_home">"בדיקת לחצן Home"</string>
     <string name="launcher_tool_check_home_desc">"מראה איזה מסך פתיחה נפתח כשלוחצים Home."</string>
+    <string name="launcher_tool_stock">"מסך הפתיחה של הטלוויזיה"</string>
+    <string name="launcher_tool_stock_desc">"חזרה אליו, כיבוי או הסרה."</string>
     <string name="launcher_tool_restore">"חזרה למסך הפתיחה של הטלוויזיה"</string>
     <string name="launcher_tool_restore_desc">"Home יפתח שוב את מסך הפתיחה שהגיע עם הטלוויזיה. עשו זאת לפני הסרת Nuvio."</string>
     <string name="launcher_tool_disable_stock">"כיבוי מסך הפתיחה של הטלוויזיה"</string>
     <string name="launcher_tool_uninstall_stock">"הסרת מסך הפתיחה של הטלוויזיה"</string>
     <string name="launcher_tool_uninstall_stock_desc">"כמו כיבוי, אבל הוא נשאר כבוי גם אחרי הפעלה מחדש (Chromecast מפעיל אותו שוב)."</string>
     <string name="launcher_tool_enable_stock">"הפעלה מחדש של מסך הפתיחה של הטלוויזיה"</string>
-    <string name="launcher_tool_enable_stock_desc">"מבטל את שתי הפעולות שלמעלה. השתמשו בזה אם Home מציג מסך שחור."</string>
+    <string name="launcher_tool_enable_stock_desc">"השתמשו בזה אם Home מציג מסך שחור."</string>
     <string name="launcher_tool_needs_pairing">"הכלים האלה דורשים שההגדרה בטלפון תרוץ פעם אחת בטלוויזיה הזו. בחרו לחצן Home למעלה, הגדירו עם הטלפון ונסו שוב."</string>
     <string name="launcher_tool_confirm">"כן, לבצע"</string>
     <string name="wizard_later">"אפשר לעשות את כל זה אחר כך בהגדרות ← מסך הפתיחה."</string>
@@ -240,7 +242,7 @@
     <string name="launcher_settings_row_size">"גודל הכרטיסים בשורת האפליקציות"</string>
     <string name="launcher_settings_row_orientation">"כיוון שורת האפליקציות"</string>
     <string name="launcher_settings_row_orientation_desc">"אריחים לרוחב או לאורך בשורת האפליקציות במסך הבית ובעמוד האפליקציות, בלי קשר לכרטיסי הפוסטרים."</string>
-    <string name="launcher_settings_row_size_desc">"כמה גדולות האפליקציות בשורה במסך הבית, בגדלים של כרטיסי הפוסטרים."</string>
+    <string name="launcher_settings_row_size_desc">"כמה גדולות האפליקציות בשורה במסך הבית."</string>
     <string name="launcher_settings_background_glow_desc">"מאחורי מסך הבית כשאפליקציה מסומנת: זוהר עמום בצבעי ערכת הנושא."</string>
     <string name="launcher_settings_background_artwork_desc">"מאחורי מסך הבית כשאפליקציה מסומנת: הגרפיקה שלה, מטושטשת."</string>
     <string name="launcher_settings_background_custom_desc">"מאחורי מסך הבית כשאפליקציה מסומנת: תמונה משלכם."</string>
@@ -641,7 +643,7 @@
     <string name="radio_favorite">מועדף</string>
     <string name="radio_favorited">במועדפים</string>
     <string name="radio_stations">תחנות רדיו</string>
-    <string name="launcher_tool_stock_off_desc">"כך Home יכול לפתוח רק את Nuvio. גם אפליקציית ההגדרה של Google מכובה, כי היא הייתה משתלטת על Home. אם בסוף Home לא פותח את Nuvio, הכול מופעל מחדש."</string>
+    <string name="launcher_tool_stock_off_desc">"כך Home יכול לפתוח רק את Nuvio."</string>
     <string name="launcher_tool_stock_off_confirm">"לכבות את מסך הפתיחה של הטלוויזיה ואת אפליקציית ההגדרה של Google? ייתכן שההעברה למסך ו-Google Home יפסיקו לעבוד עד שתפעילו אותם שוב דרך הגדרות → מסך הפתיחה → כלים ללחצן Home."</string>
     <string name="launcher_tool_stock_remove_confirm">"להסיר את מסך הפתיחה של הטלוויזיה ואת אפליקציית ההגדרה של Google עבור המשתמש הזה? ייתכן שההעברה למסך ו-Google Home יפסיקו לעבוד עד שתפעילו אותם שוב דרך הגדרות → מסך הפתיחה → כלים ללחצן Home."</string>
     <string name="launcher_tool_stock_off">"בוצע. Home פותח את Nuvio, ומסך הפתיחה של הטלוויזיה כבוי. הפעילו את הטלוויזיה מחדש פעם אחת כדי לוודא ש-Nuvio עולה."</string>

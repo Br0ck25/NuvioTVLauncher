@@ -1,5 +1,10 @@
 package com.nuvio.tv.ui.screens.settings
 
+import android.graphics.Bitmap
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.unit.Dp
+import com.nuvio.tv.core.apps.AppTileLook
+import com.nuvio.tv.core.apps.InstalledApp
 import kotlinx.coroutines.delay
 import com.nuvio.tv.mobile.MobileBarRow
 import com.nuvio.tv.mobile.MobileBarButton
@@ -32,7 +37,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Input
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.runtime.Composable
@@ -71,7 +75,6 @@ import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.mobile.rememberMenuBlurs
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.nuvioRowLook
-import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.components.LocalPageBehind
 import com.nuvio.tv.ui.components.PageBehind
 import com.nuvio.tv.ui.components.pageBehind
@@ -98,7 +101,7 @@ internal fun SidebarPreview(name: String, layout: LayoutSettingsUiState, theme: 
         "style" to modern, "theme" to (theme.ownSkins[SkinPiece.SIDEBAR] to glass), "hide" to layout.sidebarCollapsedByDefault, "logo" to logo, "lines" to live.sideMenuLine
     )
     val look = HomeLook(
-        modernMenu = modern, menuShown = touch || !layout.sidebarCollapsedByDefault, menuLines = live.sideMenuLine, menuLogo = logo && !touch,
+        modernMenu = modern, menuShown = touch || !layout.sidebarCollapsedByDefault || change.key != null && change.key != "hide", menuLines = live.sideMenuLine, menuLogo = logo && !touch,
         menuGlass = glass.takeIf { modern && rememberMenuBlurs() } ?: SidebarGlass.NONE, ownSkins = theme.ownSkins
     )
     ThemeHome(name, modifier, look, change)
@@ -226,7 +229,7 @@ internal fun SettingsPreview(theme: ThemeSettingsUiState, phone: Boolean, modifi
     val pages = listOf(R.string.appearance_title, R.string.layout_section_content, R.string.settings_playback, R.string.settings_advanced)
     val rows = listOf(R.string.look_black_background, R.string.appearance_font, R.string.look_posters, R.string.look_title_pages)
     PreviewWindow(modifier, phone) {
-        Box(Modifier.fillMaxSize().padding(NuvioTheme.spacing.sm).pointsTo(change, "theme", "style"))
+        Box(Modifier.fillMaxSize().pointsTo(change, "theme", "style"))
         val page = @Composable { mod: Modifier ->
             Column(mod, Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                 PreviewText(stringResource(pages[0]), MaterialTheme.typography.headlineSmall)
@@ -264,7 +267,7 @@ internal fun MiniRow(title: String, lit: Boolean, card: Boolean = false, switch:
 
 /** Themes & Look > Apps: Home's row of apps, or the Apps page when its own tile style was picked last. */
 @Composable
-internal fun AppsPreview(modifier: Modifier) {
+internal fun AppsPreview(apps: List<InstalledApp>, load: suspend (InstalledApp, AppTileShape, AppTileLook) -> Bitmap?, modifier: Modifier) {
     val context = LocalContext.current
     val home = rememberAppTileShape()
     val menu = rememberAppTileShape(menu = true)
@@ -277,20 +280,20 @@ internal fun AppsPreview(modifier: Modifier) {
     val page = change.key == "menu"
     PreviewWindow(modifier, phone = false) {
         if (!page) when (background) {
-            AppsBackdropMode.GLOW -> Box(Modifier.fillMaxSize().background(Brush.radialGradient(listOf(APP_COLORS[0].secondary.copy(alpha = 0.5f), Color.Transparent))))
+            AppsBackdropMode.GLOW -> Box(Modifier.fillMaxSize().background(Brush.radialGradient(listOf(ThemeColors.Ocean.secondary.copy(alpha = 0.5f), Color.Transparent))))
             AppsBackdropMode.ARTWORK -> Scenery(ThemeColors.Violet, ThemeColors.Rose, ThemeColors.Amber, Modifier.fillMaxSize().fadeDown())
             AppsBackdropMode.CUSTOM -> Scenery(ThemeColors.Ocean, ThemeColors.Emerald, ThemeColors.Ocean, Modifier.fillMaxSize())
             AppsBackdropMode.NONE -> Unit
         }
-        Box(Modifier.fillMaxSize().padding(NuvioTheme.spacing.sm).pointsTo(change, "background"))
+        Box(Modifier.fillMaxSize().pointsTo(change, "background"))
         Column(Modifier.align(if (page) Alignment.TopStart else Alignment.CenterStart).padding(NuvioTheme.spacing.xl), Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
             PreviewText(stringResource(R.string.apps_title), MaterialTheme.typography.titleLarge)
             repeat(if (page) 2 else 1) { line ->
                 PreviewRow(Modifier.pointsTo(change, "home", "menu", "names", "size", "orientation"), gap = NuvioTheme.spacing.lg) {
-                    repeat(8) { i ->
+                    apps.drop(line * APPS_SHOWN).take(APPS_SHOWN).forEachIndexed { i, app ->
                         AppTile(
-                            i + line * 3, if (page) menu else home, if (page) AppNameMode.ALWAYS else names, lit = i == 0 && line == 0,
-                            width = if (page) 104 else size.widthDp, upright = !page && !orientation.landscape
+                            app, load, if (page) menu else home, if (page) AppNameMode.ALWAYS else names, lit = i == 0 && line == 0,
+                            width = (if (page) 104 else size.widthDp).dp * (if (page || orientation.landscape) 1.5f else 1f), upright = !page && !orientation.landscape
                         )
                     }
                 }
@@ -299,31 +302,23 @@ internal fun AppsPreview(modifier: Modifier) {
     }
 }
 
+/** One of the person's own [app]s, with its name under it where the style shows one. */
 @Composable
-private fun AppTile(i: Int, shape: AppTileShape, names: AppNameMode, lit: Boolean, width: Int, upright: Boolean) {
-    val name = stringResource(APP_NAMES[i % APP_NAMES.size])
-    val outline = when (shape) {
-        AppTileShape.CIRCLE, AppTileShape.PILL -> CircleShape
-        AppTileShape.SQUARE -> RectangleShape
-        else -> RoundedCornerShape(NuvioTheme.radii.lg)
-    }
-    val (wide, tall) = when (shape) {
-        AppTileShape.BANNER -> if (upright) width.dp to (width * 1.5f).dp else (width * 1.6f).dp to (width * 0.9f).dp
-        AppTileShape.PILL -> 150.dp to 52.dp
-        else -> (width * 0.8f).dp to (width * 0.8f).dp
-    }
-    val inside = shape == AppTileShape.BANNER || shape == AppTileShape.PILL
+private fun AppTile(app: InstalledApp, load: suspend (InstalledApp, AppTileShape, AppTileLook) -> Bitmap?, shape: AppTileShape, names: AppNameMode, lit: Boolean, width: Dp, upright: Boolean) =
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-        Box(Modifier.size(wide, tall).nuvioTileLook(lit, outline, APP_COLORS[i % APP_COLORS.size].focusBackground), Alignment.Center) { // theme-check: ok: a drawing
-            if (inside) PreviewText(name, MaterialTheme.typography.titleSmall, Modifier.padding(horizontal = NuvioTheme.spacing.sm))
-            else Icon(Icons.Filled.PlayArrow, null, Modifier.size(tall * 0.5f), tint = NuvioTheme.colors.TextPrimary)
+        val height = when {
+            shape == AppTileShape.PILL -> width / 2.6f
+            shape == AppTileShape.BANNER && upright -> width * 1.5f
+            else -> width * (9f / 16f)
         }
-        if (!inside) PreviewText(name, MaterialTheme.typography.labelLarge, Modifier.alpha(if (names == AppNameMode.ALWAYS || names == AppNameMode.FOCUSED && lit) 1f else 0f))
+        AppTilePicture(app, shape, load, height, bannerWidth = width, lit = lit)
+        if (shape.usesIcon && shape != AppTileShape.PILL && names != AppNameMode.OFF) PreviewText(
+            app.label, MaterialTheme.typography.labelLarge,
+            Modifier.widthIn(max = width).alpha(if (names == AppNameMode.ALWAYS || lit) 1f else 0f)
+        )
     }
-}
 
-private val APP_NAMES = listOf(R.string.home_rows_type_live, R.string.music_nav_label, R.string.button_mapper_page_nutube, R.string.nav_library, R.string.genre_news)
-private val APP_COLORS = listOf(ThemeColors.Ocean, ThemeColors.Rose, ThemeColors.Crimson, ThemeColors.Emerald, ThemeColors.Amber)
 private const val QUICK_CLOSER = 1.7f
 private const val BAR_REST_MS = 1_200L
 private const val BAR_SCROLL_MS = 900
+private const val APPS_SHOWN = 6

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">Hitam AMOLED</string>
-    <string name="look_fine_tune">Sesuaikan detail</string>
+    <string name="look_piece_by_piece">Sesuaikan bagian demi bagian</string>
     <string name="look_one_theme">Gunakan Satu Tema di Semua Tempat</string>
     <string name="look_same_as_theme">Sama dengan Tema Utama</string>
     <string name="look_posters">Poster &amp; Kartu</string>

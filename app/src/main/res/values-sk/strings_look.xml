@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="look_black_background">AMOLED čierna</string>
-    <string name="look_fine_tune">Doladiť</string>
+    <string name="look_piece_by_piece">Prispôsobiť časť po časti</string>
     <string name="look_one_theme">Použiť všade jeden motív</string>
     <string name="look_same_as_theme">Rovnaké ako hlavný motív</string>
     <string name="look_posters">Plagáty a karty</string>
