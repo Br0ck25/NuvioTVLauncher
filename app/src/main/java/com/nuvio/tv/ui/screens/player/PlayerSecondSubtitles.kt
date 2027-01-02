@@ -20,6 +20,7 @@ import com.nuvio.tv.data.local.SecondSubtitleStyle
 import com.nuvio.tv.data.local.SubtitleStyleSettings
 import com.nuvio.tv.data.local.setSecondSubtitleStyle
 import com.nuvio.tv.domain.model.Subtitle
+import com.nuvio.tv.ui.theme.tvTextScale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -243,6 +244,7 @@ internal fun PlayerRuntimeController.showSecondSubtitle(
 internal fun PlayerRuntimeController.relayoutSecondSubtitle() {
     if (Looper.myLooper() != Looper.getMainLooper()) return
     val view = secondSubtitleViewRef?.get() ?: return
+    appliedSecondStyle?.let { view.setFixedTextSize(TypedValue.COMPLEX_UNIT_PX, view.subtitleSizePx(it)) } // The TV's resolution may have changed
     placeSecondLine(view)
 }
 
@@ -260,17 +262,8 @@ private fun PlayerRuntimeController.placeSecondLine(view: SubtitleView) {
     val mainStyle = _uiState.value.effectiveSubtitleStyle
     val mainFraction = (main.getTag(R.id.subtitle_view_bottom_fraction_tag) as? Float)
         ?: (0.06f + (mainStyle.verticalOffset / 250f)).coerceIn(0f, 0.4f)
-    val metrics = view.resources.displayMetrics
-    val mainSizePx = TypedValue.applyDimension(
-        TypedValue.COMPLEX_UNIT_SP,
-        EXO_SUBTITLE_BASE_SP_CONST * mainStyle.size / 100f,
-        metrics
-    )
-    val secondSizePx = TypedValue.applyDimension(
-        TypedValue.COMPLEX_UNIT_SP,
-        EXO_SUBTITLE_BASE_SP_CONST * style.size / 100f,
-        metrics
-    )
+    val mainSizePx = view.subtitleSizePx(mainStyle)
+    val secondSizePx = view.subtitleSizePx(style)
     // A main line that ends first leaves this one where it is: it doesn't drop halfway through being read.
     currentMainSubtitleTexts().takeIf { it.isNotEmpty() }?.let { secondShownMainTexts = it }
     // Measured only when the main line's text, size or the width changes, not on every tick.
@@ -297,7 +290,8 @@ private fun PlayerRuntimeController.placeSecondLine(view: SubtitleView) {
     )
 }
 
-private const val EXO_SUBTITLE_BASE_SP_CONST = SUBTITLE_BASE_TEXT_SP
+private fun SubtitleView.subtitleSizePx(style: SubtitleStyleSettings): Float =
+    TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, SUBTITLE_BASE_TEXT_SP * style.size / 100f, resources.displayMetrics) * tvTextScale()
 
 /** Where the second line's bottom sits, as a share of the view's height: just above the main line. */
 internal fun secondLineBottomFraction(
@@ -332,10 +326,7 @@ private fun mainBlockHeightPx(
 }
 
 private fun SubtitleView.applySecondLineStyle(style: SubtitleStyleSettings) {
-    setFixedTextSize(
-        TypedValue.COMPLEX_UNIT_SP,
-        EXO_SUBTITLE_BASE_SP_CONST * (style.size / 100f)
-    )
+    setFixedTextSize(TypedValue.COMPLEX_UNIT_PX, subtitleSizePx(style))
     setApplyEmbeddedFontSizes(false)
     val edgeType = if (style.outlineEnabled) {
         CaptionStyleCompat.EDGE_TYPE_OUTLINE

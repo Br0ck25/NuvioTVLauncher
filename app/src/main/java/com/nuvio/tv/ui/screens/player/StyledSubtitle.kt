@@ -2,6 +2,8 @@ package com.nuvio.tv.ui.screens.player
 
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.util.TypedValue
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -46,6 +48,14 @@ internal const val SUBTITLE_BASE_TEXT_SP = 24f
 private const val STYLED_SUBTITLE_PADDING_X = 10f
 private const val STYLED_SUBTITLE_PADDING_Y = 5f
 private const val LINE_HEIGHT_SAMPLE_TEXT_SIZE = 100f
+
+/** The player's subtitle size in pixels, in scale with the page when the TV's resolution changes. */
+@Composable
+internal fun subtitleTextSizePx(sizePercent: Int): Float {
+    val metrics = LocalContext.current.resources.displayMetrics
+    val px = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, SUBTITLE_BASE_TEXT_SP * (sizePercent / 100f), metrics)
+    return if (rememberIsPhoneDevice()) px else px * (LocalDensity.current.density / metrics.density)
+}
 
 internal val SubtitleStyleSettings.usesStyledRenderer: Boolean
     get() = fontId != SubtitleFonts.DEFAULT ||

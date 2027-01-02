@@ -74,7 +74,6 @@ import com.nuvio.tv.ui.components.StartupDestination
 import com.nuvio.tv.ui.components.shouldShowStartupSplash
 import com.nuvio.tv.ui.components.startupDestinationForRoute
 import com.nuvio.tv.core.runtime.PluginRuntimeHooks
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.core.content.res.use
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -693,13 +692,7 @@ open class MainActivity : ComponentActivity() {
                 } else {
                     defaultBringIntoViewSpec
                 }
-                val systemDensity = LocalDensity.current
-                val clampedFontScaleDensity = remember(systemDensity) {
-                    Density(
-                        density = systemDensity.density,
-                        fontScale = systemDensity.fontScale.coerceAtMost(MAX_SUPPORTED_FONT_SCALE)
-                    )
-                }
+                val tvWindow = com.nuvio.tv.ui.theme.rememberTvWindowMetrics()
                 val highlighterEnabled = BuildConfig.IS_DEBUG_BUILD && mainUiPrefs.composeHighlighterEnabled
                 com.nuvio.tv.ui.util.RecompositionHighlighterFlag.enabled = highlighterEnabled
                 val profileBgSelection = resolveProfileBackgroundSelection(
@@ -775,7 +768,8 @@ open class MainActivity : ComponentActivity() {
                 }.collectAsState(initial = com.nuvio.tv.core.tracking.LibraryMembershipLookup { _, _ -> false })
                 CompositionLocalProvider(
                     com.nuvio.tv.ui.components.LocalLibraryMembershipLookup provides libraryMembershipLookup,
-                    LocalDensity provides clampedFontScaleDensity,
+                    LocalDensity provides tvWindow.density,
+                    androidx.compose.ui.platform.LocalConfiguration provides tvWindow.configuration,
                     LocalBringIntoViewSpec provides bringIntoViewSpec,
                     LocalFastHorizontalNavigationEnabled provides mainUiPrefs.fastHorizontalNavigationEnabled,
                     LocalRecompositionHighlighterEnabled provides highlighterEnabled,

@@ -26,6 +26,15 @@ class PartyStreamTest {
     )
 
     @Test
+    fun guestsGetTheStreamAudioDelay() {
+        val payload = PartyApi.json.encodeToString(PartyStream.serializer(), stream.copy(audioDelayMs = -1_250, audioDelayLanguage = "it"))
+        val hints = PartyApi.json.decodeFromString(PartyStream.serializer(), payload).toStream().behaviorHints
+        assertEquals(-1_250, hints?.audioDelayMs)
+        assertEquals("it", hints?.audioDelayLanguage)
+        assertEquals(null, stream.toStream().behaviorHints?.audioDelayMs)
+    }
+
+    @Test
     fun remoteLinksCanBeShared() {
         assertTrue(isShareableStreamUrl("https://cdn.example.com/movie.mkv"))
         assertTrue(isShareableStreamUrl("http://192.168.1.20:8096/video"))

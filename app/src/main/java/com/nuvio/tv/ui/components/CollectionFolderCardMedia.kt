@@ -1,28 +1,32 @@
 package com.nuvio.tv.ui.components
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import com.nuvio.tv.core.image.collectionCover
 import com.nuvio.tv.domain.model.CollectionFolder
 
-fun collectionFolderCardImageUrl(
-    folder: CollectionFolder,
-    isFocused: Boolean
-): String? {
-    // GIF URL is only used as an animated overlay on focus (when focusGifEnabled is true).
-    // When focusGifEnabled is off, fall back to cover image only — don't use the GIF
-    // as a static poster since it would still animate via Coil's GIF decoder.
-    return firstNonBlank(folder.coverImageUrl)
-}
+fun collectionFolderCardImageUrl(folder: CollectionFolder): String? =
+    folder.coverImageUrl?.trim()?.takeIf { it.isNotEmpty() }
 
 @Composable
 internal fun rememberCollectionFolderCover(url: String?): ImageRequest? {
@@ -32,8 +36,29 @@ internal fun rememberCollectionFolderCover(url: String?): ImageRequest? {
     }
 }
 
-private fun firstNonBlank(vararg candidates: String?): String? {
-    return candidates.firstOrNull { !it.isNullOrBlank() }?.trim()
+/** A folder card's [cover], with the folder's moving picture in its place while [focusGifModel] is set; the cover fades out once that has loaded. */
+@Composable
+internal inline fun CollectionFolderMedia(focusGifModel: Any?, cover: @Composable (Modifier) -> Unit) {
+    val coverModifier = if (focusGifModel == null) {
+        Modifier
+    } else key(focusGifModel) {
+        var loaded by remember { mutableStateOf(false) }
+        val coverAlpha by animateFloatAsState(if (loaded) 0f else 1f, tween(durationMillis = 200), label = "coverFadeOut")
+        AsyncImage(
+            model = focusGifModel,
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.FillBounds,
+            onSuccess = { loaded = true },
+            onError = { loaded = false }
+        )
+        Modifier
+            .drawWithContent { if (coverAlpha > 0f) drawContent() }
+            .graphicsLayer { alpha = coverAlpha }
+            .background(com.nuvio.tv.ui.theme.NuvioTheme.colors.BackgroundCard)
+    }
+    // The cover stays, unseen: its picture and its name for a screen reader.
+    cover(coverModifier)
 }
 
 /**
@@ -41,7 +66,7 @@ private fun firstNonBlank(vararg candidates: String?): String? {
  * into the theme's card colour, so it follows the theme like every other card.
  */
 @Composable
-fun TextFolderCardFace(title: String, tint: Long, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier, locked: Boolean = false) {
+fun TextFolderCardFace(title: String, tint: Long, modifier: Modifier = Modifier, locked: Boolean = false) {
     val color = androidx.compose.ui.graphics.Color(tint)
     androidx.compose.foundation.layout.BoxWithConstraints(
         modifier = modifier
@@ -55,7 +80,7 @@ fun TextFolderCardFace(title: String, tint: Long, modifier: androidx.compose.ui.
         if (locked) androidx.tv.material3.Icon(
             androidx.compose.material.icons.Icons.Default.Lock, contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_gx_a11y_locked),
             tint = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary,
-            modifier = androidx.compose.ui.Modifier.padding(bottom = 4.dp).size((size * 0.9f).dp)
+            modifier = Modifier.padding(bottom = 4.dp).size((size * 0.9f).dp)
         )
         androidx.tv.material3.Text(
             text = title,
@@ -66,7 +91,7 @@ fun TextFolderCardFace(title: String, tint: Long, modifier: androidx.compose.ui.
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             maxLines = 2,
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-            modifier = androidx.compose.ui.Modifier.padding(horizontal = 12.dp)
+            modifier = Modifier.padding(horizontal = 12.dp)
         )
         }
     }

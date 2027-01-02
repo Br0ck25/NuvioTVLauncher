@@ -157,6 +157,8 @@ internal fun PlayerRuntimeController.currentPartyStream(): PartyStream? {
         videoSize = currentVideoSize,
         bingeGroup = currentStreamBingeGroup,
         clearKeys = currentClearKeys,
+        audioDelayMs = audioDelayParts.streamMs.takeIf { it != 0 },
+        audioDelayLanguage = audioDelayParts.streamLanguage,
     )
 }
 

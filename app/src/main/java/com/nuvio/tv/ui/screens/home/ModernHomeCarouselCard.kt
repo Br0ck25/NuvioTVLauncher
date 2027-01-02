@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.components.CollectionFolderMedia
 import com.nuvio.tv.ui.components.nuvioTileRing
 import androidx.compose.animation.core.VectorConverter
 import com.nuvio.tv.mobile.mobileHold
@@ -10,8 +11,6 @@ import androidx.compose.ui.draw.drawBehind
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.border
@@ -38,7 +37,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.focus.FocusRequester
@@ -454,76 +452,57 @@ internal fun ModernCarouselCard(
                 }
             }
 
-            if (isPlaceholderItem) {
-                val effectivePlaceholderShimmerOffsetState =
-                    placeholderShimmerOffsetState ?: rememberPlaceholderShimmerOffsetState(
-                        label = "placeholderShimmer"
-                    )
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .placeholderCardShimmer(effectivePlaceholderShimmerOffsetState)
-                )
-            } else if (hasImage) {
-                AsyncImage(
-                    model = imageModel,
-                    contentDescription = item.title,
-                    modifier = mediaLayerModifier,
-                    placeholder = backgroundPainter,
-                    error = backgroundPainter,
-                    fallback = backgroundPainter,
-                    contentScale = imageContentScale,
-                    onSuccess = loadedCover?.let { cover ->
-                        { success: AsyncImagePainter.State.Success -> cover.value = success.result.image }
-                    },
-                    onError = {
-                        if (!item.metaPreview?.landscapePoster.isNullOrBlank() || !item.metaPreview?.rawPosterUrl.isNullOrBlank()) {
-                            customPosterLoadFailed = true
-                        }
-                    }
-                )
-            } else if (payload?.textCardTint != null) {
-                com.nuvio.tv.ui.components.TextFolderCardFace(title = item.title, tint = payload.textCardTint, locked = payload.textCardLocked)
-            } else if (payload?.textCardTint != null) {
-                com.nuvio.tv.ui.components.TextFolderCardFace(title = item.title, tint = payload.textCardTint, locked = payload.textCardLocked)
-            } else if (isCollectionFolder && !payload?.coverEmoji.isNullOrBlank()) {
-                Box(
-                    modifier = mediaLayerModifier.clearAndSetSemantics { contentDescription = item.title },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = payload!!.coverEmoji!!,
-                        fontSize = 48.sp
-                    )
-                }
-            } else {
-                MonochromePosterPlaceholder(modifier = mediaLayerModifier, contentDescription = item.title)
+            val gifModel = if (focusGifUrl.isNullOrBlank()) null else remember(context, focusGifUrl, requestWidthPx, requestHeightPx) {
+                ImageRequest.Builder(context)
+                    .data(focusGifUrl)
+                    .memoryCacheKey("${focusGifUrl}_${requestWidthPx}x${requestHeightPx}")
+                    .size(width = requestWidthPx, height = requestHeightPx)
+                    .build()
             }
-
-            // GIF overlay: renders on top of image or emoji, visible only once loaded
-            if (!focusGifUrl.isNullOrBlank()) {
-                val gifModel = remember(context, focusGifUrl, requestWidthPx, requestHeightPx) {
-                    ImageRequest.Builder(context)
-                        .data(focusGifUrl)
-                        .memoryCacheKey("${focusGifUrl}_${requestWidthPx}x${requestHeightPx}")
-                        .size(width = requestWidthPx, height = requestHeightPx)
-                        .build()
+            CollectionFolderMedia(gifModel) { coverModifier ->
+                if (isPlaceholderItem) {
+                    val effectivePlaceholderShimmerOffsetState =
+                        placeholderShimmerOffsetState ?: rememberPlaceholderShimmerOffsetState(
+                            label = "placeholderShimmer"
+                        )
+                    Box(
+                        modifier = coverModifier
+                            .fillMaxSize()
+                            .placeholderCardShimmer(effectivePlaceholderShimmerOffsetState)
+                    )
+                } else if (hasImage) {
+                    AsyncImage(
+                        model = imageModel,
+                        contentDescription = item.title,
+                        modifier = coverModifier.then(mediaLayerModifier),
+                        placeholder = backgroundPainter,
+                        error = backgroundPainter,
+                        fallback = backgroundPainter,
+                        contentScale = imageContentScale,
+                        onSuccess = loadedCover?.let { cover ->
+                            { success: AsyncImagePainter.State.Success -> cover.value = success.result.image }
+                        },
+                        onError = {
+                            if (!item.metaPreview?.landscapePoster.isNullOrBlank() || !item.metaPreview?.rawPosterUrl.isNullOrBlank()) {
+                                customPosterLoadFailed = true
+                            }
+                        }
+                    )
+                } else if (payload?.textCardTint != null) {
+                    com.nuvio.tv.ui.components.TextFolderCardFace(title = item.title, tint = payload.textCardTint, locked = payload.textCardLocked, modifier = coverModifier)
+                } else if (isCollectionFolder && !payload?.coverEmoji.isNullOrBlank()) {
+                    Box(
+                        modifier = coverModifier.then(mediaLayerModifier).clearAndSetSemantics { contentDescription = item.title },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = payload!!.coverEmoji!!,
+                            fontSize = 48.sp
+                        )
+                    }
+                } else {
+                    MonochromePosterPlaceholder(modifier = coverModifier.then(mediaLayerModifier), contentDescription = item.title)
                 }
-                var gifLoaded by remember(focusGifUrl) { mutableStateOf(false) }
-                val gifAlpha by animateFloatAsState(
-                    targetValue = if (gifLoaded) 1f else 0f,
-                    animationSpec = tween(durationMillis = 200),
-                    label = "gifFadeIn"
-                )
-                AsyncImage(
-                    model = gifModel,
-                    contentDescription = null,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .graphicsLayer { alpha = gifAlpha },
-                    contentScale = imageContentScale,
-                    onSuccess = { gifLoaded = true }
-                )
             }
 
             if (shouldPlayTrailerInCard) {

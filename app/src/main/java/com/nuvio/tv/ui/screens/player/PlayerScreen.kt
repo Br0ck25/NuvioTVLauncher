@@ -1181,6 +1181,7 @@ fun PlayerScreen(
 
             Box(modifier = playerSurfaceModifier) {
                 val renderedSubtitleStyle = uiState.effectiveSubtitleStyle
+                val subtitleTextSizePx = subtitleTextSizePx(renderedSubtitleStyle.size)
                 val subtitleTrackKey = remember(
                     uiState.selectedSubtitleTrackIndex,
                     uiState.selectedAddonSubtitle
@@ -1216,7 +1217,8 @@ fun PlayerScreen(
                         isBuffering = uiState.isBuffering,
                         aspectMode = uiState.aspectMode,
                         videoZoom = uiState.videoZoom,
-                        subtitleStyle = uiState.effectiveSubtitleStyle,
+                        subtitleStyle = renderedSubtitleStyle,
+                        subtitleTextSizePx = subtitleTextSizePx,
                         assSubtitleStyle = uiState.effectiveAssSubtitleStyle,
                         subtitleLiftPx = subtitleLiftPx,
                         subtitleTrackKey = subtitleTrackKey,
@@ -1238,7 +1240,8 @@ fun PlayerScreen(
                             libassRenderMode = uiState.libassRenderMode,
                             libassOverlayHidden = postPlayRecommendationState.isVisible,
                             letterboxMaskEnabled = !(transparentLetterbox && playerSurfaceIsFullscreen),
-                            subtitleStyle = uiState.effectiveSubtitleStyle,
+                            subtitleStyle = renderedSubtitleStyle,
+                            subtitleTextSizePx = subtitleTextSizePx,
                             assSubtitleStyle = uiState.effectiveAssSubtitleStyle,
                             subtitleLiftPx = subtitleLiftPx,
                             onBindSubtitleView = viewModel::bindExoSubtitleView,
@@ -1249,13 +1252,10 @@ fun PlayerScreen(
                 }
 
                 if (!postPlayRecommendationState.isVisible) {
-                    val fallbackSubtitleTextSizePx = with(LocalDensity.current) {
-                        (SUBTITLE_BASE_TEXT_SP * renderedSubtitleStyle.size / 100f).sp.toPx()
-                    }
                     StyledSubtitleOverlayHost(
                         viewModel = viewModel,
                         style = renderedSubtitleStyle,
-                        textSizePx = subtitleTextMetrics?.textSizePx ?: fallbackSubtitleTextSizePx,
+                        textSizePx = subtitleTextSizePx,
                         liftPx = subtitleLiftPx,
                         modifier = Modifier.fillMaxSize()
                     )
