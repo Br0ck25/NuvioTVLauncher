@@ -1065,7 +1065,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                 preferSoftwareAudioOnly = isBluetoothAudioOutput,
                 mapDv7ToHevc = mapDv7ToHevcEnabled,
                 isInBackgroundProvider = { isInBackground },
-                onPlaybackSpeedAwareAudioSinkCreated = { playbackSpeedAwareAudioSink = it },
+                onPlaybackSpeedAwareAudioSinkCreated = ::useAudioSink,
                 onFfmpegAudioRendererChanged = { renderer ->
                     ffmpegAudioRenderer = renderer
                     renderer?.applyDownmixSettings(

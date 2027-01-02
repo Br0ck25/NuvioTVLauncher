@@ -79,6 +79,13 @@ internal class PlaybackSpeedAwareAudioSink(
 
     fun isBluetoothForcePcm(): Boolean = bluetoothForcePcm
 
+    /** What the output was last given; null before the first sound. */
+    val activeInputFormat: Format? get() = currentInputFormat
+
+    /** Called on the player's own thread when [activeInputFormat] may have changed. */
+    @Volatile
+    var onConfigured: (() -> Unit)? = null
+
     override fun setListener(listener: AudioSink.Listener) {
         this.listener = listener
         super.setListener(listener)
@@ -88,6 +95,7 @@ internal class PlaybackSpeedAwareAudioSink(
         currentInputFormat = inputFormat
         markPcmFallbackIfNeeded(inputFormat, playbackSpeed)
         super.configure(inputFormat, specifiedBufferSize, outputChannels)
+        onConfigured?.invoke()
     }
 
     override fun setPlaybackParameters(playbackParameters: PlaybackParameters) {

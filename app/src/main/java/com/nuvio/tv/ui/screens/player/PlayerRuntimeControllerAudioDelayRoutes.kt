@@ -67,13 +67,15 @@ internal suspend fun PlayerRuntimeController.applyStoredAudioDelayForCurrentRout
     val route = AudioOutputRouteDetector.detect(context) ?: return
     currentAudioOutputRoute = route
 
-    val storedDelayMs = audioDelayRouteDataStore.loadDelayMs(route.key) ?: 0
+    val sound = currentAudioDelaySound(route.isBluetooth)
+    val storedDelayMs = savedAudioDelayMs(route.key, sound)
+    _uiState.update { it.copy(audioDelaySound = sound) }
     audioDelayParts = audioDelayParts.withDevice(storedDelayMs)
     applyEffectiveAudioDelay()
     Log.d(
         PlayerRuntimeController.TAG,
         "Applied audio delay ${storedDelayMs}ms (+${audioDelayParts.streamMs}ms from stream, " +
-            "${audioDelayParts.sessionAdjustMs}ms manual on stream) for route=${route.key}"
+            "${audioDelayParts.sessionAdjustMs}ms manual on stream) for route=${route.key} sound=${sound?.key}"
     )
 }
 
@@ -82,8 +84,10 @@ internal fun PlayerRuntimeController.persistAudioDelayForCurrentRoute(delayMs: I
 
     val route = AudioOutputRouteDetector.detect(context) ?: currentAudioOutputRoute ?: return
     currentAudioOutputRoute = route
+    val sound = currentAudioDelaySound(route.isBluetooth)
     scope.launch {
-        audioDelayRouteDataStore.saveDelayMs(route.key, delayMs)
+        if (sound == null) audioDelayRouteDataStore.saveDelayMs(route.key, delayMs)
+        else audioDelayRouteDataStore.saveDelayMs("${route.key}|${sound.key}", delayMs, keepZero = true)
     }
 }
 

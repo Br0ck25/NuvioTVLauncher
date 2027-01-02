@@ -117,6 +117,8 @@ data class PlayerUiState(
     val showChapterTitle: Boolean = true,
     val showChaptersPanel: Boolean = false,
     val audioDelayMs: Int = 0,
+    /** The kind of sound [audioDelayMs] is remembered for on this device; null when it isn't remembered. */
+    val audioDelaySound: AudioDelaySound? = null,
     val audioAmplificationDb: Int = 0,
     val isAudioAmplificationAvailable: Boolean = false,
     val persistAudioAmplification: Boolean = false,

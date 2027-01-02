@@ -81,6 +81,7 @@ internal fun AudioSelectionOverlay(
     tracks: List<TrackInfo>,
     selectedIndex: Int,
     audioDelayMs: Int,
+    audioDelaySound: AudioDelaySound? = null,
     audioAmplificationDb: Int,
     isAmplificationAvailable: Boolean,
     centerMixLevelDb: Int,
@@ -227,6 +228,7 @@ internal fun AudioSelectionOverlay(
                 Column(modifier = Modifier.width(268.dp)) {
                     AudioControlsContent(
                         audioDelayMs = audioDelayMs,
+                        audioDelaySound = audioDelaySound,
                         audioAmplificationDb = audioAmplificationDb,
                         isAmplificationAvailable = isAmplificationAvailable,
                         centerMixLevelDb = centerMixLevelDb,
@@ -398,6 +400,7 @@ private fun AudioTrackCard(
 @Composable
 private fun AudioControlsContent(
     audioDelayMs: Int,
+    audioDelaySound: AudioDelaySound?,
     audioAmplificationDb: Int,
     isAmplificationAvailable: Boolean,
     centerMixLevelDb: Int,
@@ -520,6 +523,7 @@ private fun AudioControlsContent(
         AdjustmentSection(
             title = stringResource(R.string.audio_delay_label),
             valueText = formatAudioDelay(currentDelayMs),
+            valueNote = audioDelaySound?.let { stringResource(it.label) },
             helperText = stringResource(
                 R.string.audio_delay_range,
                 AUDIO_DELAY_MIN_MS / 1000f,
@@ -750,6 +754,8 @@ private fun AdjustmentSection(
     title: String,
     valueText: String,
     helperText: String,
+    /** Under the value: what it is for. */
+    valueNote: String? = null,
     canDecrease: Boolean,
     canIncrease: Boolean,
     minusFocusRequester: FocusRequester,
@@ -780,6 +786,7 @@ private fun AdjustmentSection(
                 color = Color.White
             )
         }
+        valueNote?.let { Text(text = it, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary) }
 
         Row(
             horizontalArrangement = Arrangement.spacedBy(6.dp)

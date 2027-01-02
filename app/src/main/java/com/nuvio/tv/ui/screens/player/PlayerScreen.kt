@@ -2129,7 +2129,7 @@ fun PlayerScreen(
             visible = uiState.showAudioOverlay,
             tracks = uiState.serverAudioTracks.ifEmpty { uiState.audioTracks },
             selectedIndex = uiState.serverAudioTracks.firstOrNull { it.isSelected }?.index ?: uiState.selectedAudioTrackIndex,
-            audioDelayMs = uiState.audioDelayMs,
+            audioDelayMs = uiState.audioDelayMs, audioDelaySound = uiState.audioDelaySound,
             audioAmplificationDb = uiState.audioAmplificationDb,
             isAmplificationAvailable = uiState.isAudioAmplificationAvailable,
             persistAmplification = uiState.persistAudioAmplification,

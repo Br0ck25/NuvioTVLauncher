@@ -313,6 +313,7 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
             val chaptersJustEnabled = !currentState.chaptersEnabled && settings.exoChaptersEnabled
             val wasRememberingAudioDelayPerDevice = rememberAudioDelayPerDeviceEnabled
             rememberAudioDelayPerDeviceEnabled = settings.rememberAudioDelayPerDevice
+            if (!rememberAudioDelayPerDeviceEnabled) _uiState.update { it.copy(audioDelaySound = null) }
             // A ClearKey HLS stream plays on ExoPlayer whatever the setting: see initializePlayer.
             val resolvedInternalPlayerEngine = if (clearKeysNeedExoPlayer) {
                 InternalPlayerEngine.EXOPLAYER

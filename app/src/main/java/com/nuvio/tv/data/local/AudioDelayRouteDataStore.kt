@@ -21,10 +21,11 @@ class AudioDelayRouteDataStore @Inject constructor(
 
     private fun key(routeKey: String) = intPreferencesKey("$DELAY_MS|$routeKey")
 
-    suspend fun saveDelayMs(routeKey: String, delayMs: Int?) {
+    /** [keepZero]: no delay is a choice too, where another saved delay would be used without it. */
+    suspend fun saveDelayMs(routeKey: String, delayMs: Int?, keepZero: Boolean = false) {
         store().edit { prefs ->
             val key = key(routeKey)
-            if (delayMs != null && delayMs != 0) {
+            if (delayMs != null && (delayMs != 0 || keepZero)) {
                 prefs[key] = delayMs
             } else {
                 prefs.remove(key)

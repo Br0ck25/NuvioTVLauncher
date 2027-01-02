@@ -20,6 +20,7 @@ internal const val MPV_TRACK_LIST_PROPERTY = "track-list"
 internal const val MPV_CHAPTER_LIST_PROPERTY = "chapter-list"
 internal const val MPV_SID_PROPERTY = "sid"
 internal const val MPV_SUB_TEXT_PROPERTY = "sub-text"
+internal const val MPV_AUDIO_OUT_FORMAT_PROPERTY = "audio-out-params/format"
 internal val MPV_WATCH_STATS_PLAYBACK_PROPERTIES = setOf("pause", "paused-for-cache", "core-idle")
 private const val MPV_TEXT_OUTLINE_SIZE_PER_WIDTH = 0.5
 private val MPV_STYLED_SUBTITLE_CODECS = setOf(
@@ -1020,6 +1021,10 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
         mpv.setOptionString("save-position-on-quit", "no")
     }
 
+    /** mpv's name for the sound it sends out ([AudioDelaySound.ofMpv]); null while nothing plays. */
+    fun getAudioOutputFormat(): String? =
+        if (!initialized) null else runCatching { mpv.getPropertyString(MPV_AUDIO_OUT_FORMAT_PROPERTY) }.getOrNull()
+
     override fun observeProperties() {
         // Progress is polled by PlayerRuntimeController. Track-list and chapter-list changes are
         // pushed so the poll can skip re-reading unchanged lists.
@@ -1027,6 +1032,7 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
         mpv.observeProperty(MPV_CHAPTER_LIST_PROPERTY, MPV.mpvFormat.MPV_FORMAT_NONE)
         mpv.observeProperty(MPV_SID_PROPERTY, MPV.mpvFormat.MPV_FORMAT_STRING)
         mpv.observeProperty(MPV_SUB_TEXT_PROPERTY, MPV.mpvFormat.MPV_FORMAT_STRING)
+        mpv.observeProperty(MPV_AUDIO_OUT_FORMAT_PROPERTY, MPV.mpvFormat.MPV_FORMAT_STRING)
         MPV_WATCH_STATS_PLAYBACK_PROPERTIES.forEach { property ->
             mpv.observeProperty(property, MPV.mpvFormat.MPV_FORMAT_FLAG)
         }

@@ -119,9 +119,13 @@ internal class MpvEventRelay(
         }
     }
     override fun eventProperty(property: String, value: String) {
-        if (property != MPV_SID_PROPERTY && property != MPV_SUB_TEXT_PROPERTY) return
         if (!active.get() || epoch != controller.mpvEventRelayEpoch) return
-        syncStyledSubtitles()
+        when (property) {
+            MPV_SID_PROPERTY, MPV_SUB_TEXT_PROPERTY -> syncStyledSubtitles()
+            MPV_AUDIO_OUT_FORMAT_PROPERTY -> controller.scope.launch {
+                if (active.get() && epoch == controller.mpvEventRelayEpoch) controller.onAudioOutputSoundChanged()
+            }
+        }
     }
 
     override fun eventProperty(property: String, value: Double) = Unit
