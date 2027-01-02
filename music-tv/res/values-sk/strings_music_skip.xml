@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">Preskočené, nedalo sa prehrať: %1$s</string>
+    <string name="music_skip_stopped">Niekoľko skladieb za sebou sa nedalo prehrať, preto sa hudba zastavila.</string>
+</resources>

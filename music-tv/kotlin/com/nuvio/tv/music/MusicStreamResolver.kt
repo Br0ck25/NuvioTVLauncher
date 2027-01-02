@@ -13,6 +13,7 @@ import androidx.media3.common.MimeTypes
 import com.liskovsoft.mediaserviceinterfaces.data.MediaItemFormatInfo
 import com.liskovsoft.sharedutils.prefs.GlobalPreferences
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData
+import com.nuvio.tv.youtube.NuTubeSabr
 import com.nuvio.tv.youtube.NuTubeStreamRefresh
 import com.nuvio.tv.youtube.PlaybackFormats
 import com.nuvio.tv.youtube.YouTubeAccountScopes
@@ -138,18 +139,23 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
         var attempts = 0
         // The start of a song from a refused client is still better than no song.
         var lastResort: MediaItemFormatInfo? = null
+        // Some songs (made for kids, among others) only YouTube's TV app gets, and that by SABR.
+        var sabr: MediaItemFormatInfo? = null
         while ((!playable(info, videoId) || refused(info)) && attempts++ < MAX_CLIENT_SWITCHES) {
             if (playable(info, videoId)) lastResort = lastResort ?: info
+            sabr = sabr ?: info.takeIf { bySabr(it, videoId) }
             Log.i(TAG, "client ${info.clientInfo?.clientName} gave no playable formats for $videoId; switching")
             runCatching { manager.switchNextClientNow() }
             info = manager.mediaItemService.getFormatInfoObserve(videoId).blockingFirst()
         }
-        if (!playable(info, videoId) && info.hlsManifestUrl.isNullOrBlank()) lastResort?.let { info = it }
+        sabr = sabr ?: info.takeIf { bySabr(it, videoId) }
+        if (!playable(info, videoId) && info.hlsManifestUrl.isNullOrBlank()) (sabr ?: lastResort)?.let { info = it }
         if (info.isUnplayable || answersAnother(info, videoId)) {
             error(friendlyReason(info.playabilityReason))
         }
 
-        val localDashUrl = dashUrl(videoId, info)
+        val localDashUrl = if (info === sabr) NuTubeSabr.publishSound(videoId, info) { YouTubeAccountScopes.engine(context, library.account) }
+            else dashUrl(videoId, info)
         val hlsUrl = if (localDashUrl == null) info.hlsManifestUrl else null
         val url = localDashUrl
             ?: hlsUrl
@@ -285,6 +291,9 @@ class MusicStreamResolverStore internal constructor(private val library: MusicRu
         // them as another client and is then refused (HTTP 403).
         return runCatching { YouTubeMpdServer.publish("$videoId$OWN_LINKS", mpd, info.visitorCookie) }.getOrNull()
     }
+
+    private fun bySabr(info: MediaItemFormatInfo, videoId: String): Boolean =
+        !playable(info, videoId) && !info.isLive && !answersAnother(info, videoId) && !refused(info) && NuTubeSabr.supports(info)
 
     /** YouTube gives some clients another video than the one asked for. */
     private fun answersAnother(info: MediaItemFormatInfo, videoId: String) = !info.videoId.isNullOrBlank() && info.videoId != videoId

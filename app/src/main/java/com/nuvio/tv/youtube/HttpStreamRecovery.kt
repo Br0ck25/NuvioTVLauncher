@@ -46,6 +46,8 @@ internal class HttpStreamRecovery(
         error: Throwable,
         positionMs: Long,
         eligible: Boolean,
+        /** Also before anything has played. */
+        fromStart: Boolean = false,
         refresh: () -> T?,
         current: () -> Boolean,
         resume: (T, Long) -> Unit,
@@ -54,8 +56,8 @@ internal class HttpStreamRecovery(
         val status = error.mediaHttpStatus() ?: return false
         val position = positionMs.coerceAtLeast(0L)
         // HTTP 403/410 can mean stale playback URLs. A new manifest may also fix a stale byte range.
-        // Never retry login errors, throttling, or failures before playback has progressed.
-        val retry = eligible && used < tries && position > 0 && status in setOf(403, 410, 416)
+        // Never retry login errors, throttling, or (unless [fromStart]) failures before playback has progressed.
+        val retry = eligible && used < tries && (position > 0 || fromStart) && status in setOf(403, 410, 416)
         val prefix = "$section: HTTP $status at ${position}ms"
         report(if (retry) "$prefix, refreshing stream" else "$prefix, no automatic refresh")
         if (!retry) return false

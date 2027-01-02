@@ -190,6 +190,14 @@ class MusicNowPlayingWideTest {
         compose.assertNothingCutOff { settle() }
     }
 
+    @Test fun `on a TV, the songs just skipped are named for a moment`() {
+        asTelevision()
+        open(song(3)) { copy(skipped = "Skipped, couldn't be played: $long, Bubble Pop, The Kooky Little Coconut") }
+        screen.picture(compose, "tv skipped")
+        fiveLines()
+        compose.assertNothingCutOff { settle() }
+    }
+
     /** All five lines around the one being sung (the sixth) have room between the tabs and the seek bar. */
     private fun fiveLines() {
         val top = place("Lyrics").bottom

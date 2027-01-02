@@ -50,11 +50,12 @@ class HttpStreamRecoveryTest {
         error: Throwable = errorFor(403),
         position: Long = 61_234L,
         eligible: Boolean = true,
+        fromStart: Boolean = false,
         refresh: () -> String? = { "new" },
         current: () -> Boolean = { true },
         resume: (String, Long) -> Unit = { _, _ -> kotlin.error("Unexpected resume") },
         failed: () -> Unit = { kotlin.error("Unexpected error UI") }
-    ) = attempt(scope, error, position, eligible, refresh, current, resume, failed)
+    ) = attempt(scope, error, position, eligible, fromStart, refresh, current, resume, failed)
 
     @Test fun bothHttpStacksReportTheServerCodeAndAcceptFreshStream() = runBlocking {
         val sources = mapOf(
@@ -112,6 +113,13 @@ class HttpStreamRecoveryTest {
             assertEquals("new", withTimeout(5_000) { result.await() })
         }
         assertFalse(recovery.start(this))
+    }
+
+    @Test fun aSongMayGetNewLinksBeforeItGaveAnySound() = runBlocking {
+        val recovery = HttpStreamRecovery("Music", tries = 3) {}
+        val result = CompletableDeferred<Long>()
+        assertTrue(recovery.start(this, position = 0, fromStart = true, resume = { _, at -> result.complete(at) }))
+        assertEquals(0L, withTimeout(5_000) { result.await() })
     }
 
     @Test fun logsOtherCodesWithoutRetryingOrGuessing() = runBlocking {

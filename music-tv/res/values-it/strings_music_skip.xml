@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">Saltato, riproduzione non riuscita: %1$s</string>
+    <string name="music_skip_stopped">Non è stato possibile riprodurre diversi brani di seguito, quindi la musica si è fermata.</string>
+</resources>

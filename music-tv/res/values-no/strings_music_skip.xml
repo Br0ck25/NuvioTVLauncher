@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">Hoppet over, kunne ikke spilles av: %1$s</string>
+    <string name="music_skip_stopped">Flere sanger på rad kunne ikke spilles av, så musikken stoppet.</string>
+</resources>

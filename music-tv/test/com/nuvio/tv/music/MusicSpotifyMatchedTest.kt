@@ -7,6 +7,7 @@ import com.music.bitchord.data.model.SearchResult
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.music.spotifyweb.SpotifyTrack
 import com.nuvio.tv.youtube.AccountScope
+import com.nuvio.tv.youtube.YouTubeAccountScopes
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockkObject
@@ -27,6 +28,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowLooper
 import java.io.File
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 /** Spotify's songs in the queue and the library: their YouTube Music ones are found one at a time, when they are needed. */
 @RunWith(RobolectricTestRunner::class)
@@ -35,6 +38,7 @@ class MusicSpotifyMatchedTest {
     private val app get() = ApplicationProvider.getApplicationContext<Context>()
     private val searched = java.util.Collections.synchronizedList(ArrayList<String>())
     private var refuses = false
+    private val testOver = CountDownLatch(1)
     private val songs = (1..30).map { SpotifyTrack("t$it", "Song Number $it", "Artist $it").toPendingSong() }
 
     @Before fun openMusic() {
@@ -51,6 +55,9 @@ class MusicSpotifyMatchedTest {
                 else -> Result.success(listOf(SearchResult.Track(Song("yt$number", "Song Number $number", "Artist $number", null))))
             }
         }
+        // A song goes on loading: one that can't be played would be skipped.
+        mockkObject(YouTubeAccountScopes)
+        every { YouTubeAccountScopes.engine(any(), any()) } answers { testOver.await(60, TimeUnit.SECONDS); error("over") }
         val opening = CoroutineScope(Dispatchers.Main).launch { MusicRuntime.attach(1, AccountScope.MUSIC) { it.musicSpotify.app = app } }
         until { opening.isCompleted }
         MusicPlayer.init(app)
@@ -58,6 +65,7 @@ class MusicSpotifyMatchedTest {
     }
 
     @After fun closeMusic() {
+        testOver.countDown()
         MusicRuntime.current?.close(app)
         unmockkAll()
     }

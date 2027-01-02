@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">Pominięto, nie udało się odtworzyć: %1$s</string>
+    <string name="music_skip_stopped">Nie udało się odtworzyć kilku utworów z rzędu, więc muzyka się zatrzymała.</string>
+</resources>

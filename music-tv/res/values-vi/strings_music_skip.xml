@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_skipped">Đã bỏ qua, không phát được: %1$s</string>
+    <string name="music_skip_stopped">Nhiều bài hát liên tiếp không phát được nên nhạc đã dừng.</string>
+</resources>

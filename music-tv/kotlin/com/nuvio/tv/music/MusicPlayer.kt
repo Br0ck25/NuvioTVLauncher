@@ -43,6 +43,7 @@ import com.music.bitchord.data.YtMusicRepository
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
+import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.tv.mediaextras.livePlayback
 import com.nuvio.tv.mobile.MobileMode
 import com.nuvio.tv.livetv.ui.plainError
@@ -53,6 +54,7 @@ import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.ui.screens.player.PlayerPlaybackNetworking
 import com.nuvio.tv.youtube.HttpStreamRecovery
 import com.nuvio.tv.youtube.NuTubeBackground
+import com.nuvio.tv.youtube.NuTubeSabr
 import com.nuvio.tv.youtube.mediaHttpStatus
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -96,6 +98,8 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         val repeatMode: RepeatMode = RepeatMode.OFF,
         val shuffle: Boolean = false,
         val error: String? = null,
+        /** Names the songs just left out, for a few seconds: Now Playing covers the app's own notes. */
+        val skipped: String? = null,
         val videoAvailable: Boolean = false,
         val videoLoading: Boolean = false,
         val videoSong: Song? = null
@@ -139,8 +143,10 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     private var resumePositionMs: Long = 0L
     /** Prepare the next track without starting audio (used while its music video is open). */
     private var startPaused = false
-    /** Spotify songs in a row that YouTube Music doesn't have. */
-    private var notFound = 0
+    /** The songs just left out because they couldn't be played. */
+    private val skips = MusicSkips()
+    /** How often the song on got new links before it gave any sound. */
+    private var startTries = 0
 
     /** Headers for the track currently being resolved, read when each data source is opened. */
     @Volatile
@@ -211,13 +217,13 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         val exoPlayer = ExoPlayer.Builder(app)
             .setTrackSelector(selector)
             .setMediaSourceFactory(
-                DefaultMediaSourceFactory(
+                NuTubeSabr.inFrontOf(DefaultMediaSourceFactory(
                     MusicDownloads.cacheDataSourceFactory(
                         DefaultDataSource.Factory(app) {
                             com.nuvio.tv.youtube.VideoSource(headerAwareFactory.createDataSource(), allowLocalMusic = true)
                         }
                     )
-                ).setLoadErrorHandlingPolicy(com.nuvio.tv.youtube.RefusedLinksPolicy)
+                ).setLoadErrorHandlingPolicy(com.nuvio.tv.youtube.RefusedLinksPolicy), headerAwareFactory)
             )
             .build()
             .apply {
@@ -277,6 +283,11 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             if (_state.value.isPlaying || _state.value.isBuffering) pause()
             return
         }
+        skips.reset()
+        startQueue(songs, startIndex)
+    }
+
+    private fun startQueue(songs: List<Song>, startIndex: Int = 0) {
         if (player == null) appContext?.let { init(it) }
         val playable = songs.filter { it.videoId.isNotBlank() }
         if (playable.isEmpty()) return
@@ -308,6 +319,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     fun playFrom(song: Song, positionMs: Long, start: Boolean = true) {
         if (player == null) appContext?.let { init(it) }
         if (song.videoId.isBlank()) return
+        skips.reset()
         originalQueue = listOf(song)
         _state.update { it.copy(queue = listOf(song), index = 0, error = null) }
         resumeVideoId = song.videoId
@@ -351,6 +363,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     fun toggle() {
         if (player == null) appContext?.let { init(it) }
         val p = player ?: return
+        skips.reset()
         when {
             // Also while a seek is loading, when the button still says Pause.
             p.isPlaying || (p.playWhenReady && _state.value.isPlaying) -> p.pause()
@@ -398,6 +411,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     fun next(auto: Boolean = false) {
         val current = _state.value
         if (current.queue.isEmpty()) return
+        skips.reset()
         if (auto) stayAwake(true)
         if (!auto && NuTubeBackground.owns(current.song) && NuTubeBackground.next()) return
         // A nuTube video carried on as audio ends like the video would: no repeat, no radio after it.
@@ -424,33 +438,76 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             persistQueue()
             return
         }
-        when {
-            current.index < current.queue.lastIndex -> {
-                _state.update { it.copy(index = it.index + 1) }
-                playCurrent()
+        if (!auto) {
+            _state.update { it.copy(index = if (it.index < it.queue.lastIndex) it.index + 1 else 0) }
+            playCurrent()
+        } else if (!goOn()) {
+            player?.pause()
+            _state.update { it.copy(isPlaying = false, positionMs = it.durationMs) }
+            persistQueue()
+        }
+    }
+
+    /**
+     * What follows the song on by itself: the next one, the first again with Repeat All, or its radio with Autoplay. False when
+     * nothing does. [failed]: why the song on couldn't be played, when that is the reason to go on.
+     */
+    private fun goOn(failed: String? = null): Boolean {
+        val current = _state.value
+        val next = if (current.index < current.queue.lastIndex) current.index + 1 else if (current.repeatMode == RepeatMode.ALL) 0 else null
+        if (next != null) {
+            _state.update { it.copy(index = next) }
+            playCurrent()
+            return true
+        }
+        val seed = current.song?.takeIf { MusicSettings.autoplay.value && it.localUri == null && it.videoId.isNotBlank() && !MusicAddonRegistry.isAddonTrack(it.videoId) }
+            ?: return false
+        _state.update { it.copy(isBuffering = true) }
+        startRadio(seed, auto = true, failed)
+        return true
+    }
+
+    /**
+     * The song on can't be played, [message] says why: the next one plays instead, and a note names it ([noteSkipped]). Play
+     * stops when nothing follows, or after too many in a row; [error] then tells whether the songs or the connection are to blame.
+     * A station, a nuTube video and a song that only gets ready ([paused]) stay where they are.
+     */
+    private fun songFailed(error: Throwable, message: String, paused: Boolean, positionMs: Long) {
+        val now = _state.value
+        val song = now.song ?: return
+        var shown = message
+        if (!paused && !RadioStation.isRadio(song) && !NuTubeBackground.owns(song)) {
+            // In a list that starts over, every song has had its turn by then.
+            val limit = if (now.repeatMode == RepeatMode.ALL) minOf(MusicSkips.FAILED_TRIES, now.queue.size) else MusicSkips.FAILED_TRIES
+            if (skips.failed(song, positionMs) < limit) {
+                if (goOn(failed = message)) return
+            } else if (!MusicSkips.isConnection(error)) {
+                if (limit > 1) shown = text(R.string.music_skip_stopped, message)
+            } else skips.first?.let { (first, at) ->
+                // Nothing wrong with the songs: Play goes on from the one that failed first.
+                val index = now.queue.indexOfFirst { it.videoId == first.videoId }.takeIf { it >= 0 } ?: return@let
+                player?.stop()
+                resumeVideoId = first.videoId
+                resumePositionMs = at
+                _state.update { it.copy(song = first, index = index, positionMs = at, durationMs = first.durationMillis(), playbackSource = sourceLabel(first)) }
             }
-            current.repeatMode == RepeatMode.ALL -> {
-                _state.update { it.copy(index = 0) }
-                playCurrent()
-            }
-            auto -> {
-                val seed = current.song
-                if (MusicSettings.autoplay.value && seed != null &&
-                    seed.localUri == null && seed.videoId.isNotBlank() &&
-                    !MusicAddonRegistry.isAddonTrack(seed.videoId)
-                ) {
-                    _state.update { it.copy(isBuffering = true) }
-                    startRadio(seed)
-                } else {
-                    player?.pause()
-                    _state.update { it.copy(isPlaying = false, positionMs = it.durationMs) }
-                    persistQueue()
-                }
-            }
-            else -> {
-                _state.update { it.copy(index = 0) }
-                playCurrent()
-            }
+        }
+        stayAwake(false)
+        // Play tries this song again, not the one before it.
+        player?.let { if (it.playerError == null) it.clearMediaItems() }
+        _state.update { it.copy(isPlaying = false, isBuffering = false, error = shown) }
+        persistQueue()
+    }
+
+    /** Once a song plays: names the ones left out before it. */
+    private fun noteSkipped() {
+        val names = skips.takeNames() ?: return
+        val note = appContext?.withAppLocale()?.getString(R.string.music_skipped, names) ?: return
+        LiveTvNotice.show(note)
+        _state.update { it.copy(skipped = note) }
+        scope.launch {
+            delay(MusicSkips.SKIPPED_SHOWN_MS)
+            _state.update { if (it.skipped == note) it.copy(skipped = null) else it }
         }
     }
 
@@ -465,6 +522,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         val current = _state.value
         if (current.queue.isEmpty()) return
         if (NuTubeBackground.owns(current.song) && NuTubeBackground.previous()) return
+        skips.reset()
         if (current.index > 0) {
             _state.update { it.copy(index = it.index - 1) }
             playCurrent()
@@ -499,6 +557,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             }
             return
         }
+        skips.reset()
         _state.update { it.copy(index = index) }
         resumeVideoId = song.videoId
         resumePositionMs = target
@@ -731,23 +790,25 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         }
     }
 
-    fun startRadio(seed: Song) {
+    fun startRadio(seed: Song) = startRadio(seed, auto = false, failed = null)
+
+    /** [auto]: by itself, after [seed]. [failed]: why [seed] couldn't be played; the radio then goes without it. */
+    private fun startRadio(seed: Song, auto: Boolean, failed: String?) {
         if (seed.videoId.isBlank() || MusicAddonRegistry.isAddonTrack(seed.videoId)) return
         scope.launch {
-            similarTo(seed).fold(
-                onSuccess = { songs ->
-                    if (songs.isEmpty()) {
-                        _state.update { it.copy(error = appContext?.withAppLocale()?.getString(R.string.music_player_no_radio) ?: "No radio tracks were found.") }
-                    } else {
-                        playQueue(songs, 0)
-                    }
-                },
-                onFailure = { error ->
-                    _state.update {
-                        it.copy(error = plainFailure(error, R.string.music_player_radio_failed, "Couldn't start the radio."))
-                    }
-                }
-            )
+            val found = similarTo(seed)
+            // Paused, or something else picked, by then.
+            if (auto && _state.value.let { it.song?.videoId != seed.videoId || !it.isBuffering }) return@launch
+            val songs = found.getOrDefault(emptyList()).filter { failed == null || it.videoId != seed.videoId }
+            if (songs.isNotEmpty()) {
+                if (failed == null) playQueue(songs, 0) else startQueue(songs)
+                return@launch
+            }
+            val error = failed ?: found.exceptionOrNull()?.let { plainFailure(it, R.string.music_player_radio_failed, "Couldn't start the radio.") }
+                ?: text(R.string.music_player_no_radio, "No radio tracks were found.")
+            if (auto) stayAwake(false)
+            if (failed != null) player?.let { if (it.playerError == null) it.clearMediaItems() }
+            _state.update { it.copy(isBuffering = it.isBuffering && !auto, error = error) }
         }
     }
 
@@ -847,6 +908,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     private fun playCurrent() {
         recovery.cancel()
         onlineTrack = null
+        startTries = 0
         recovery = HttpStreamRecovery("Music", tries = REFRESH_TRIES, timeoutMs = 30_000L)
         val picked = _state.value.queue.getOrNull(_state.value.index) ?: return
         val p = player ?: return
@@ -948,13 +1010,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                     prefetchNext()
                 },
                 onFailure = { error ->
-                    _state.update {
-                        it.copy(
-                            isBuffering = false,
-                            isPlaying = false,
-                            error = plainFailure(error, R.string.music_err_track_play, "This track couldn't be played.")
-                        )
-                    }
+                    songFailed(error, plainFailure(error, R.string.music_err_track_play, "This track couldn't be played."), paused, waitingPosition(song))
                 }
             )
         }
@@ -965,16 +1021,18 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
      * null then, and when YouTube Music can't be asked.
      */
     private suspend fun spotifySong(picked: Song, p: ExoPlayer, paused: Boolean): Song? {
-        val error = try {
-            library.musicSpotify.matched(picked)?.let { notFound = 0; return it }
-            R.string.music_err_track_play
+        try {
+            library.musicSpotify.matched(picked)?.let { skips.found(); return it }
         } catch (e: SearchFailed) {
-            if (e.tooMuch) R.string.music_error_limiting else R.string.music_err_track_play
+            // Refused for asking too much: the songs after it would only ask more.
+            if (!e.tooMuch) songFailed(e, text(R.string.music_err_track_play, "This track couldn't be played."), paused, waitingPosition(picked))
+            else stopOn(p, R.string.music_error_limiting)
+            return null
         }
         val current = _state.value
         val rest = current.queue.filterNot { it.videoId == picked.videoId }
         val next = if (current.index < rest.size) current.index else 0
-        if (picked.pendingSpotifyId in library.musicSpotify.missing.value && ++notFound < NOT_FOUND_TRIES &&
+        if (picked.pendingSpotifyId in library.musicSpotify.missing.value && skips.missing(picked) < MusicSkips.NOT_FOUND_TRIES &&
             rest.isNotEmpty() && (next > 0 || current.index == 0 || current.repeatMode == RepeatMode.ALL)
         ) {
             originalQueue = originalQueue.filterNot { it.videoId == picked.videoId }
@@ -983,11 +1041,18 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             playCurrent()
             return null
         }
-        notFound = 0
-        p.clearMediaItems() // Play tries this song again, not the one before it.
-        _state.update { it.copy(isBuffering = false, isPlaying = false, error = text(error, "This track couldn't be played.")) }
+        stopOn(p, R.string.music_err_track_play)
         return null
     }
+
+    private fun stopOn(p: ExoPlayer, @StringRes why: Int) {
+        stayAwake(false)
+        p.clearMediaItems() // Play tries this song again, not the one before it.
+        _state.update { it.copy(isBuffering = false, isPlaying = false, error = text(why, "This track couldn't be played.")) }
+    }
+
+    /** Where [song] was to go on from, not reached yet. */
+    private fun waitingPosition(song: Song): Long = if (resumeVideoId == song.videoId) resumePositionMs else 0L
 
     /**
      * Resolves a YouTube row, optionally preferring a matching addon recording.
@@ -1173,6 +1238,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             _state.update { it.copy(isPlaying = isPlaying) }
             if (isPlaying) {
                 stayAwake(false)
+                noteSkipped()
                 RadioReconnect.playing(_state.value.song)
             }
         }
@@ -1199,9 +1265,13 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             if (song != null && stream != null && p.currentMediaItem?.mediaId == song.videoId &&
                 stream.videoId == song.videoId && (p.playWhenReady || gettingReady)
             ) {
+                // Links looked up while the song before it played can be too old by now: new ones, and only then another client's.
+                val unheard = p.currentPosition <= 0L && startTries < START_TRIES
+                val refused = error.mediaHttpStatus() == 403 && (p.currentPosition > 0L || startTries > 0)
+                if (unheard) startTries++
                 if (recovery.attempt(
-                    scope, error, p.currentPosition, eligible = true,
-                    refresh = { library.musicStreamResolver.refreshPlayback(stream, refused = error.mediaHttpStatus() == 403) },
+                    scope, error, p.currentPosition, eligible = true, fromStart = unheard,
+                    refresh = { library.musicStreamResolver.refreshPlayback(stream, refused) },
                     current = { player === p && onlineTrack === stream && _state.value.song?.videoId == song.videoId },
                     resume = { fresh, position ->
                         currentHeaders = fresh.headers
@@ -1223,13 +1293,8 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         }
 
         private fun showPlaybackError(error: PlaybackException) {
-            _state.update {
-                it.copy(
-                    isPlaying = false,
-                    isBuffering = false,
-                    error = plainFailure(error, R.string.music_err_track_play, "This track couldn't be played.")
-                )
-            }
+            val p = player ?: return
+            songFailed(error, plainFailure(error, R.string.music_err_track_play, "This track couldn't be played."), !p.playWhenReady, p.currentPosition)
         }
     }
 
@@ -1428,5 +1493,5 @@ private const val REFRESH_TRIES = 3
 /** The longest a song may keep a locked phone awake without sounding. */
 private const val LOADING_AWAKE_MS = 60_000L
 
-/** After so many Spotify songs in a row without a YouTube Music one, play stops. */
-private const val NOT_FOUND_TRIES = 5
+/** New links for a song that gave no sound yet. */
+private const val START_TRIES = 2

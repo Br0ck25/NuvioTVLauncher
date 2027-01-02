@@ -88,6 +88,12 @@ class NuTubeSabrTest {
         assertTrue(source(url, added = true) is MergingMediaSource)
     }
 
+    @Test fun `Music's sound plays by it too, apart from nuTube's own stream`() {
+        val url = NuTubeSabr.publishSound("abc", info(formats = arrayOf(video, sound))) { mockk() }
+        assertTrue(source("$url?lookup=1") is SabrMediaSource)
+        assertSame("nuTube's address", captions, source(url.replace("~sound", "")))
+    }
+
     @Test fun `another title is taken by the source that plays, with and without captions`() {
         val url = "http://127.0.0.1:5000/yt/abc.sabr.mpd"
         NuTubeSabr.publish("abc", info(formats = arrayOf(video, sound)), emptySet()) { mockk(relaxed = true) }

@@ -23,6 +23,9 @@ Everything since 1.3.0-beta.4.
 - On devices that can't play the start-up animation the fast way, it now uses your icon color too.
 - The icon pack is now called Nuvio Ultra Icons.
 - Backups now save in Downloads › Nuvio Ultra. Backups you made before still show up under Restore.
+- Music: a song that can't be played is skipped and the next one plays, with a short note naming it. After five in a row Music stops and says so, and without internet it stays on the song you were at.
+- Music: songs that YouTube only sends to its TV app, children's songs among them, can now play instead of ending in "didn't return an audio stream".
+- Music: a song that YouTube refuses right at its start now gets new links before Music gives up on it.
 
 ## 1.3.0-beta.5
 
