@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
@@ -80,9 +81,10 @@ class SideMenuLayoutTest(private val modern: Boolean, private val logo: Boolean,
     @After
     fun hideLogo() = LauncherMenuLogo.setShown(context, false)
 
+    /** With the clock stepped by hand, a change may not be passed on by itself once other tests ran in the same process. */
     private fun settle() {
         compose.mainClock.autoAdvance = false
-        repeat(10) { Thread.sleep(5); compose.mainClock.advanceTimeBy(100); ShadowLooper.idleMainLooper() }
+        repeat(10) { Thread.sleep(5); Snapshot.sendApplyNotifications(); compose.mainClock.advanceTimeBy(100); ShadowLooper.idleMainLooper() }
     }
 
     @Composable
