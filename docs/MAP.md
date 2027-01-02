@@ -2673,7 +2673,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LockScreenButtons.kt`: LockScreenButtons, forSession(), connectLockScreen()
 - `MusicAddSongs.kt`: MusicAddSongs()
 - `MusicArtColors.kt`: MusicArtColors, rememberArtTint()
-- `MusicArtistSongs.kt`: releaseYear(), releasesOf(), latestRelease(), popularShown(), ArtistPopular(), ARTIST_ROW_INSET, ARTIST_COLUMN_GAP, RELEASE_WIDTH, ArtistPageRow
+- `MusicArtistSongs.kt`: releaseYear(), releasesOf(), latestRelease(), popularShown(), ArtistPopular(), ArtistLatestBelow(), ARTIST_ROW_INSET, ARTIST_COLUMN_GAP, RELEASE_WIDTH, ArtistPageRow
 - `MusicBackdrop.kt`: MusicBackdrop
 - `MusicCollectionPage.kt`: MusicPageArt, Show(), MusicPageBackdrop(), MusicCollectionHeader(), MusicCollectionCover(), musicSongRow(), MusicPlayButtons(), MusicShuffleButton(), MusicDownloadAllButton(), PlayingSong, +6
 - `MusicControls.kt`: MusicNuvioSize(), rememberMusicCoverSize(), rememberMusicVideoWidth(), MusicButton(), MusicRoundButton(), MusicBackButton(), NowPlayingChip(), MusicPlayerButton(), MusicSubTab(), musicHighlight(), +10
@@ -2778,6 +2778,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicEmbyTest.kt`: MusicEmbyTest
 - `MusicFixMatchTest.kt`: MusicFixMatchTest, MusicFixMatchGermanTest
 - `MusicGeminiClientTest.kt`: MusicGeminiClientTest
+- `MusicHomeFirstRowTest.kt`: MusicHomeFirstRowTest
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest
 - `MusicIntegrationsOnEveryScreenTest.kt`: MusicIntegrationsOnEveryScreenTest
 - `MusicIntegrationsPhoneTest.kt`: MusicScreenTestApp, MusicIntegrationsPhoneTest
@@ -2793,6 +2794,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicPartySharedTest.kt`: MusicPartySharedTest
 - `MusicPartyTest.kt`: MusicPartyTest
 - `MusicPhoneSetupTest.kt`: MusicPhoneSetupTest
+- `MusicQuickDealTest.kt`: MusicQuickDealTest
 - `MusicRadioHeartTest.kt`: MusicRadioHeartTest
 - `MusicRemoteTest.kt`: MusicRemoteTest
 - `MusicSavedAccountTest.kt`: MusicSavedAccountTest
