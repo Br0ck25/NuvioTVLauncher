@@ -250,6 +250,34 @@ class LiveTvEndedRecoveryTest {
         assertEquals(listOf(SourceRequest(channel.url, channel.headers, live = true)), requests)
     }
 
+    @Test fun `a server that sends nothing is named, tried less and less often, and given up on`() = runTest {
+        val channel = channel("silent", extension = "m3u8")
+        seedLiveStall(channel, alreadyStarted = false)
+        mockkStatic(SystemClock::class) {
+            var now = 16_000L
+            checkStallAt(now)
+            assertNull("one reload without a message", controller.state.value.error)
+            repeat(9) { round ->
+                now += 16_000L
+                checkStallAt(now)
+                assertEquals("The provider isn't sending this channel properly right now", controller.state.value.error)
+                assertEquals(round + 1, controller.state.value.reconnectAttempt)
+                advanceTimeBy(10_001)
+                runCurrent()
+            }
+            assertEquals("no more connections once it gave up", 9, requests.size)
+            assertNotNull(controller.state.value.error)
+        }
+    }
+
+    @Test fun `a server that sends nothing is named with automatic reconnect off too`() {
+        seedLiveStall(channel("silent", extension = "m3u8"), alreadyStarted = false)
+        controller.autoReconnect = false
+        mockkStatic(SystemClock::class) { checkStallAt(16_000L) }
+        assertNotNull(controller.state.value.error)
+        assertTrue(requests.isEmpty())
+    }
+
     @Test fun `turning off automatic reconnect leaves clean EOF stopped`() = runTest {
         seed(channel("disabled"))
         controller.autoReconnect = false

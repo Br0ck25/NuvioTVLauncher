@@ -127,7 +127,9 @@ internal suspend fun LiveTvRepository.refreshBody(
         val file = playlistFile(pl.id)
         val stale = !file.exists() ||
             now - file.lastModified() > settings.playlistRefreshHours.coerceAtLeast(1) * HOUR
-        if (forcePlaylists || stale || pl.id in forceIds) {
+        val moved = savedFromAnotherSource(pl)
+        if (moved) LIVE_REPORT.add("Playlist \"${pl.name}\": its link or login changed since it was downloaded")
+        if (forcePlaylists || stale || moved || pl.id in forceIds) {
             LIVE_REPORT.add("Checking playlist \"${pl.name}\" for updates")
             setStatus(loading = true, message = statusText(R.string.iptv_repository_status_updating_playlist, pl.name))
             val before = if (file.exists()) file.length() to file.lastModified() else null
@@ -145,8 +147,9 @@ internal suspend fun LiveTvRepository.refreshBody(
                     if (!unchanged) markChanged(file)
                     LIVE_REPORT.add(if (unchanged) "Playlist \"${pl.name}\": no changes" else "Playlist \"${pl.name}\": new content")
                     !unchanged
-                } else downloadM3u(pl, file, full = forcePlaylists || pl.id in forceIds)
+                } else downloadM3u(pl, file, full = forcePlaylists || moved || pl.id in forceIds)
             }
+            if (result.isSuccess) noteDownloadSource(pl)
             // M3U links from Xtream providers (get.php with a login): the account's details.
             if (!pl.hasCatalog && !pl.isAddon) refreshM3uAccount(pl)
             val err = result.exceptionOrNull()?.let { e ->

@@ -289,7 +289,7 @@ class LiveTvDriveSync @Inject constructor(
             val before = if (includeDeviceSettings) prefs.exportForBackup() else prefs.exportForSync()
             val playlistsBefore = prefs.currentPlaylists()
             val changed = if (includeDeviceSettings) prefs.importFromBackup(data)
-                else prefs.importFromSync(projectXtreamBackupHosts(data, playlistsBefore))
+                else prefs.importFromSync(withLocalBackupHosts(data, before))
             forgetPlaylistsGoneSince(playlistsBefore)
             val after = if (includeDeviceSettings) prefs.exportForBackup() else prefs.exportForSync()
             com.nuvio.tv.livetv.model.PlaylistServerChanges.lines(playlistsBefore, prefs.currentPlaylists())
@@ -465,7 +465,7 @@ class LiveTvDriveSync @Inject constructor(
                 // Missing here but never removed here (this TV didn't get it yet, or lost it):
                 // kept. Only a removal someone actually made takes a source off the other TVs.
                 l == null -> merged[id] = r
-                b == null -> merged[id] = keepLegacyLineup(r, l)
+                b == null -> merged[id] = keepLegacyLineup(PlaylistLoginMerge.settle(r, null, l, r), l)
                 else -> {
                     val m = JSONObject(r.toString())
                     l.keys().forEach { f ->
@@ -475,7 +475,7 @@ class LiveTvDriveSync @Inject constructor(
                     // they're set (a playlist's switched-off guides: turning the last one back on
                     // leaves nothing saved), so the other TV's old value kept coming back.
                     b.keys().forEach { f -> if (!l.has(f) && f != "lineupM3uUrl") m.remove(f) }
-                    merged[id] = keepLegacyLineup(m, l)
+                    merged[id] = keepLegacyLineup(PlaylistLoginMerge.settle(m, b, l, r), l)
                 }
             }
         }
@@ -629,7 +629,7 @@ class LiveTvDriveSync @Inject constructor(
 
     /**
      * Two source lists combined with nothing synced to compare against: every source in [firstRaw]
-     * (its versions win), then those only in [secondRaw], except ones removed on this TV.
+     * (its versions win, but the newest login does: [PlaylistLoginMerge]), then those only in [secondRaw], except ones removed on this TV.
      */
     private fun unionSources(firstRaw: String, secondRaw: String, removedHere: Set<String>, localRaw: String?): String {
         val first = readSources(firstRaw)
@@ -640,7 +640,7 @@ class LiveTvDriveSync @Inject constructor(
         // wins settings. A source already re-added locally still wins its stale tombstone.
         first.forEach { (id, source) ->
             if (id !in removedHere || id in presentHere) {
-                result.put(second[id]?.let { keepLegacyLineup(source, it) } ?: source)
+                result.put(second[id]?.let { keepLegacyLineup(PlaylistLoginMerge.settle(source, null, it, source), it) } ?: source)
             }
         }
         for ((id, o) in second) {

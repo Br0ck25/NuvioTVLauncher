@@ -672,7 +672,7 @@ class LiveTvPreferences @Inject internal constructor(
         var removed = emptySet<String>()
         store.edit { p ->
             val before = decodePlaylists(p[Keys.playlists])
-            val after = claimNewPlaylists(p, before, transform(before))
+            val after = stampLogins(before, claimNewPlaylists(p, before, transform(before)))
             removed = before.map { it.id }.toSet() - after.map { it.id }.toSet()
             p[Keys.playlists] = encodePlaylists(after)
         }

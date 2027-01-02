@@ -20,7 +20,7 @@ object PlaylistServerChanges {
         }
     }
 
-    private fun linkOf(p: PlaylistSource): String = p.stalkerConfig?.portalUrl ?: if (p.xtreamServer.isNotBlank()) p.xtreamServer + "|" + p.xtreamUsername else p.url
+    private fun linkOf(p: PlaylistSource): String = p.stalkerConfig?.portalUrl ?: if (p.xtreamServer.isNotBlank()) p.xtreamServer + "|" + p.xtreamUsername + "|" + p.xtreamPassword else p.url
 
     private fun serverOf(p: PlaylistSource): String =
         addressOf(p.stalkerConfig?.portalUrl ?: p.xtreamServer.ifBlank { p.url })

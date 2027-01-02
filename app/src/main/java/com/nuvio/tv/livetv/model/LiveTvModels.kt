@@ -128,8 +128,14 @@ data class PlaylistSource(
     /** Ordered alternate addresses for this same Xtream login. */
     val xtreamBackupHosts: List<String> = emptyList(),
     /** Import live channels and listings for Sports Hub, but omit them from normal Live TV. */
-    val sportsOnly: Boolean = false
+    val sportsOnly: Boolean = false,
+    /** When the link or login was last typed in, on any device (0: before this was kept). The newest wins when setups are combined. */
+    val loginChangedMs: Long = 0L
 ) {
+    /** What the saved channel list depends on: another link, login, user agent or format means another list. */
+    val downloadSource: String get() = listOf(url, xtreamServer, xtreamUsername, xtreamPassword, userAgent, streamFormat,
+        stalkerConfig?.toJson()?.toString().orEmpty()).joinToString("\n")
+
     /** The user agent requests for this playlist go out with ("" = the app default). */
     val effectiveUserAgent: String get() = userAgent.ifBlank { fallbackUserAgent }
     val isStalker: Boolean get() = sourceType == "stalker" || stalkerConfig != null

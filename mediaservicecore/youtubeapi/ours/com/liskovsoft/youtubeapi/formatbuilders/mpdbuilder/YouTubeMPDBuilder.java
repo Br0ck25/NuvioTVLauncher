@@ -423,11 +423,20 @@ public class YouTubeMPDBuilder implements MPDBuilder {
         mSubs.add(sub);
     }
 
+    /**
+     * The codecs of a format as the player reads them. YouTube's TV client writes HDR's as "vp9.2", which the player can't read: it then
+     * takes any VP9 decoder to play it, and one without HDR (NVIDIA Shield) fails on it. The level is the lowest: the size is checked apart.
+     */
+    public static String playerCodecs(MediaFormat format) {
+        String codecs = MediaFormatUtils.extractCodecs(format);
+        return "vp9.2".equals(codecs) ? "vp09.02.10.10" : codecs;
+    }
+
     private void writeMediaFormatTag(MediaFormat format) {
         startTag("", "Representation");
 
         attribute("", "id", createRepresentationId(format));
-        attribute("", "codecs", MediaFormatUtils.extractCodecs(format));
+        attribute("", "codecs", playerCodecs(format));
         attribute("", "startWithSAP", "1");
         attribute("", "bandwidth", format.getBitrate());
 

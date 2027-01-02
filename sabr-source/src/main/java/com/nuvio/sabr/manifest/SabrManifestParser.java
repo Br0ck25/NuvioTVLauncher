@@ -11,6 +11,7 @@ import com.liskovsoft.mediaserviceinterfaces.data.MediaFormat;
 import com.liskovsoft.mediaserviceinterfaces.data.MediaItemFormatInfo;
 import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.youtubeapi.formatbuilders.mpdbuilder.MediaFormatComparator;
+import com.liskovsoft.youtubeapi.formatbuilders.mpdbuilder.YouTubeMPDBuilder;
 import com.liskovsoft.youtubeapi.formatbuilders.utils.ITagUtils;
 import com.liskovsoft.youtubeapi.formatbuilders.utils.MediaFormatUtils;
 import com.nuvio.sabr.parser.models.SabrFormatMetadata;
@@ -180,7 +181,7 @@ public final class SabrManifestParser {
     }
 
     private static Format createFormat(int type, MediaFormat mediaFormat) {
-        String codecs = MediaFormatUtils.extractCodecs(mediaFormat);
+        String codecs = YouTubeMPDBuilder.playerCodecs(mediaFormat);
         Format.Builder builder = new Format.Builder()
                 .setId(createId(mediaFormat))
                 .setContainerMimeType(MediaFormatUtils.extractMimeType(mediaFormat))

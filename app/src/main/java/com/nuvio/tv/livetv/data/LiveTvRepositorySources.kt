@@ -219,13 +219,14 @@ suspend fun LiveTvRepository.renamePlaylist(id: String, name: String) {
 /** The same playlist apart from its name and what the app notes about it after each update. */
 internal fun LiveTvRepository.sameSetup(a: PlaylistSource, b: PlaylistSource): Boolean {
     fun PlaylistSource.setup() = copy(name = "", lastUpdatedMs = 0L, lastError = null, channelCount = 0,
-        fallbackUserAgent = "", serverTimezone = "")
+        fallbackUserAgent = "", serverTimezone = "", loginChangedMs = 0L)
     return a.setup() == b.setup()
 }
 suspend fun LiveTvRepository.removePlaylist(id: String) {
     prefs.updatePlaylists { list -> list.filterNot { it.id == id } }
     stalker.invalidate(id)
     File(playlistDir, "$id.m3u").delete()
+    downloadSourceFile(id).delete()
     playlistDir.listFiles()?.filter { it.name.startsWith("$id-lineup-") }?.forEach { it.delete() }
     groupOrderFile(id).delete()
     addonGuideFile(id).delete()
