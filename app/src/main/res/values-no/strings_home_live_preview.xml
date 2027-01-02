@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Stopp direktestrømmen etter denne tiden på startskjermen.</string>
     <string name="home_live_never">Aldri</string>
     <string name="home_live_error">Kanalen er ikke tilgjengelig. Velg kanalen på nytt.</string>
+    <string name="home_live_window">Spill av i et lite vindu</string>
+    <string name="home_live_window_hint">Kanalen fortsetter i et lite vindu på alle sider, der du kan flytte eller lukke det.</string>
 </resources>

@@ -4,6 +4,8 @@ import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
@@ -14,11 +16,14 @@ import androidx.navigation.NavHostController
 import androidx.navigation.NavOptionsBuilder
 import com.nuvio.tv.R
 import com.nuvio.tv.core.media.NowPlaying
+import com.nuvio.tv.livetv.ui.LiveTvPip
+import com.nuvio.tv.livetv.ui.LiveTvPipEntryPoint
 import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.youtube.NuTubeBackground
 import com.nuvio.tv.youtube.YouTubeProgress
 import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.flow.map
 
 /**
  * The navigation the Now playing card and nuTube's background audio need, in one place so the nav host only
@@ -34,11 +39,15 @@ fun LauncherNavEffects(navController: NavHostController) {
     // Which screen is showing (NuTubeBackground checks whether another video took the player's place), and whether
     // Nuvio's own player is up, full screen Live TV included (the Now playing card makes way for it).
     // Told as the page changes, not a frame later: the old page is still what the screen shows.
+    // Live TV kept playing goes on in the small window, when that is asked for.
+    val live = remember { EntryPointAccessors.fromApplication(context.applicationContext, LiveTvPipEntryPoint::class.java) }
+    val keepInWindow by remember { live.liveTvPreferences().settings.map { it.keepLiveOnHome && it.keepLiveInWindow } }.collectAsState(false)
     DisposableEffect(navController) {
         var before: String? = null
         val listener = androidx.navigation.NavController.OnDestinationChangedListener { _, destination, arguments ->
             val nuTube = arguments?.getString("contentId")?.startsWith(YouTubeProgress.ID_PREFIX) == true
             com.nuvio.tv.youtube.NuTubeHandoff.onRoute(context, before, destination.route, nuTube)
+            if (keepInWindow) LiveTvPip.keepOnLeaving(live, before, destination.route)
             before = destination.route
         }
         navController.addOnDestinationChangedListener(listener)

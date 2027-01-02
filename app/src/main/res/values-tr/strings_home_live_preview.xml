@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Ana Sayfa\'da bu süre sonunda canlı yayını durdur.</string>
     <string name="home_live_never">Asla</string>
     <string name="home_live_error">Kanal kullanılamıyor. Tekrar denemek için kanalı yeniden seçin.</string>
+    <string name="home_live_window">Küçük Pencerede Oynat</string>
+    <string name="home_live_window_hint">Kanal her sayfada küçük bir pencerede oynamaya devam eder; taşıyabilir veya kapatabilirsiniz.</string>
 </resources>

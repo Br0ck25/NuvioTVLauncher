@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Dừng luồng trực tiếp sau khoảng thời gian này trên Trang chủ.</string>
     <string name="home_live_never">Không bao giờ</string>
     <string name="home_live_error">Kênh không khả dụng. Hãy chọn lại kênh.</string>
+    <string name="home_live_window">Phát trong cửa sổ nhỏ</string>
+    <string name="home_live_window_hint">Kênh tiếp tục phát trong cửa sổ nhỏ trên mọi trang, nơi bạn có thể di chuyển hoặc đóng nó.</string>
 </resources>

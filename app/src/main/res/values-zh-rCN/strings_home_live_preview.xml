@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">在主页超过此时间后停止直播流。</string>
     <string name="home_live_never">从不</string>
     <string name="home_live_error">频道不可用。请重新选择该频道。</string>
+    <string name="home_live_window">在小窗口中播放</string>
+    <string name="home_live_window_hint">频道会在每个页面的小窗口中继续播放，你可以移动或关闭它。</string>
 </resources>

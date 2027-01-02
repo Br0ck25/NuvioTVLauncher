@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Останавливать трансляцию через это время на главной.</string>
     <string name="home_live_never">Никогда</string>
     <string name="home_live_error">Канал недоступен. Выберите его ещё раз, чтобы повторить.</string>
+    <string name="home_live_window">Показывать в маленьком окне</string>
+    <string name="home_live_window_hint">Канал продолжает идти в маленьком окне на каждой странице, его можно переместить или закрыть.</string>
 </resources>

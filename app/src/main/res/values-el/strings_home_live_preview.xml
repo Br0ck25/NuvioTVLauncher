@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Διακοπή της ζωντανής ροής μετά από αυτό το διάστημα στην Αρχική.</string>
     <string name="home_live_never">Ποτέ</string>
     <string name="home_live_error">Το κανάλι δεν είναι διαθέσιμο. Επιλέξτε το ξανά.</string>
+    <string name="home_live_window">Αναπαραγωγή σε μικρό παράθυρο</string>
+    <string name="home_live_window_hint">Το κανάλι συνεχίζει σε μικρό παράθυρο σε κάθε σελίδα, όπου μπορείτε να το μετακινήσετε ή να το κλείσετε.</string>
 </resources>

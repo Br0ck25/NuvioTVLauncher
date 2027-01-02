@@ -142,6 +142,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_play_last_channel_in_the_preview, R.string.iptv_settings_opening_live_tv_starts_the_channel_you_watched)
         row(R.string.iptv_settings_start_in_full_screen, R.string.iptv_settings_the_first_time_you_open_live_tv_after)
         row(R.string.home_live_keep, R.string.home_live_keep_hint)
+        row(R.string.home_live_window, R.string.home_live_window_hint)
         row(R.string.home_live_rows, R.string.home_live_rows_hint)
         row(R.string.home_live_mute, R.string.home_live_mute_hint)
         row(R.string.home_live_timeout, R.string.home_live_timeout_hint)

@@ -263,6 +263,7 @@ internal fun PlayerRuntimeController.pauseForLifecycle() {
     }
     // Mark we're in background so onPlayerError can defer recovery to onResume.
     isInBackground = true
+    playerSession.setOnScreen(false)
     webhookSession.events.pause()
     pauseWatchStatsPlayback()
 
@@ -360,6 +361,7 @@ internal fun PlayerRuntimeController.takesOverFromLast() {
 
 internal fun PlayerRuntimeController.resumeForLifecycle() {
     isInBackground = false
+    playerSession.setOnScreen(true)
     standbyReleaseJob?.cancel()
     takesOverFromLast()
 

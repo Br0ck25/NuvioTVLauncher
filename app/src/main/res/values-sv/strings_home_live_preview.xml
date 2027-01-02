@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Stoppa liveströmmen efter den här tiden på startskärmen.</string>
     <string name="home_live_never">Aldrig</string>
     <string name="home_live_error">Kanalen är inte tillgänglig. Välj kanalen igen.</string>
+    <string name="home_live_window">Spela i ett litet fönster</string>
+    <string name="home_live_window_hint">Kanalen spelas vidare i ett litet fönster på alla sidor, där du kan flytta eller stänga det.</string>
 </resources>

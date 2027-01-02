@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Po tem času na domačem zaslonu ustavi prenos v živo.</string>
     <string name="home_live_never">Nikoli</string>
     <string name="home_live_error">Kanal ni na voljo. Znova izberite kanal.</string>
+    <string name="home_live_window">Predvajaj v majhnem oknu</string>
+    <string name="home_live_window_hint">Kanal se predvaja naprej v majhnem oknu na vsaki strani, kjer ga lahko premaknete ali zaprete.</string>
 </resources>

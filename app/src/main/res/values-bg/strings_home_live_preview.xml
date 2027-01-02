@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Спиране на потока след това време на началния екран.</string>
     <string name="home_live_never">Никога</string>
     <string name="home_live_error">Каналът не е достъпен. Изберете го отново.</string>
+    <string name="home_live_window">Възпроизвеждане в малък прозорец</string>
+    <string name="home_live_window_hint">Каналът продължава в малък прозорец на всяка страница и можете да го преместите или затворите.</string>
 </resources>

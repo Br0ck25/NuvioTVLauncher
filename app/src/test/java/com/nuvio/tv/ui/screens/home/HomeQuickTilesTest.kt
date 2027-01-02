@@ -7,6 +7,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.media.tv.TvInputInfo
 import android.media.tv.TvInputManager
+import android.provider.Settings
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
@@ -40,6 +41,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowBuild
 
 /** The gear panel's tiles: carried with the D-pad and hidden, as the apps are. */
 @RunWith(RobolectricTestRunner::class)
@@ -143,5 +145,42 @@ class HomeQuickTilesTest {
             assertEquals(picker, audioOutputPickerIntent(context)?.resolveActivity(context.packageManager))
             packages.removeActivity(picker)
         }
+    }
+
+    private fun page(name: String, action: String) {
+        val packages = shadowOf(context.packageManager)
+        val component = ComponentName(name.substringBeforeLast('.'), name)
+        packages.addActivityIfNotPresent(component)
+        packages.addIntentFilterForActivity(component, IntentFilter(action).apply { addCategory(Intent.CATEGORY_DEFAULT) })
+    }
+
+    private fun opened(name: String): Intent {
+        val app = shadowOf(context as android.app.Application)
+        while (app.nextStartedActivity != null) Unit
+        tile(name).performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        return app.nextStartedActivity
+    }
+
+    private fun addTvPages() {
+        page("com.android.tv.settings.DisplayPage", Settings.ACTION_DISPLAY_SETTINGS)
+        page("com.android.systemui.Outputs", "com.android.systemui.TV_MEDIA_OUTPUT_DIALOG")
+        page("com.tcl.settings.Mode", "com.android.tv.action.VIEW_SOUND_SETTINGS")
+    }
+
+    @Test fun `a TCL opens its own display and sound pages`() {
+        ShadowBuild.setManufacturer("TCL")
+        addTvPages()
+        show()
+        opened("Display").let { assertEquals(Settings.ACTION_DISPLAY_SETTINGS, it.action); assertNull(it.`package`) }
+        assertEquals("com.android.tv.action.VIEW_SOUND_SETTINGS", opened("Audio Output").action)
+    }
+
+    @Test fun `other TVs keep their display page and list of outputs`() {
+        ShadowBuild.setManufacturer("NVIDIA")
+        addTvPages()
+        show()
+        assertEquals("com.android.tv.settings", opened("Display").`package`)
+        assertEquals("com.android.systemui.TV_MEDIA_OUTPUT_DIALOG", opened("Audio Output").action)
     }
 }

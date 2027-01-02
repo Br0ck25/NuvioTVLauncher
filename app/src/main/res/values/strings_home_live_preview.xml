@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Stop the live stream after this much time on Home.</string>
     <string name="home_live_never">Never</string>
     <string name="home_live_error">Channel unavailable. Select the channel again to retry.</string>
+    <string name="home_live_window">Play It in a Small Window</string>
+    <string name="home_live_window_hint">The channel plays on in a small window on every page, where you can move it or close it.</string>
 </resources>

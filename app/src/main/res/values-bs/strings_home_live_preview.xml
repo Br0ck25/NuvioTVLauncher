@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Zaustavi prijenos uživo nakon ovog vremena na početnom ekranu.</string>
     <string name="home_live_never">Nikad</string>
     <string name="home_live_error">Kanal nije dostupan. Ponovo odaberi kanal.</string>
+    <string name="home_live_window">Prikaži u malom prozoru</string>
+    <string name="home_live_window_hint">Kanal nastavlja u malom prozoru na svakoj stranici, gdje ga možete pomjeriti ili zatvoriti.</string>
 </resources>

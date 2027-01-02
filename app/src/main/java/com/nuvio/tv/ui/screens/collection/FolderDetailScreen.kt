@@ -305,7 +305,8 @@ private fun FolderDetailContent(
                     onItemLongPress = { item, addonBaseUrl ->
                         viewModel.posterOptions.show(item, addonBaseUrl)
                     },
-                    onPreviewItemFocus = viewModel::onItemFocused
+                    onPreviewItemFocus = viewModel::onItemFocused,
+                    previewLoadingId = viewModel.previewLoadingId.value
                 )
                 FolderViewMode.ROWS -> {
                     FolderHeader(folder = folder)
@@ -413,7 +414,8 @@ internal fun TabbedGridContent(
     isItemWatched: (MetaPreview) -> Boolean = { false },
     onItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
     discoverAction: (@Composable () -> Unit)? = null,
-    onPreviewItemFocus: (MetaPreview) -> Unit = {}
+    onPreviewItemFocus: (MetaPreview) -> Unit = {},
+    previewLoadingId: String? = null
 ) {
     val showItemPreview = uiState.collectionItemPreviewEnabled &&
         uiState.viewMode == FolderViewMode.TABBED_GRID && !com.nuvio.tv.mobile.MobileMode.scaffoldShown
@@ -778,6 +780,7 @@ internal fun TabbedGridContent(
                     val focusedItem = collectionPreviewItem(items, lastFocusedItemKey)
                     CollectionItemPreview(
                         item = focusedItem,
+                        loading = focusedItem != null && focusedItem.id == previewLoadingId,
                         showRating = uiState.homeImdbRatingsVisibility.showRatings,
                         modifier = Modifier.weight(1f).padding(
                             top = NuvioTheme.spacing.lg,

@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">在首頁超過此時間後停止直播串流。</string>
     <string name="home_live_never">永不</string>
     <string name="home_live_error">頻道無法使用。請重新選取該頻道。</string>
+    <string name="home_live_window">在小視窗中播放</string>
+    <string name="home_live_window_hint">頻道會在每個頁面的小視窗中繼續播放，你可以移動或關閉它。</string>
 </resources>

@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Stop de livestream na deze tijd op het startscherm.</string>
     <string name="home_live_never">Nooit</string>
     <string name="home_live_error">Zender niet beschikbaar. Selecteer de zender opnieuw om het nogmaals te proberen.</string>
+    <string name="home_live_window">In een klein venster afspelen</string>
+    <string name="home_live_window_hint">De zender speelt op elke pagina verder in een klein venster, dat je kunt verplaatsen of sluiten.</string>
 </resources>

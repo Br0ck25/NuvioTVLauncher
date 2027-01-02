@@ -2,6 +2,7 @@ package com.nuvio.tv.music
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import com.nuvio.tv.youtube.AccountScope
 import fi.iki.elonen.NanoHTTPD
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -20,7 +21,7 @@ import java.security.MessageDigest
 @Config(sdk = [34], application = android.app.Application::class)
 class LastFmSignInTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
-    private val lastFm = MusicScrobbler
+    private val lastFm = MusicRuntime(1, AccountScope.MUSIC).musicScrobbler
     private val before = lastFm.credentials to lastFm.endpoint
     private val asked = ArrayList<Map<String, String>>()
     private var session = """{"error":14,"message":"This token has not been authorized"}"""

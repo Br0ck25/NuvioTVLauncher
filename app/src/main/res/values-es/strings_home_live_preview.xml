@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Detiene la emisión pasado este tiempo en el inicio.</string>
     <string name="home_live_never">Nunca</string>
     <string name="home_live_error">Canal no disponible. Selecciónalo de nuevo para reintentar.</string>
+    <string name="home_live_window">Verlo en una ventana pequeña</string>
+    <string name="home_live_window_hint">El canal sigue en una ventana pequeña en todas las páginas, donde puedes moverla o cerrarla.</string>
 </resources>

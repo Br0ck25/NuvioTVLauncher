@@ -248,6 +248,7 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         showChannelLogos = p[Keys.showLogos] ?: d.showChannelLogos,
         showPreview = p[Keys.showPreview] ?: d.showPreview,
         keepLiveOnHome = p[Keys.keepLiveOnHome] ?: d.keepLiveOnHome,
+        keepLiveInWindow = p[Keys.keepLiveInWindow] ?: d.keepLiveInWindow,
         previewHomeChannels = p[Keys.previewHomeChannels] ?: d.previewHomeChannels,
         muteHomePreview = p[Keys.muteHomePreview] ?: d.muteHomePreview,
         homePreviewMinutes = p[Keys.homePreviewMinutes] ?: d.homePreviewMinutes,

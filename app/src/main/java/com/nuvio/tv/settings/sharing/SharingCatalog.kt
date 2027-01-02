@@ -121,6 +121,7 @@ internal object SharingCatalog {
         SharingField("live","hidden_groups","Hidden groups",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),false,null,"s",false),
         SharingField("live","hidden_playlists","Hidden playlists",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),false,null,"s",false),
         SharingField("live","hide_stray_entries","Hide stray entries",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"b",false),
+        SharingField("live","keep_live_in_window","Play Live TV in a small window",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"b",false),
         SharingField("live","launcher_card_shape","TV home screen card shape",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"str",false),
         SharingField("live","launcher_rows","TV home screen rows",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"str",false),
         SharingField("live","logo_sources_off","Logo sources turned off",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"str",false),

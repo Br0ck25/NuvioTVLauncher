@@ -124,6 +124,8 @@ class FolderDetailViewModel @Inject constructor(
 
     internal var movieWatchedJob: Job? = null
     internal var enrichFocusJob: Job? = null
+    /** The title whose missing details a Tabs preview is looking up. */
+    internal val previewLoadingId = androidx.compose.runtime.mutableStateOf<String?>(null)
     internal val enrichedItemIds = java.util.Collections.synchronizedSet(mutableSetOf<String>())
     internal val backgroundMetaPrefetchedIds = java.util.Collections.synchronizedSet(mutableSetOf<String>())
     internal val _enrichingItemId = MutableStateFlow<String?>(null)

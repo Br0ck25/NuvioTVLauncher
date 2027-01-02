@@ -171,6 +171,27 @@ class CollectionItemPreviewTest {
         compose.onNodeWithText("8.2").assertDoesNotExist()
     }
 
+    @Test fun foundDetailsOnlyFillWhatIsMissing() {
+        val shown = item(1).copy(logo = "catalog-logo", runtime = null)
+        val found = shown.copy(logo = "tmdb-logo", description = "Found", genres = listOf("Crime"), runtime = "95")
+
+        assertEquals(shown.copy(runtime = "95"), found.keepingShown(shown, translated = false))
+        assertEquals("Found", found.keepingShown(shown, translated = true).description)
+        assertEquals("tmdb-logo", found.keepingShown(shown.copy(logo = ""), translated = false).logo)
+    }
+
+    @Test fun nameWaitsForTheLogoOnlyAMoment() {
+        asTelevision()
+        compose.mainClock.autoAdvance = false
+        compose.setContent { NuvioTheme { CollectionItemPreview(item(3), showRating = false, loading = true) } }
+
+        compose.mainClock.advanceTimeBy(500)
+        compose.onNodeWithText("Title 3").assertDoesNotExist()
+        compose.onNodeWithText("Synopsis 3").assertExists()
+        compose.mainClock.advanceTimeBy(2_000)
+        compose.onNodeWithText("Title 3").assertExists()
+    }
+
     @Test fun previewToggleFitsAndUsesTheExistingSettingsRow() {
         asTelevision()
         val enabled = mutableStateOf(false)

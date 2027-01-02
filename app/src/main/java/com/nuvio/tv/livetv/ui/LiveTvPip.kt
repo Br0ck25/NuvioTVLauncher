@@ -23,6 +23,7 @@ import com.nuvio.tv.livetv.player.LivePlaybackState
 import com.nuvio.tv.livetv.player.LiveTvPlaybackController
 import com.nuvio.tv.livetv.record.RecordingLaunch
 import com.nuvio.tv.livetv.sports.SportsLaunch
+import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
@@ -58,8 +59,28 @@ object LiveTvPip {
         _leaveRequests.tryEmit(Unit)
     }
 
+    /**
+     * The page changes from [from] to [to]: what the guide or Sports was playing goes on in the window (the Play It in a
+     * Small Window setting). Said before the old page lets go of the player, so the channel doesn't reconnect.
+     */
+    internal fun keepOnLeaving(entry: LiveTvPipEntryPoint, from: String?, to: String?) {
+        if (!goesOnInWindow(from, to)) return
+        val playback = entry.liveTvPlayback()
+        val (owner, key) = playback.guidePreview ?: return
+        if (owner == entry.profileManager().activeProfileId.value && playback.state.value.channelKey == key) _active.value = true
+    }
+
     internal fun end() { _active.value = false }
 }
+
+/** Whether a channel left behind on page [from] plays on over page [to]: not over a player, or where channels play anyway. */
+internal fun goesOnInWindow(from: String?, to: String?): Boolean =
+    (from == Screen.LiveTv.route || from == Screen.Sports.route) && to != null && to != from && !to.startsWith("player") &&
+        to !in CHANNEL_PAGES && to != Screen.ProfileSelection.route
+
+private val CHANNEL_PAGES = setOf(
+    Screen.LiveTv.route, Screen.Sports.route, Screen.LiveTvPlayer.route, Screen.LiveTvMultiview.route, Screen.SportsMultiview.route
+)
 
 @EntryPoint
 @InstallIn(SingletonComponent::class)

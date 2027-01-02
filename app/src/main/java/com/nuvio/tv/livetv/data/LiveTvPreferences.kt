@@ -132,6 +132,7 @@ class LiveTvPreferences @Inject internal constructor(
         val showLogos = booleanPreferencesKey("show_channel_logos")
         val showPreview = booleanPreferencesKey("show_preview")
         val keepLiveOnHome = booleanPreferencesKey("keep_live_on_home")
+        val keepLiveInWindow = booleanPreferencesKey("keep_live_in_window")
         val previewHomeChannels = booleanPreferencesKey("preview_home_channels")
         val muteHomePreview = booleanPreferencesKey("mute_home_preview")
         val homePreviewMinutes = intPreferencesKey("home_preview_minutes")

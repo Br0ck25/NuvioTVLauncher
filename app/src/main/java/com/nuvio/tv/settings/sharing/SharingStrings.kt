@@ -206,6 +206,7 @@ internal object SharingStrings {
         "live/hidden_playlists" to R.string.sharing_f_live_hidden_playlists,
         "live/hide_stray_entries" to R.string.sharing_f_live_hide_stray_entries,
         "live/launcher_card_shape" to R.string.sharing_f_live_launcher_card_shape,
+        "live/keep_live_in_window" to R.string.home_live_window,
         "live/launcher_rows" to R.string.sharing_f_live_launcher_rows,
         "live/logo_sources_off" to R.string.sharing_f_live_logo_sources_off,
         "live/mark_playing_channel" to R.string.sharing_f_live_mark_playing_channel,

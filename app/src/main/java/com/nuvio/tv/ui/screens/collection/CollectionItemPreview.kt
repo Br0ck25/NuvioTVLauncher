@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,6 +30,7 @@ import com.nuvio.tv.ui.util.formatHeroRuntime
 import com.nuvio.tv.ui.util.localizedContentType
 import com.nuvio.tv.ui.util.localizedGenreLabel
 import java.util.Locale
+import kotlinx.coroutines.delay
 
 /** Keep the information tied to the current tab and the poster's existing stable focus key. */
 internal fun collectionPreviewItem(items: List<MetaPreview>, focusedKey: String?): MetaPreview? {
@@ -46,15 +48,34 @@ internal fun MetaPreview.withMissingFrom(meta: Meta): MetaPreview = copy(
     runtime = runtime?.takeIf { it.isNotBlank() } ?: meta.runtime
 )
 
+/**
+ * These newly found details, with what the preview already [shown] kept, so its logo and text don't change while someone
+ * reads them. A [translated] description still takes the place of the catalog's.
+ */
+internal fun MetaPreview.keepingShown(shown: MetaPreview, translated: Boolean): MetaPreview = copy(
+    logo = shown.logo?.takeIf { it.isNotBlank() } ?: logo,
+    description = if (translated) description else shown.description?.takeIf { it.isNotBlank() } ?: description,
+    genres = shown.genres.ifEmpty { genres },
+    runtime = shown.runtime?.takeIf { it.isNotBlank() } ?: runtime
+)
+
+/** How long a title's logo is waited for before its name is written in its place. */
+private const val LOGO_WAIT_MS = 1_500L
+
 /** Non-interactive title information alongside a poster grid (a collection's Tabs, Library). */
 @Composable
 internal fun CollectionItemPreview(
     item: MetaPreview?,
     showRating: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** The title's missing details are being looked up: its logo may still come. */
+    loading: Boolean = false
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         if (item == null) return@Column
+        // Its place stays empty for a moment, so the name isn't written and then swapped for the logo.
+        var awaitingLogo by remember(item.id, loading) { mutableStateOf(loading) }
+        LaunchedEffect(item.id, loading) { if (loading) { delay(LOGO_WAIT_MS); awaitingLogo = false } }
         var logoFailed by remember(item.logo) { mutableStateOf(false) }
         Box(
             modifier = Modifier.fillMaxWidth().height(NuvioTheme.spacing.huge),
@@ -70,7 +91,7 @@ internal fun CollectionItemPreview(
                     alignment = Alignment.CenterStart
                 )
             }
-            if (item.logo.isNullOrBlank() || logoFailed) {
+            if ((item.logo.isNullOrBlank() && !awaitingLogo) || logoFailed) {
                 Text(
                     text = item.name,
                     style = MaterialTheme.typography.titleLarge.copy(textDirection = item.name.contentTextDirection()),

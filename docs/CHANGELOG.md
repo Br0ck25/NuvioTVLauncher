@@ -35,6 +35,10 @@ Everything since 1.3.0-beta.4.
 - Phones: List Channels in Live TV settings shows how many lists a channel has under its name, so a long name is no longer split in the middle of a word.
 - Updates: with Optimize Updates During Install on, Android 12 and newer no longer ask again after you press Install, where Android allows that. The setting now says that Android may still ask you to confirm.
 - Music: signing in to Last.fm works again. Scan a code with your phone and allow it on Last.fm's page; the phone app opens the page itself.
+- Continue Watching: leaving a finished episode with the Home button shows the next one. The row stayed on the finished episode until the app restarted.
+- Live TV: with Keep Live TV Playing on Home on, Play It in a Small Window lets the channel play on in the small window on every page, where you can move it or close it. It is off until you turn it on. (Asked for by panda.)
+- Collections with tabs: a highlighted title's logo, genres and description stay as they first show, and only what is missing is filled in. A description in the language you chose for TMDB still takes the catalog's place. (Thanks to dondarrion.)
+- Quick Settings on TCL TVs: Display opens the TV's display settings and Audio Output its sound settings. (Thanks to dondarrion.)
 - Discover set to Off takes away only its page: its rows on Home stay, as they did before beta 4. To hide the rows too, turn them off in Settings › Discover.
 - Search: hold OK on a nuTube or Music result for its menu, as on the nuTube and Music pages.
 - Addons: Auto Refresh Addons refreshes them every 1, 3, 6, 12 or 24 hours, without restarting the TV. It is off until you pick a time.

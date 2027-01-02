@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Ferma la diretta dopo questo tempo in Home.</string>
     <string name="home_live_never">Mai</string>
     <string name="home_live_error">Canale non disponibile. Selezionalo di nuovo per riprovare.</string>
+    <string name="home_live_window">Riproduci in una piccola finestra</string>
+    <string name="home_live_window_hint">Il canale continua in una piccola finestra su ogni pagina, che puoi spostare o chiudere.</string>
 </resources>

@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">होम पर इस समय के बाद लाइव स्ट्रीम रोकें।</string>
     <string name="home_live_never">कभी नहीं</string>
     <string name="home_live_error">चैनल उपलब्ध नहीं है। चैनल फिर से चुनें।</string>
+    <string name="home_live_window">छोटी विंडो में चलाएँ</string>
+    <string name="home_live_window_hint">चैनल हर पेज पर छोटी विंडो में चलता रहता है, जिसे आप हटा या बंद कर सकते हैं।</string>
 </resources>

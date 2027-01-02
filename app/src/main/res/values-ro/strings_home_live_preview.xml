@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Oprește transmisia după acest timp pe ecranul principal.</string>
     <string name="home_live_never">Niciodată</string>
     <string name="home_live_error">Canal indisponibil. Selectează-l din nou.</string>
+    <string name="home_live_window">Redă într-o fereastră mică</string>
+    <string name="home_live_window_hint">Canalul continuă într-o fereastră mică pe fiecare pagină, pe care o poți muta sau închide.</string>
 </resources>

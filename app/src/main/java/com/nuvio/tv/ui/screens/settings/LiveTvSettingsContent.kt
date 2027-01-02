@@ -712,6 +712,13 @@ internal fun LiveTvSettingsContent(
                         { update { it.copy(keepLiveOnHome = !it.keepLiveOnHome) } }
                     )
                     SettingsToggleRow(
+                        context.getString(R.string.home_live_window),
+                        context.getString(R.string.home_live_window_hint),
+                        s.keepLiveInWindow,
+                        { update { it.copy(keepLiveInWindow = !it.keepLiveInWindow) } },
+                        enabled = s.keepLiveOnHome
+                    )
+                    SettingsToggleRow(
                         context.getString(R.string.home_live_rows),
                         context.getString(R.string.home_live_rows_hint),
                         s.previewHomeChannels,

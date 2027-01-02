@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Zatrzymaj transmisję po tym czasie na ekranie głównym.</string>
     <string name="home_live_never">Nigdy</string>
     <string name="home_live_error">Kanał niedostępny. Wybierz go ponownie, aby spróbować jeszcze raz.</string>
+    <string name="home_live_window">Odtwarzaj w małym oknie</string>
+    <string name="home_live_window_hint">Kanał gra dalej w małym oknie na każdej stronie, a okno możesz przenieść lub zamknąć.</string>
 </resources>

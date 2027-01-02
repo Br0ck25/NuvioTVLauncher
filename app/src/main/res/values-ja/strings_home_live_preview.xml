@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">ホームでこの時間が過ぎたらライブ配信を停止します。</string>
     <string name="home_live_never">しない</string>
     <string name="home_live_error">チャンネルを利用できません。もう一度選んでください。</string>
+    <string name="home_live_window">小さなウィンドウで再生</string>
+    <string name="home_live_window_hint">どのページでもチャンネルが小さなウィンドウで流れ続け、移動したり閉じたりできます。</string>
 </resources>

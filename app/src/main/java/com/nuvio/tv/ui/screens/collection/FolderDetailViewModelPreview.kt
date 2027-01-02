@@ -16,7 +16,10 @@ import kotlinx.coroutines.launch
 fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
     val tabbedPreview = _uiState.value.viewMode == FolderViewMode.TABBED_GRID &&
         _uiState.value.collectionItemPreviewEnabled
-    if (tabbedPreview) enrichFocusJob?.cancel()
+    if (tabbedPreview) {
+        enrichFocusJob?.cancel()
+        previewLoadingId.value = item.id.takeIf { it !in enrichedItemIds }
+    }
     // Clear enriching for previous item immediately.
     if (_enrichingItemId.value != null && _enrichingItemId.value != item.id) {
         _enrichingItemId.value = null
@@ -53,6 +56,9 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
         val tmdbEnabled = tmdbSettings.enabled &&
             (homeLayout != HomeLayout.MODERN || tmdbSettings.modernHomeEnabled)
         val externalMetaEnabled = layoutPreferenceDataStore.preferExternalMetaAddonDetail.first()
+
+        // Details in a language picked for TMDB: their description is worth changing the catalog's for.
+        val translated = !tmdbSettings.language.startsWith("en", ignoreCase = true)
 
         // Only signal enriching if at least one source is active and we're
         // in modern follow-layout mode — prevents hero from hiding indefinitely
@@ -132,7 +138,7 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
                     result = result.copy(trailerYtIds = enrichedYtIds)
                 }
             }
-            result
+            if (tabbedPreview) result.keepingShown(merged, translated) else result
         }
         }
 
@@ -185,8 +191,11 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
                 metaResult is NetworkResult.Success -> {
                     previewMetadataResolved = true
                     val meta = metaResult.data
-                    if (tabbedPreview && !(needsExternalAddon && externalMetaEnabled)) {
-                        updateItemInTabs(item.id) { merged -> merged.withMissingFrom(meta) }
+                    if (tabbedPreview) {
+                        val preferred = meta.description?.takeIf { translated && enrichment == null && externalMetaEnabled && it.isNotBlank() }
+                        updateItemInTabs(item.id) { merged ->
+                            merged.withMissingFrom(meta).let { if (preferred != null) it.copy(description = preferred) else it }
+                        }
                     } else if (artworkStillMissing) {
                         // Only apply artwork — TMDB already provided the rest.
                         updateItemInTabs(item.id) { merged ->
@@ -205,7 +214,6 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
                                 genres = meta.genres.takeIf { it.isNotEmpty() } ?: merged.genres,
                                 imdbRating = meta.imdbRating ?: merged.imdbRating,
                                 releaseInfo = meta.releaseInfo?.takeIf { it.isNotBlank() } ?: merged.releaseInfo,
-                                runtime = if (tabbedPreview) meta.runtime?.takeIf { it.isNotBlank() } ?: merged.runtime else merged.runtime,
                                 trailerYtIds = meta.trailerYtIds.takeIf { it.isNotEmpty() } ?: merged.trailerYtIds,
                                 trailerUrls = meta.trailerUrls.takeIf { it.isNotEmpty() } ?: merged.trailerUrls
                             )
@@ -263,7 +271,12 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
         }
         rebuildFollowLayoutState()
     }
+    // The lookup is over, unless another title has the highlight by now.
+    if (tabbedPreview) enrichFocusJob?.invokeOnCompletion { cause ->
+        if (cause == null && previewLoadingId.value == item.id) previewLoadingId.value = null
+    }
 }
+
 private fun FolderDetailViewModel.findItemById(itemId: String): MetaPreview? =
     _uiState.value.tabs.firstNotNullOfOrNull { tab ->
         tab.catalogRow?.items?.firstOrNull { it.id == itemId }

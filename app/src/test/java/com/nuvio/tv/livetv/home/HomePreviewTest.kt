@@ -12,6 +12,7 @@ import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.player.LivePlaybackState
 import com.nuvio.tv.livetv.player.LiveTvPlaybackController
+import com.nuvio.tv.livetv.ui.goesOnInWindow
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
@@ -49,7 +50,18 @@ class HomePreviewTest {
         verify { playback.setPaused(false) }
     }
 
+    @Test fun aChannelLeftBehindGoesOnInTheWindowOverOrdinaryPages() {
+        assertTrue(goesOnInWindow(Screen.LiveTv.route, Screen.Home.route))
+        assertTrue(goesOnInWindow(Screen.Sports.route, Screen.Settings.route))
+        assertFalse(goesOnInWindow(Screen.LiveTv.route, Screen.Player.route))
+        assertFalse(goesOnInWindow(Screen.LiveTv.route, Screen.Sports.route))
+        assertFalse(goesOnInWindow(Screen.LiveTv.route, Screen.ProfileSelection.route))
+        assertFalse(goesOnInWindow(Screen.Home.route, Screen.Settings.route))
+        assertFalse(goesOnInWindow(null, Screen.Home.route))
+    }
+
     @Test fun offByDefault() {
+        assertFalse(settings.keepLiveInWindow)
         assertFalse(settings.keepLiveOnHome)
         assertFalse(settings.previewHomeChannels)
         assertFalse(settings.muteHomePreview)

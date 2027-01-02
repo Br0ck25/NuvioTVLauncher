@@ -537,6 +537,8 @@ data class LiveTvSettings(
     val showChannelLogos: Boolean = true,
     val showPreview: Boolean = true,
     val keepLiveOnHome: Boolean = false,
+    /** With [keepLiveOnHome]: the channel plays on in the small window, on every page, and not beside Home's rows. */
+    val keepLiveInWindow: Boolean = false,
     val previewHomeChannels: Boolean = false,
     val muteHomePreview: Boolean = false,
     val homePreviewMinutes: Int = 0,

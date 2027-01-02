@@ -82,7 +82,7 @@ internal object SharingOrder {
         group(SEARCH, "browse_by_channel_name", "search_order", "search_results_view", "search_start_guide", "search_start_ondemand", "search_everything_catalog", "search_preview", "show_in_search") +
         group(START, "auto_play_last", "start_on_live_tv", "start_page", "open_group", "open_live_tv_tab", "zap_mode", "channel_surf", "reverse_zap",
             "fullscreen_on_select", "resume_in_preview") +
-        group(HOME_SCREEN, "launcher_card_shape", "launcher_rows")
+        group(HOME_SCREEN, "keep_live_in_window", "launcher_card_shape", "launcher_rows")
 
     private val bufferingSections: Map<String, String> =
         group(AUDIO_OUT, "audio_amplification_db", "audio_output_channels", "audio_transcoding_mode",

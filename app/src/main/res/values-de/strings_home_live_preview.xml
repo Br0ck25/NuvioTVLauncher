@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Den Livestream nach dieser Zeit auf der Startseite stoppen.</string>
     <string name="home_live_never">Nie</string>
     <string name="home_live_error">Sender nicht verfügbar. Wähle den Sender erneut aus.</string>
+    <string name="home_live_window">In kleinem Fenster abspielen</string>
+    <string name="home_live_window_hint">Der Sender läuft auf jeder Seite in einem kleinen Fenster weiter, das du verschieben oder schließen kannst.</string>
 </resources>

@@ -3276,4 +3276,6 @@
         <item quantity="one">Cada hora</item>
         <item quantity="other">Cada %1$d horas</item>
     </plurals>
+    <string name="home_live_window">Verlo en una ventana pequeña</string>
+    <string name="home_live_window_hint">El canal sigue en una ventana pequeña en todas las páginas, donde puedes moverla o cerrarla.</string>
 </resources>

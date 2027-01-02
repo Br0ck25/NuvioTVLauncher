@@ -138,7 +138,7 @@ private fun previewForProfile(onHome: Boolean): HomePreview? {
     val playback = entry.liveTvPlayback()
     var requested by remember(playback, profile) {
         val fromGuide = playback.guidePreview?.takeIf { (owner, key) ->
-            onHome && settings.keepLiveOnHome && owner == profile && playback.sportsProbeChannel?.key == key
+            onHome && settings.keepLiveOnHome && !settings.keepLiveInWindow && owner == profile && playback.sportsProbeChannel?.key == key
         }?.second
         mutableStateOf(fromGuide)
     }

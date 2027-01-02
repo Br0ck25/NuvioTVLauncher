@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Zastavit živý stream po této době na domovské obrazovce.</string>
     <string name="home_live_never">Nikdy</string>
     <string name="home_live_error">Kanál není dostupný. Vyberte ho znovu.</string>
+    <string name="home_live_window">Přehrávat v malém okně</string>
+    <string name="home_live_window_hint">Kanál hraje dál v malém okně na každé stránce a můžete ho přesunout nebo zavřít.</string>
 </resources>

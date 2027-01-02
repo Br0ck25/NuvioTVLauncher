@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Ndalo transmetimin direkt pas kësaj kohe në faqen kryesore.</string>
     <string name="home_live_never">Kurrë</string>
     <string name="home_live_error">Kanali nuk është i disponueshëm. Zgjidhe përsëri.</string>
+    <string name="home_live_window">Luaje në një dritare të vogël</string>
+    <string name="home_live_window_hint">Kanali vazhdon në një dritare të vogël në çdo faqe, ku mund ta lëvizësh ose ta mbyllësh.</string>
 </resources>

@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Parar a transmissão depois desse tempo na tela inicial.</string>
     <string name="home_live_never">Nunca</string>
     <string name="home_live_error">Canal indisponível. Selecione o canal novamente para tentar.</string>
+    <string name="home_live_window">Reproduzir numa janela pequena</string>
+    <string name="home_live_window_hint">O canal continua numa janela pequena em todas as páginas, onde a pode mover ou fechar.</string>
 </resources>

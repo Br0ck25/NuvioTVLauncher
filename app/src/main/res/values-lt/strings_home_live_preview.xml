@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Po šio laiko sustabdyti tiesioginį srautą pradžios ekrane.</string>
     <string name="home_live_never">Niekada</string>
     <string name="home_live_error">Kanalas nepasiekiamas. Pasirinkite jį iš naujo.</string>
+    <string name="home_live_window">Rodyti mažame lange</string>
+    <string name="home_live_window_hint">Kanalas toliau rodomas mažame lange visuose puslapiuose, kur galite jį perkelti arba uždaryti.</string>
 </resources>

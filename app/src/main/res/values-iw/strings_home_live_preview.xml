@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">עצירת השידור החי לאחר הזמן הזה במסך הבית.</string>
     <string name="home_live_never">אף פעם</string>
     <string name="home_live_error">הערוץ אינו זמין. בחרו בו שוב.</string>
+    <string name="home_live_window">הפעלה בחלון קטן</string>
+    <string name="home_live_window_hint">הערוץ ממשיך בחלון קטן בכל דף, ואפשר להזיז או לסגור אותו.</string>
 </resources>

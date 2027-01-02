@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">إيقاف البث بعد هذه المدة في الرئيسية.</string>
     <string name="home_live_never">أبدًا</string>
     <string name="home_live_error">القناة غير متاحة. اختر القناة مجددًا لإعادة المحاولة.</string>
+    <string name="home_live_window">تشغيله في نافذة صغيرة</string>
+    <string name="home_live_window_hint">تستمر القناة في نافذة صغيرة على كل الصفحات، ويمكنك نقلها أو إغلاقها.</string>
 </resources>

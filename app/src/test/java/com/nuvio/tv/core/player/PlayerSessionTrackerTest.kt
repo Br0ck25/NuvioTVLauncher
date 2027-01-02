@@ -32,4 +32,20 @@ class PlayerSessionTrackerTest {
         active.close()
         assertFalse(PlayerSessionTracker.isSessionOpen.first())
     }
+
+    @Test
+    fun `a player left behind Home does not count until it is back on screen`() = runTest {
+        val left = PlayerSessionTracker.open()
+        left.setOnScreen(false)
+        left.setOnScreen(false)
+        assertFalse(PlayerSessionTracker.isSessionOpen.first())
+
+        left.setOnScreen(true)
+        assertTrue(PlayerSessionTracker.isSessionOpen.first())
+
+        left.setOnScreen(false)
+        left.close()
+        left.setOnScreen(true)
+        assertFalse(PlayerSessionTracker.isSessionOpen.first())
+    }
 }

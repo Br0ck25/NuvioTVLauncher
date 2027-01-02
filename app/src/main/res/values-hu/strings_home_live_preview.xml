@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Az élő adás leállítása ennyi idő után a kezdőlapon.</string>
     <string name="home_live_never">Soha</string>
     <string name="home_live_error">A csatorna nem elérhető. Válaszd ki újra.</string>
+    <string name="home_live_window">Lejátszás kis ablakban</string>
+    <string name="home_live_window_hint">A csatorna minden oldalon egy kis ablakban megy tovább, amelyet áthelyezhet vagy bezárhat.</string>
 </resources>

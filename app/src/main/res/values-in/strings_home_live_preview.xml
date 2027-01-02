@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Hentikan siaran langsung setelah waktu ini di Beranda.</string>
     <string name="home_live_never">Tidak pernah</string>
     <string name="home_live_error">Channel tidak tersedia. Pilih channel lagi.</string>
+    <string name="home_live_window">Putar di Jendela Kecil</string>
+    <string name="home_live_window_hint">Saluran terus diputar di jendela kecil di setiap halaman, yang bisa Anda pindahkan atau tutup.</string>
 </resources>

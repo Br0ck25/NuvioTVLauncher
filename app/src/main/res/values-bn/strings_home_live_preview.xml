@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">হোমে এই সময়ের পর লাইভ স্ট্রিম থামান।</string>
     <string name="home_live_never">কখনো না</string>
     <string name="home_live_error">চ্যানেলটি পাওয়া যাচ্ছে না। আবার চ্যানেলটি নির্বাচন করুন।</string>
+    <string name="home_live_window">ছোট উইন্ডোতে চালান</string>
+    <string name="home_live_window_hint">প্রতিটি পেজে চ্যানেলটি একটি ছোট উইন্ডোতে চলতে থাকে, যা আপনি সরাতে বা বন্ধ করতে পারেন।</string>
 </resources>

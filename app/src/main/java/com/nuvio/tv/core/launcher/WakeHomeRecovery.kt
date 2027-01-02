@@ -161,7 +161,8 @@ internal class WakeHomeRecovery(private val service: AccessibilityService, priva
             if (on) AccessibilityWatchdog.ensureEnabled(context)
         }
 
-        private fun isTcl(): Boolean =
+        /** Whether this is a TCL TV. */
+        internal fun isTcl(): Boolean =
             listOf(Build.MANUFACTURER, Build.BRAND).any { it.orEmpty().contains("tcl", ignoreCase = true) }
     }
 }

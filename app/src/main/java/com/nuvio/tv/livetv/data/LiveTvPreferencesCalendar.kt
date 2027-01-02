@@ -74,6 +74,7 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     p[Keys.showLogos] = s.showChannelLogos
     p[Keys.showPreview] = s.showPreview
     p[Keys.keepLiveOnHome] = s.keepLiveOnHome
+    p[Keys.keepLiveInWindow] = s.keepLiveInWindow
     p[Keys.previewHomeChannels] = s.previewHomeChannels
     p[Keys.muteHomePreview] = s.muteHomePreview
     p[Keys.homePreviewMinutes] = s.homePreviewMinutes

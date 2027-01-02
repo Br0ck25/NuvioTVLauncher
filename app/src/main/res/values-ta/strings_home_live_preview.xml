@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">முகப்பில் இந்த நேரத்துக்குப் பிறகு நேரலையை நிறுத்து.</string>
     <string name="home_live_never">ஒருபோதும் இல்லை</string>
     <string name="home_live_error">சேனல் கிடைக்கவில்லை. சேனலை மீண்டும் தேர்ந்தெடுக்கவும்.</string>
+    <string name="home_live_window">சிறிய சாளரத்தில் இயக்கு</string>
+    <string name="home_live_window_hint">ஒவ்வொரு பக்கத்திலும் சேனல் ஒரு சிறிய சாளரத்தில் தொடரும்; அதை நகர்த்தலாம் அல்லது மூடலாம்.</string>
 </resources>

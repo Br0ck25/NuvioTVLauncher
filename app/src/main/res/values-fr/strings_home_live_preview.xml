@@ -11,4 +11,6 @@
     <string name="home_live_timeout_hint">Arrêter le direct après ce délai sur l\'accueil.</string>
     <string name="home_live_never">Jamais</string>
     <string name="home_live_error">Chaîne indisponible. Sélectionnez-la à nouveau pour réessayer.</string>
+    <string name="home_live_window">Lire dans une petite fenêtre</string>
+    <string name="home_live_window_hint">La chaîne continue dans une petite fenêtre sur chaque page, que vous pouvez déplacer ou fermer.</string>
 </resources>
