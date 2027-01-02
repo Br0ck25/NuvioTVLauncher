@@ -46,7 +46,7 @@ class DiscoverStore @Inject constructor(
     private val profileManager: ProfileManager,
     layout: LayoutPreferenceDataStore
 ) {
-    private val personalized = booleanPreferencesKey("personalized") // sync-check: ok: DiscoverSync carries it, to devices and backups
+    private val personalizedKey = booleanPreferencesKey("personalized") // sync-check: ok: DiscoverSync carries it, to devices and backups
     private val classicCatalog = stringPreferencesKey("classic_catalog") // sync-check: ok: DiscoverSync carries it, to devices and backups
     private val ratingsEnabled = booleanPreferencesKey("ratings_enabled")
     private val askAfterFilm = booleanPreferencesKey("ask_after_film")
@@ -82,9 +82,17 @@ class DiscoverStore @Inject constructor(
     @Volatile var personalizedNow = true
         private set
 
-    /** Whether Discover makes picks for this profile: the page is on and personalized. Off, nothing of it runs or shows on Home. */
-    val on: Flow<Boolean> = combine(profile.map { it.settings.personalized }.distinctUntilChanged().onEach { personalizedNow = it }, layout.discoverLocation) { personalized, place ->
-        personalized && place != DiscoverLocation.OFF
+    /** Whether Discover is this profile's own, not base Nuvio's page. Its rows on Home follow this, and stay when only the page is off. */
+    val personalized: Flow<Boolean> = profile.map { it.settings.personalized }.distinctUntilChanged().onEach { personalizedNow = it }
+
+    /** Whether the picks are looked for in the background: personalized, and shown on the page or in a row on Home. */
+    val picking: Flow<Boolean> = combine(profile.map { it.settings }.distinctUntilChanged(), layout.discoverLocation) { settings, place ->
+        settings.personalized && (place != DiscoverLocation.OFF || settings.anyHomeRow)
+    }.distinctUntilChanged()
+
+    /** Whether the page is on and personalized; off, its lines and questions elsewhere in the app go too. */
+    val on: Flow<Boolean> = combine(personalized, layout.discoverLocation) { personal, place ->
+        personal && place != DiscoverLocation.OFF
     }.distinctUntilChanged().onEach { onNow = it }
 
     fun offerAsk(target: DiscoverAskTarget) {
@@ -236,7 +244,7 @@ class DiscoverStore @Inject constructor(
     suspend fun update(profileId: Int, transform: (DiscoverSettings) -> DiscoverSettings) {
         factory.get(profileId, FEATURE).edit {
             val next = transform(readSettings(it))
-            it[personalized] = next.personalized
+            it[personalizedKey] = next.personalized
             it[classicCatalog] = next.classicCatalog
             it[ratingsEnabled] = next.ratingsEnabled
             it[askAfterFilm] = next.askAfterFilm
@@ -262,7 +270,7 @@ class DiscoverStore @Inject constructor(
     suspend fun profileOf(profileId: Int): DiscoverProfile = readProfile(profileId, factory.get(profileId, FEATURE).data.first())
 
     internal fun readSettings(p: Preferences) = DiscoverSettings(
-        personalized = p[personalized] ?: true,
+        personalized = p[personalizedKey] ?: true,
         classicCatalog = p[classicCatalog].orEmpty(),
         ratingsEnabled = p[ratingsEnabled] ?: true,
         askAfterFilm = p[askAfterFilm] ?: true,

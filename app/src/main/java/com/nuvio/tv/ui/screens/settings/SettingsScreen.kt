@@ -356,8 +356,9 @@ fun SettingsScreen(
     val context = LocalContext.current
     val onPhone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     val discoverOn = com.nuvio.tv.ui.screens.discover.rememberDiscoverOn()
-    val searchCatalogue = remember(context, searchCategories, isEssentialMode, onPhone, discoverOn) {
-        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, onPhone, discoverOn, context::getString) }
+    val discoverRows = com.nuvio.tv.ui.screens.discover.rememberDiscoverPersonalized()
+    val searchCatalogue = remember(context, searchCategories, isEssentialMode, onPhone, discoverOn, discoverRows) {
+        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, onPhone, discoverOn, discoverRows, context::getString) }
     }
     val searchResults = remember(searchCatalogue, settingsQuery) {
         if (settingsQuery.isBlank()) emptyList() else findSettings(searchCatalogue.value, settingsQuery)

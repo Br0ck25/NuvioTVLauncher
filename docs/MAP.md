@@ -359,6 +359,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/sync
 
 - `AccountNote.kt`: AccountNote
+- `AddonAutoRefresh.kt`: autoRefreshAddons()
 - `TrackingSourceSync.kt`: TrackingSourceSync
 
 ## tv/core/timelimit
@@ -1001,6 +1002,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/addon
 
+- `AddonAutoRefreshCard.kt`: AutoRefreshAddonsCard()
 - `AddonManagerCards.kt`: AddonCard(), BuiltInSourceCard()
 - `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
 - `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), RefreshAddonsEntryCard()
@@ -1561,11 +1563,11 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeProfileData.kt`: YouTubeProfileData, YouTubeProfileDataModule
 - `YouTubeProgress.kt`: YouTubeHistoryItem, YouTubeProgress
 - `YouTubeScreen.kt`: YtRed, CardBg, HEADER_LINE, HEADER_TOP, HEADER_GAP, HEADER_LINE_SLACK, YouTubeScreen()
-- `YouTubeScreenCards.kt`: NUTUBE_PAGE, ItemCard(), CardMarks(), shortPostTime(), cardInfoLines()
+- `YouTubeScreenCards.kt`: firstPictures(), ItemCard(), CardMarks(), shortPostTime(), cardInfoLines()
 - `YouTubeScreenChips.kt`: CHIP_FOCUS_GAP, TAB_FADE_WIDTH, TabChip(), IconChip()
 - `YouTubeScreenContent.kt`: rowKeys(), uniqueKeys(), Content()
 - `YouTubeScreenMenu.kt`: YouTubeItemMenuDialog()
-- `YouTubeScreenOverlays.kt`: YouTubePageOverlays(), SearchFilterChips()
+- `YouTubeScreenOverlays.kt`: YouTubePageOverlays(), YouTubeCardMenu(), SearchFilterChips()
 - `YouTubeScreenPanels.kt`: SignInPanel(), SuggestionRow(), Message()
 - `YouTubeSettings.kt`: normalizeYouTubeContentRegion(), YouTubeSettings
 - `YouTubeSponsorBlock.kt`: SponsorBlockSession, SponsorBlockUi, SponsorSkipCard()
@@ -1770,6 +1772,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/core/sync
 
+- `AddonAutoRefreshTest.kt`: AddonAutoRefreshTest
 - `AddonsNewToAccountTest.kt`: AddonsNewToAccountTest
 - `LauncherHomeCatalogSyncTest.kt`: LauncherHomeCatalogSyncTest
 - `TrackingSourceSyncTest.kt`: TrackingSourceSyncTest
@@ -4566,7 +4569,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/home
 
 - `ClassicFocusGradientBackdrop.kt`: ClassicFocusArtwork, ClassicFocusGradientBackdrop()
-- `ClassicHomeContent.kt`: ClassicHomeContent(), toClassicFocusArtwork()
+- `ClassicHomeContent.kt`: ClassicHomeContent(), firstPictures(), toClassicFocusArtwork()
 - `ContinueWatchingAiringRules.kt`: FullyWatchedNextUpAction, fullyWatchedNextUpAction(), shouldDropFullyWatchedNextUpFromContinueWatching(), legacyShouldDropFullyWatchedNextUp(), mergeAiredNextEpisodeIntoBadgeCache(), isFullyWatchedAgainstAiredList()
 - `ContinueWatchingCachePolicy.kt`: shouldRestoreCachedInProgress()
 - `ContinueWatchingNextUpReconciliation.kt`: reconcileConclusiveNextUpItems(), continueWatchingCardsAwaitingNextUp(), mergeConcurrentContinueWatchingEnrichment(), applyConclusiveOlderNextUpResults(), toCachedNextUpSnapshot()

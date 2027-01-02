@@ -85,7 +85,7 @@ class DiscoverEngineTest {
             every { allProgress } returns flowOf(started)
         }
         val store = mockk<DiscoverStore> { coEvery { current() } returns profile }
-        every { store.on } returns discoverOn
+        every { store.picking } returns discoverOn
         io.mockk.every { store.profile } returns kotlinx.coroutines.flow.flowOf(profile)
         val profiles = mockk<ProfileManager> { every { activeProfileId } returns activeProfile }
         val support = mockk<DiscoverFolderSupport> { coEvery { listed() } returns listed }

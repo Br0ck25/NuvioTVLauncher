@@ -150,6 +150,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val smoothBringIntoViewEnabledKey = booleanPreferencesKey("smooth_bring_into_view_enabled")
     private val fastHorizontalNavigationEnabledKey = booleanPreferencesKey("fast_horizontal_navigation_enabled")
     private val followAddonsOrderKey = booleanPreferencesKey("follow_addons_order")
+    private val addonAutoRefreshHoursKey = intPreferencesKey("addon_auto_refresh_hours")
     private val composeHighlighterEnabledKey = booleanPreferencesKey("compose_highlighter_enabled")
 
     private val customPosterUrlPatternKey = stringPreferencesKey("custom_poster_url_pattern")
@@ -576,6 +577,17 @@ class LayoutPreferenceDataStore @Inject constructor(
     suspend fun setFastHorizontalNavigationEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[fastHorizontalNavigationEnabledKey] = enabled
+        }
+    }
+
+    /** How often add-ons are refreshed on their own, in hours; 0 is off. */
+    val addonAutoRefreshHours: Flow<Int> = profileFlow { prefs ->
+        prefs[addonAutoRefreshHoursKey] ?: 0
+    }
+
+    suspend fun setAddonAutoRefreshHours(hours: Int) {
+        store().edit { prefs ->
+            prefs[addonAutoRefreshHoursKey] = hours
         }
     }
 

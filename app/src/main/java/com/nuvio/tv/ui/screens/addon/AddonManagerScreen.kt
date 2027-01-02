@@ -607,6 +607,11 @@ fun AddonManagerScreen(
                         },
                         modifier = Modifier
                             .focusRequester(refreshAddonsFocusRequester)
+                    )
+                    AutoRefreshAddonsCard(
+                        viewModel = viewModel,
+                        modifier = Modifier
+                            .padding(top = NuvioTheme.spacing.md)
                             .then(
                                 if (firstAddonToggleRequester != null) {
                                     Modifier.focusProperties {

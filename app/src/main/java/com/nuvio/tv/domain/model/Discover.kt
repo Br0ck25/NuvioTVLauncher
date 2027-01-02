@@ -59,7 +59,10 @@ data class DiscoverSettings(
     val countryShelf: Boolean = true,
     /** The country Discover's country page shows; blank follows the country the Android TV is set to. */
     val shelfCountry: String = ""
-)
+) {
+    /** A row on Home that shows picks or channels is switched on. */
+    val anyHomeRow: Boolean get() = pickedRow || genreRows || becauseRow || gemsRow || tilesRow || mixesRow
+}
 
 data class DiscoverProfile(
     val profileId: Int = 0,

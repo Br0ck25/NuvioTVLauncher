@@ -210,6 +210,7 @@ internal object SharingCatalog {
         SharingField("profile:layout_settings","discover_location","Discover location",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","str",false),
         SharingField("profile:layout_settings","episode_options_overlay_style","Episode options style",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","str",false),
         SharingField("profile:layout_settings","fast_horizontal_navigation_enabled","Fast horizontal navigation",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","b",false),
+        SharingField("profile:layout_settings","addon_auto_refresh_hours","Auto Refresh Addons",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","i",false),
         SharingField("profile:layout_settings","follow_addons_order","Follow addon order",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","hero_catalog_key","Hero catalog",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","str",false),
         SharingField("profile:layout_settings","hero_catalog_keys","Hero catalogs",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","str",false),

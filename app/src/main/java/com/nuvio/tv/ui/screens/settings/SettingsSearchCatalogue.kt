@@ -9,8 +9,9 @@ internal fun settingsSearchCatalogue(
     categories: Map<SettingsCategory, String>,
     essentialMode: Boolean,
     phone: Boolean = false,
-    /** Off: Settings > Discover shows ratings only. */
+    /** Off: Settings > Discover shows its rows on Home ([discoverRows]) and ratings only. */
     discoverOn: Boolean = true,
+    discoverRows: Boolean = discoverOn,
     string: (Int) -> String,
 ): List<SettingsSearchResult> = buildList {
     categories.forEach { (category, title) ->
@@ -447,6 +448,8 @@ internal fun settingsSearchCatalogue(
         row(R.string.discover_ai_limit_title, R.string.discover_ai_limit_sub, or = R.string.discover_question_settings_add)
         row(R.string.discover_picks_quick_title, R.string.discover_picks_quick_row_sub)
         row(R.string.discover_country_setting, R.string.discover_country_setting_sub)
+    }
+    if (discoverRows) group(SettingsCategory.DISCOVER) {
         row(R.string.discover_row_picked, R.string.discover_row_picked_sub)
         row(R.string.discover_row_genre, R.string.discover_row_genre_sub)
         row(R.string.discover_row_because, R.string.discover_row_because_sub)

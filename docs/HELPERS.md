@@ -595,8 +595,8 @@ to change a line, change the KDoc.
 ## ui/theme
 
 - `ArtworkAccent.kt`
-  - `ArtworkAccent`: The picture that is highlighted, for a theme whose shared parts take their colours from it (docs/THEMES.md, "Colours from the picture").
-  - `FollowArtwork()`: While this is on screen, the picture at [url] is the highlighted one ([ArtworkAccent]); null: this has none to show.
+  - `ArtworkAccent`: One colour for each page, from the pictures it opens with, for a theme whose shared parts take their colours from it (docs/THEMES.md, "Colours from the page").
+  - `FollowArtwork()`: While this is on screen, it is the page the theme takes its colour from ([ArtworkAccent]), by its [pictures]: what there is most of when it opens.
 - `Color.kt`
   - `NuvioSurfaceColors`
   - `NuvioTextColors`

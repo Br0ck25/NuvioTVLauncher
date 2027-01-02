@@ -88,6 +88,7 @@ class MenuPageTestApp : Application(), GeneratedComponentManager<Any> {
         every { profile } returns discoverSettings.map { DiscoverProfile(settings = it) }
         every { on } returns combine(discoverSettings, discoverPlace) { s, place -> s.personalized && place != DiscoverLocation.OFF }
         every { onNow } returns true
+        every { personalizedNow } returns true
         coEvery { update(any<(DiscoverSettings) -> DiscoverSettings>()) } answers { discoverSettings.value = firstArg<(DiscoverSettings) -> DiscoverSettings>()(discoverSettings.value) }
     }
     private val component = mockk<GeneratedComponent>(moreInterfaces = arrayOf(CalendarEntryPoint::class, LauncherEntryPoint::class, DiscoverStoreEntryPoint::class)) {
@@ -234,8 +235,8 @@ class PhoneMenuPageTest {
     }
 
     /** With it off, rating goes on, so its settings stay within reach. */
-    private fun discoverSettingsPage(screen: String) {
-        discoverSettings.value = DiscoverSettings(personalized = false)
+    private fun discoverSettingsPage(screen: String, rows: Boolean = false) {
+        if (rows) discoverPlace.value = DiscoverLocation.OFF else discoverSettings.value = DiscoverSettings(personalized = false)
         val ratings = mockk<DiscoverRatingViewModel>(relaxed = true) {
             every { loadedProfile } returns MutableStateFlow(DiscoverProfile(settings = discoverSettings.value))
             every { trackerSignedIn } returns MutableStateFlow(true)
@@ -244,12 +245,14 @@ class PhoneMenuPageTest {
         val ask = mockk<AskAccessViewModel>(relaxed = true) { every { hasKeyKnown } returns MutableStateFlow(true) }
         val first = FocusRequester()
         drawn { Box(Modifier.padding(24.dp)) { DiscoverSettingsContent(first, viewModel = ratings, askAccess = ask) } }
-        compose.onNodeWithText(text(R.string.discover_row_picked)).assertDoesNotExist()
+        if (rows) compose.onNodeWithText(text(R.string.discover_row_picked)).assertExists()
+        else compose.onNodeWithText(text(R.string.discover_row_picked)).assertDoesNotExist()
+        compose.onNodeWithText(text(R.string.discover_your_taste)).assertDoesNotExist()
         compose.onNodeWithText(text(R.string.discover_ask_enabled)).assertDoesNotExist()
-        compose.onNodeWithText(text(R.string.discover_send_ratings)).assertExists()
+        if (!rows) compose.onNodeWithText(text(R.string.discover_send_ratings)).assertExists()
         if (!MobileMode.phoneDevice) compose.runOnIdle { first.requestFocus() }
         settle()
-        compose.picture("settings $screen off")
+        compose.picture(if (rows) "settings $screen page off" else "settings $screen off")
         if (MobileMode.phoneDevice) compose.assertTapsFit() else compose.assertNothingCutOff { settle() }
     }
 
@@ -261,6 +264,16 @@ class PhoneMenuPageTest {
         MobileMode.phoneDevice = false
         asTelevision()
         discoverSettingsPage("tv")
+    }
+
+    @Test fun `with only Discover's page off its rows on Home can still be set on a phone`() = discoverSettingsPage("phone", rows = true)
+
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
+    fun `with only Discover's page off its rows on Home can still be set on a TV`() {
+        MobileMode.phoneDevice = false
+        asTelevision()
+        discoverSettingsPage("tv", rows = true)
     }
 
     @Test
