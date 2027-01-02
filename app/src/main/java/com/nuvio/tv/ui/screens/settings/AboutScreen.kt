@@ -157,7 +157,7 @@ fun AboutSettingsContent(
                                 onClick = {
                                     val intent = Intent(
                                         Intent.ACTION_VIEW,
-                                        Uri.parse("https://nuvio.tv/privacy-policy")
+                                        Uri.parse("https://br0ck25.github.io/NuvioTVLauncher/privacy.html")
                                     )
                                     context.startActivity(intent)
                                 }
