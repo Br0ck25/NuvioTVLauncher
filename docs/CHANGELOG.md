@@ -23,6 +23,10 @@ Everything since 1.3.0-beta.4.
 - Material theme: each page picks one colour from the pictures it opens with and keeps it. It no longer changes with every video or title you highlight.
 - Cameras: a camera or recorder that the search doesn't find can be added by its address. Reolink hubs and recorders (Home Hub, NVR) list their cameras by name, and you pick which ones to add.
 - Search on a TV: the keyboard opens when you press OK on the search box, not just by moving over it, so the filter beside it can be reached. Back closes the keyboard and stays on the box.
+- Setup Sync: combining setups keeps the IPTV link or login you typed in last, so an old one no longer comes back over a corrected one.
+- Setup Sync: an Xtream login's Backup Servers now reach your other devices, and syncing no longer takes them out.
+- Live TV: a changed playlist link or login is downloaded again at the next start if the app was closed or updated, or the download failed, before it finished. Channels could keep their old addresses for a day.
+- Live TV: a channel whose server sends nothing now says so after about half a minute and tries less often, instead of showing Loading… forever.
 
 ## 1.3.0-beta.4
 

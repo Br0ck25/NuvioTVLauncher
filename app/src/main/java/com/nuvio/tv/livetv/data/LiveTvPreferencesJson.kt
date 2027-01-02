@@ -63,10 +63,21 @@ internal fun LiveTvPreferences.decodePlaylists(raw: String?): List<PlaylistSourc
                 guideNameMatch = o.optBoolean("guideNameMatch", true),
                 dispatcharr = o.optBoolean("dispatcharr", false),
                 lineupM3uUrl = if (o.has("lineupM3uUrl")) o.optString("lineupM3uUrl") else null,
-                ownerProfileId = o.optInt("owner", 0)
+                ownerProfileId = o.optInt("owner", 0),
+                loginChangedMs = o.optLong("loginChangedMs", 0L)
             )
         }
     }.getOrDefault(emptyList())
+}
+/** [after] with the time noted on playlists whose link or login isn't what it was in [before]. */
+internal fun stampLogins(before: List<PlaylistSource>, after: List<PlaylistSource>, now: Long = System.currentTimeMillis()): List<PlaylistSource> {
+    fun PlaylistSource.login() = listOf(url, xtreamServer, xtreamUsername, xtreamPassword, xtreamBackupHosts, stalkerConfig)
+    val old = before.associateBy { it.id }
+    return after.map { new ->
+        val was = old[new.id]
+        if (was != null && was.login() == new.login()) new.copy(loginChangedMs = was.loginChangedMs)
+        else new.copy(loginChangedMs = maxOf(now, (was?.loginChangedMs ?: 0L) + 1))
+    }
 }
 internal fun LiveTvPreferences.encodePlaylists(list: List<PlaylistSource>): String {
     val arr = JSONArray()
@@ -99,6 +110,7 @@ internal fun LiveTvPreferences.encodePlaylists(list: List<PlaylistSource>): Stri
                     if (s.dispatcharr) put("dispatcharr", true)
                     if (s.isXtream) s.lineupM3uUrl?.let { put("lineupM3uUrl", it) }
                     if (s.ownerProfileId > 0) put("owner", s.ownerProfileId)
+                    if (s.loginChangedMs > 0) put("loginChangedMs", s.loginChangedMs)
                     if (s.addonCatalog.isNotBlank()) put("addonType", s.addonType).put("addonCatalog", s.addonCatalog)
                     if (!s.guideNameMatch) put("guideNameMatch", false)
                     if (s.guidesOff.isNotEmpty()) put("guidesOff", JSONArray(s.guidesOff.sorted()))

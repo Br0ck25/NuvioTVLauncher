@@ -148,6 +148,12 @@ class SetupBetweenDevicesTest {
             }
         }
         fun playlist(id: String) = here { runBlocking { prefs.updatePlaylists { it + PlaylistSource(id = id, name = "Mine", url = "http://tv.example/list.m3u") } } }
+        fun login(id: String, password: String, server: String = "http://tv.example", backups: List<String> = emptyList()) = here { runBlocking { prefs.updatePlaylists { list ->
+            list.filter { it.id != id } + PlaylistSource(id = id, name = "Mine", url = "", xtreamServer = server, xtreamUsername = "ann", xtreamPassword = password, xtreamBackupHosts = backups)
+        } } }
+        fun logins() = runBlocking { prefs.currentPlaylists().associate { it.id to Triple(it.xtreamServer, it.xtreamPassword, it.xtreamBackupHosts) } }
+        /** Let in again as a new device: what was last synced is not known any more. */
+        fun forgetSynced() = LiveTvCloudSync.forgetLastSynced(context)
         fun group(name: String, vararg keys: String) = here { runBlocking { prefs.addManyToCustomGroup(prefs.createCustomGroup(name), keys.toList()) } }
         fun groups() = here { runBlocking { prefs.userState.first().customGroups.associate { g -> g.name to g.channelKeys.map { com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(it) } } } }
         fun signIn(server: String, token: String = "token-$server", provider: String = "jellyfin") {
@@ -229,6 +235,38 @@ class SetupBetweenDevicesTest {
         bothHave(a, b, "G" to "p|1|x")
         b.drop(); b.sync(); a.sync()
         bothHave(a, b)
+    }
+
+    // ------------------------------------------------------------------ IPTV logins
+
+    @Test fun `a login put right reaches the other device and stays right`() {
+        val (a, b) = devices()
+        a.login("p", "old"); a.connect(); b.connect()
+        b.login("p", "new"); b.sync(); a.sync(); b.sync(); a.sync()
+        for (device in listOf(a, b)) assertEquals("new", device.logins()["p"]!!.second)
+    }
+
+    @Test fun `combining again never brings the older login back`() {
+        val (a, b) = devices()
+        a.login("p", "old"); a.connect(); b.connect()
+        b.login("p", "new"); b.forgetSynced(); b.sync(); a.sync()
+        for (device in listOf(a, b)) assertEquals(device.name, "new", device.logins()["p"]!!.second)
+        // The other way round: this device has the older one.
+        b.login("p", "newest"); b.sync(); a.forgetSynced(); a.sync(); b.sync()
+        for (device in listOf(a, b)) assertEquals(device.name, "newest", device.logins()["p"]!!.second)
+    }
+
+    @Test fun `a login's backup servers come along, and no device takes them out`() {
+        val (a, b) = devices()
+        val backups = listOf("http://two.example")
+        a.login("p", "x", backups = backups); a.connect(); b.connect()
+        repeat(2) { b.sync(); a.sync() }
+        for (device in listOf(a, b)) assertEquals(device.name, backups, device.logins()["p"]!!.third)
+        val before = version
+        repeat(2) { b.sync(); a.sync() }
+        assertEquals("it settles", before, version)
+        b.login("p", "x"); b.sync(); a.sync()
+        for (device in listOf(a, b)) assertEquals(device.name, emptyList<String>(), device.logins()["p"]!!.third)
     }
 
     // ------------------------------------------------------------------ media servers

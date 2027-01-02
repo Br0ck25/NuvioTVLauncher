@@ -165,6 +165,21 @@ internal fun LiveTvRepository.stampFile(f: File) = File(f.parentFile, f.name + "
 internal fun LiveTvRepository.contentStamp(f: File): String =
     runCatching { stampFile(f).readText().trim() }.getOrNull()?.takeIf { it.isNotEmpty() }
         ?: "${f.length()}"
+internal fun LiveTvRepository.downloadSourceFile(id: String) = File(playlistDir, "$id.m3u.source")
+/** Notes that [pl]'s saved list came from its link and login as they are now. */
+internal fun LiveTvRepository.noteDownloadSource(pl: PlaylistSource) {
+    runCatching { downloadSourceFile(pl.id).writeText(sha1(pl.downloadSource)) }
+}
+/**
+ * [pl]'s saved list came from another link or login: the app closed (an update, say) or the download failed after
+ * they changed, so its channels would still go to the old address.
+ */
+internal fun LiveTvRepository.savedFromAnotherSource(pl: PlaylistSource): Boolean {
+    val noted = downloadSourceFile(pl.id)
+    if (!playlistFile(pl.id).exists()) return false
+    if (!noted.exists()) { noteDownloadSource(pl); return false } // Saved before this was noted
+    return runCatching { noted.readText() != sha1(pl.downloadSource) }.getOrDefault(false)
+}
 internal fun LiveTvRepository.markChanged(f: File) {
     runCatching {
         val previous = stampFile(f).takeIf { it.exists() }?.readText()?.trim()?.toLongOrNull() ?: 0L

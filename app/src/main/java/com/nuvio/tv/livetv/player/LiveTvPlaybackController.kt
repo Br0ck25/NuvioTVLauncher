@@ -923,7 +923,8 @@ class LiveTvPlaybackController @Inject constructor(
         // it's reloaded: a reload drops the connection, and Dispatcharr can then move to the
         // channel's next, lower-quality stream. Other channels reload on time, as before.
         if (stillLoading && slowStarter() && now - lastProgressAt < STALL_MS + SLOW_START_EXTRA_MS) return
-        if (now - lastProgressAt < STALL_MS || !autoReconnect) return
+        if (now - lastProgressAt < STALL_MS) return
+        if (!autoReconnect) { if (_state.value.catchupTitle == null && !_state.value.hasRenderedVideoFrame && !videoTrackAbsent(p)) neverStarted(p); return }
         lastProgressAt = now
         if (fastLive != null) { bufferFailed(); return }
         val archive = _state.value.catchupTitle != null
@@ -991,6 +992,7 @@ class LiveTvPlaybackController @Inject constructor(
                 allowStationBackup = !tuneStarted || (!slowStarter() && !playingClip()),
             )
         ) return
+        if (!archive && !tuneStarted && neverStartedCount >= 2) { neverStarted(p); return }
         com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
             "Channel ${ch.name} " + (if (!tuneStarted) "never started (nothing came in for ${STALL_MS / 1000}s)" else "stalled") +
                 "; reloading · ${redact(currentUrl ?: ch.url)}"
@@ -1031,11 +1033,6 @@ class LiveTvPlaybackController @Inject constructor(
 
     internal var pausedForBackground = false
     internal var appInBackground = false
-
-    /** A link that arrives while the app is away must not start playing behind the launcher. */
-    internal suspend fun awaitForeground() {
-        while (appInBackground) delay(500)
-    }
 
     private var backgroundJob: Job? = null
     /** Set when the channel's connection was let go in the background: how to pick it up again. */

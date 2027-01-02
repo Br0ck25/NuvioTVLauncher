@@ -121,6 +121,15 @@ private fun LiveTvPlaybackController.reopen() {
     if (resumeAt > 0) p.seekTo(resumeAt)
     p.playWhenReady = true
 }
+/** A link that arrives while the app is away must not start playing behind the launcher. */
+internal suspend fun LiveTvPlaybackController.awaitForeground() {
+    while (appInBackground) delay(500)
+}
+/** The server took the connection and sends nothing: said on screen, with a longer wait each time, not "Loading…" forever. */
+internal fun LiveTvPlaybackController.neverStarted(p: ExoPlayer) {
+    p.stop()
+    scheduleReconnect("The provider isn't sending this channel properly right now")
+}
 internal fun LiveTvPlaybackController.scheduleReconnect(reason: String, error: PlaybackException? = null) {
     val attempt = _state.value.reconnectAttempt + 1
     // Live channels that won't play: what failed and why, for the Start-Up Report (only
