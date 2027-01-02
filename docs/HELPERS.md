@@ -212,6 +212,7 @@ to change a line, change the KDoc.
   - `NuvioLongMenu()`: [NuvioMenuDialog] for a long list.
   - `DropDownFrom()`: The menu of a [MenuButton].
   - `DropDownRows()`: The rows of a menu, as wide as the panel; they scroll when there are more than fit.
+  - `MenuScrollRoom()`: Scrolls a menu as the page around it does, and a little further where the highlighted row, which grows, would be cut by the list's edge.
   - `DropDownPanel()`: The one shape: a panel round [button], which stays at its place on the screen ([anchor], in pixels).
   - `DropDownPlace`: Where a drop-down goes on a screen of this size, all in pixels: [button] is the button's place on it, [clock] the height of a phone's clock and camera, [insi...
 - `NuvioMenu.kt`
