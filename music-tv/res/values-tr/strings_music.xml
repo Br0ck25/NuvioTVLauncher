@@ -569,7 +569,8 @@
     <string name="music_party_join">Partiye Katıl</string>
     <string name="music_party_my_playlist">Çalma Listem</string>
     <string name="music_party_bring_playlist">Çalma Listeni Getir</string>
-    <string name="music_party_bring_playlist_help">Spotify çalma listelerinden birinin bağlantısını yapıştır. Şarkıları burada görünür ve tek dokunuşla eklersin.</string>
+    <string name="music_party_bring_playlist_help">Müzik uygulamandaki bir çalma listesinin bağlantısını yapıştır. Şarkıları burada görünür ve tek dokunuşla eklersin.</string>
+    <string name="music_party_link_unknown">Bu bağlantı burada okunamıyor. Şu uygulamaların bağlantıları çalışır: %1$s.</string>
     <string name="music_party_playlist_link">Çalma Listesi Bağlantısı</string>
     <string name="music_party_show_songs">Şarkılarımı Göster</string>
     <string name="music_party_playlist_failed">Bu çalma listesi açılamadı. Herkese açık olduğundan emin ol, sonra bağlantıyı yeniden kopyala.</string>

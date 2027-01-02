@@ -2715,7 +2715,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicNowPlayingUpright.kt`: NowPlayingUpright(), MusicMiniPlayer()
 - `MusicPagePlaces.kt`: MusicPagePlaces, rememberMusicPagePlaces(), musicPageEdges(), stayInRow(), MusicHeaderScroll()
 - `MusicPartyPanel.kt`: PARTY_SONGS, PartyPanel(), partyLine(), PartyCode(), PartyCorner(), PartyByLine()
-- `MusicPartyPlaylist.kt`: MusicPartyPlaylist
+- `MusicPartyPlaylist.kt`: MusicPartyPlaylist, isElsewhere
 - `MusicPartyShared.kt`: MusicPartyShared
 - `MusicPhoneLayout.kt`: NowPlayingSizes, UNDER_ARTWORK, rememberNowPlayingSizes(), NowPlayingHalves()
 - `MusicPhonePage.kt`: musicPhonePage()

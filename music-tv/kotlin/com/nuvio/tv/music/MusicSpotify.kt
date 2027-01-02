@@ -147,13 +147,16 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
     internal fun known(song: Song): Song = _found.value[song.pendingSpotifyId] ?: song
 
     /**
-     * The YouTube Music song of a Spotify song; any other song is itself. It is looked for the first time only, then takes
+     * The YouTube Music song of a Spotify song, or of one from another app ([isElsewhere]); any other song is itself. It is looked for the first time only, then takes
      * the Spotify song's place in the library and the queue. Null when YouTube Music has none, [SearchFailed] when it can't
      * be asked. One song at a time, as they are needed: see [MusicSpotifyMatcher].
      */
     internal suspend fun matched(song: Song): Song? = withContext(Dispatchers.Main.immediate) {
+        val app = app
+        // Another app's song has no id to remember it by.
+        if (song.isElsewhere) return@withContext app?.let { matcher(it).look(SpotifyTrack("", song.title, song.artist, song.albumName, song.durationMillis().toInt(), song.thumbnailUrl)) }
         val id = song.pendingSpotifyId ?: return@withContext song
-        val app = app ?: return@withContext null
+        if (app == null) return@withContext null
         _found.value[id] ?: looking.getOrPut(id) {
             // On its own: the player asks again when a skip took away the first one's turn.
             finding.async(start = CoroutineStart.LAZY) { try { look(app, id, song) } finally { looking.remove(id) } }

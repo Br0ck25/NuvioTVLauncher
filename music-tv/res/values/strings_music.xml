@@ -549,7 +549,8 @@
     <string name="music_party_join">Join the Party</string>
     <string name="music_party_my_playlist">My Playlist</string>
     <string name="music_party_bring_playlist">Bring Your Playlist</string>
-    <string name="music_party_bring_playlist_help">Paste a link to one of your Spotify playlists. Its songs show up here, and you add them with one tap.</string>
+    <string name="music_party_bring_playlist_help">Paste a link to a playlist from your music app. Its songs show up here, and you add them with one tap.</string>
+    <string name="music_party_link_unknown">That link can\'t be read here. These apps work: %1$s.</string>
     <string name="music_party_playlist_link">Playlist Link</string>
     <string name="music_party_show_songs">Show My Songs</string>
     <string name="music_party_playlist_failed">That playlist couldn\'t be opened. Make sure it\'s public, then copy its link again.</string>

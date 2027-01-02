@@ -29,6 +29,7 @@ Everything since 1.3.0-beta.4.
 - Listening Party: a song a guest adds now plays next, after the other guests' songs, instead of at the very end of a long station where nobody would hear it. This goes for songs added in the shared Spotify playlist too.
 - Listening Party: a song added in Spotify that can't be found is now named on the TV, the remote and the guests' page instead of disappearing, and one song that fails no longer holds up the others. If Spotify itself stops answering, the remote says so.
 - Listening Party in the phone remote: as soon as the party starts you see the code, Share Link and who has joined. The code shrinks once somebody is there, and a tap makes it large again. The start page is tidier too.
+- Listening Party: Bring Your Playlist now takes playlist and album links from Apple Music, YouTube Music, Tidal and Deezer as well as Spotify. A link that can't be read says which apps work.
 
 ## 1.3.0-beta.5
 

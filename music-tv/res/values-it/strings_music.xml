@@ -570,7 +570,8 @@
     <string name="music_party_join">Partecipa</string>
     <string name="music_party_my_playlist">La mia playlist</string>
     <string name="music_party_bring_playlist">Porta la tua playlist</string>
-    <string name="music_party_bring_playlist_help">Incolla il link di una delle tue playlist Spotify. I brani compaiono qui e li aggiungi con un tocco.</string>
+    <string name="music_party_bring_playlist_help">Incolla il link di una playlist della tua app di musica. I brani compaiono qui e li aggiungi con un tocco.</string>
+    <string name="music_party_link_unknown">Questo link non può essere letto qui. Funzionano i link di %1$s.</string>
     <string name="music_party_playlist_link">Link della playlist</string>
     <string name="music_party_show_songs">Mostra i miei brani</string>
     <string name="music_party_playlist_failed">Impossibile aprire la playlist. Controlla che sia pubblica e copia di nuovo il link.</string>

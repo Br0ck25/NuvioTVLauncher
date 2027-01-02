@@ -260,14 +260,14 @@ private class MusicPartyServer(
             "change" to R.string.tv_setup_badge_change, "now" to R.string.music_p2_now_playing, "first" to R.string.music_party_waiting_first, "search" to R.string.nav_search,
             "searchHelp" to R.string.music_party_step_search_help, "none" to R.string.music_p2_no_results, "mine" to R.string.music_party_my_playlist, "next" to R.string.playback_section_up_next,
             "empty" to R.string.music_party_nothing_queued, "bring" to R.string.music_party_bring_playlist, "bringHelp" to R.string.music_party_bring_playlist_help,
-            "link" to R.string.music_party_playlist_link, "show" to R.string.music_party_show_songs, "noPlaylist" to R.string.music_party_playlist_failed, "other" to R.string.music_party_other_playlist,
+            "link" to R.string.music_party_playlist_link, "show" to R.string.music_party_show_songs, "linkUnknown" to R.string.music_party_link_unknown, "noPlaylist" to R.string.music_party_playlist_failed, "other" to R.string.music_party_other_playlist,
             "add" to R.string.nutube_queue_add, "added" to R.string.nutube_queue_added, "remove" to R.string.nutube_queue_remove,
             "queued" to R.string.music_party_in_queue, "failed" to R.string.music_party_add_failed, "locked" to R.string.music_party_locked_status,
             "vote" to R.string.music_party_vote_skip, "voted" to R.string.music_party_voted, "join" to R.string.music_party_join_host, "joinHelp" to R.string.music_party_join_host_help, "lost" to R.string.party_chat_lost,
         )
     }
 
-    private val pageHtml: String by lazy { guestPage(context.withAppLocale(), musicPhonePage(context, "party/index.html"), WORDS) }
+    private val pageHtml: String by lazy { guestPage(context.withAppLocale(), musicPhonePage(context, "party/index.html"), WORDS).replace("{{apps}}", MusicPartyPlaylist.apps) }
 
     /** Search results the guest page is allowed to add, so the client cannot invent metadata. */
     private val foundSongs = Collections.synchronizedMap(
@@ -413,8 +413,10 @@ private class MusicPartyServer(
 
     /** The songs of the guest's own playlist, by the link they pasted. */
     private fun playlistJson(session: IHTTPSession): JSONObject {
-        val playlist = runBlocking { MusicPartyPlaylist.read(payload(session).optString("link")) } ?: return JSONObject().put("ok", false)
-        val songs = playlist.tracks.map { it.toPendingSong() }
+        val link = payload(session).optString("link")
+        if (!MusicPartyPlaylist.knows(link)) return JSONObject().put("ok", false).put("status", "unknown")
+        val playlist = runBlocking { MusicPartyPlaylist.read(link) } ?: return JSONObject().put("ok", false)
+        val songs = playlist.songs
         songs.forEach { foundSongs[it.videoId] = it }
         return JSONObject().put("ok", true).put("name", playlist.name).put("songs", JSONArray().apply { songs.forEach { put(songJson(it)) } })
     }
@@ -427,7 +429,7 @@ private class MusicPartyServer(
         if (MusicPartyManager.isLocked) return failed("locked")
         if (guestName.isEmpty()) return failed("name")
         val picked = foundSongs[payload.optString("videoId")] ?: return failed("unknown")
-        // A song of a Spotify playlist: the queue takes the one Music plays for it.
+        // A song of a playlist from another app: the queue takes the one Music plays for it.
         val song = runCatching { runBlocking { withTimeoutOrNull(MATCH_TIMEOUT_MS) { MusicSpotify.matched(picked) } } }.getOrNull() ?: return failed("unknown")
         val result = addOnMain(song, guestName, guestId) ?: return failed("timeout")
         if (result == QueueAddResult.INVALID) return failed("unknown")

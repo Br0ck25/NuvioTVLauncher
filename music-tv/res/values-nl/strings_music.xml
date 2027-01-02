@@ -569,7 +569,8 @@
     <string name="music_party_join">Meedoen</string>
     <string name="music_party_my_playlist">Mijn playlist</string>
     <string name="music_party_bring_playlist">Neem je playlist mee</string>
-    <string name="music_party_bring_playlist_help">Plak de link van een van je Spotify-playlists. De nummers verschijnen hier en je voegt ze met één tik toe.</string>
+    <string name="music_party_bring_playlist_help">Plak de link van een playlist uit je muziekapp. De nummers verschijnen hier en je voegt ze met één tik toe.</string>
+    <string name="music_party_link_unknown">Die link kan hier niet worden gelezen. Links van %1$s werken wel.</string>
     <string name="music_party_playlist_link">Playlistlink</string>
     <string name="music_party_show_songs">Mijn nummers tonen</string>
     <string name="music_party_playlist_failed">Die playlist kon niet worden geopend. Controleer of hij openbaar is en kopieer de link opnieuw.</string>

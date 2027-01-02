@@ -569,7 +569,8 @@
     <string name="music_party_join">Mitmachen</string>
     <string name="music_party_my_playlist">Meine Playlist</string>
     <string name="music_party_bring_playlist">Bring deine Playlist mit</string>
-    <string name="music_party_bring_playlist_help">Füge den Link zu einer deiner Spotify-Playlists ein. Ihre Songs erscheinen hier, und du fügst sie mit einem Tippen hinzu.</string>
+    <string name="music_party_bring_playlist_help">Füge den Link zu einer Playlist aus deiner Musik-App ein. Ihre Songs erscheinen hier, und du fügst sie mit einem Tippen hinzu.</string>
+    <string name="music_party_link_unknown">Dieser Link lässt sich hier nicht lesen. Es gehen Links von %1$s.</string>
     <string name="music_party_playlist_link">Playlist-Link</string>
     <string name="music_party_show_songs">Meine Songs anzeigen</string>
     <string name="music_party_playlist_failed">Diese Playlist ließ sich nicht öffnen. Prüfe, ob sie öffentlich ist, und kopiere den Link noch einmal.</string>

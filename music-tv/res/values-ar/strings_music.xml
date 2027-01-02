@@ -573,7 +573,8 @@
     <string name="music_party_join">انضم إلى الحفلة</string>
     <string name="music_party_my_playlist">قائمتي</string>
     <string name="music_party_bring_playlist">أحضر قائمتك</string>
-    <string name="music_party_bring_playlist_help">الصق رابط إحدى قوائمك على Spotify. تظهر أغانيها هنا، وتضيفها بلمسة واحدة.</string>
+    <string name="music_party_bring_playlist_help">الصق رابط قائمة تشغيل من تطبيق الموسيقى لديك. تظهر أغانيها هنا، وتضيفها بلمسة واحدة.</string>
+    <string name="music_party_link_unknown">لا يمكن قراءة هذا الرابط هنا. تعمل الروابط من %1$s.</string>
     <string name="music_party_playlist_link">رابط القائمة</string>
     <string name="music_party_show_songs">عرض أغانيّ</string>
     <string name="music_party_playlist_failed">تعذّر فتح هذه القائمة. تأكد من أنها عامة، ثم انسخ الرابط مرة أخرى.</string>

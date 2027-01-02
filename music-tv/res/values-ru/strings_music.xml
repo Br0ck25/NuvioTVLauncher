@@ -575,7 +575,8 @@
     <string name="music_party_join">Присоединиться</string>
     <string name="music_party_my_playlist">Мой плейлист</string>
     <string name="music_party_bring_playlist">Добавьте свой плейлист</string>
-    <string name="music_party_bring_playlist_help">Вставьте ссылку на один из своих плейлистов Spotify. Его песни появятся здесь, и вы добавите их одним касанием.</string>
+    <string name="music_party_bring_playlist_help">Вставьте ссылку на плейлист из своего музыкального приложения. Его песни появятся здесь, и вы добавите их одним касанием.</string>
+    <string name="music_party_link_unknown">Эту ссылку здесь не прочитать. Подходят ссылки из: %1$s.</string>
     <string name="music_party_playlist_link">Ссылка на плейлист</string>
     <string name="music_party_show_songs">Показать мои песни</string>
     <string name="music_party_playlist_failed">Не удалось открыть плейлист. Убедитесь, что он открыт для всех, и скопируйте ссылку ещё раз.</string>

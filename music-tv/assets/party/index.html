@@ -208,7 +208,7 @@ async function bring(link, quiet) {
   const answer = await ask("api/playlist", { link });
   $("bring-go").disabled = false;
   if (answer && answer.ok) { playlist = answer; saved.set("nuvio-playlist", link) }
-  else if (!quiet) { $("bring-wrong").textContent = answer ? T.noPlaylist : T.lost; $("bring-wrong").hidden = false }
+  else if (!quiet) { $("bring-wrong").textContent = !answer ? T.lost : answer.status === "unknown" ? T.linkUnknown.replace("%1$s", "{{apps}}") : T.noPlaylist; $("bring-wrong").hidden = false }
   draw();
 }
 $("bring").onsubmit = e => { e.preventDefault(); const link = $("link").value.trim(); if (link) { $("link").blur(); bring(link) } else $("link").focus() };

@@ -570,7 +570,8 @@
     <string name="music_party_join">Rejoindre la soirée</string>
     <string name="music_party_my_playlist">Ma playlist</string>
     <string name="music_party_bring_playlist">Apportez votre playlist</string>
-    <string name="music_party_bring_playlist_help">Collez le lien d’une de vos playlists Spotify. Ses chansons s’affichent ici et vous les ajoutez d’un geste.</string>
+    <string name="music_party_bring_playlist_help">Collez le lien d’une playlist de votre app de musique. Ses chansons s’affichent ici et vous les ajoutez d’un geste.</string>
+    <string name="music_party_link_unknown">Ce lien ne peut pas être lu ici. Les liens de %1$s fonctionnent.</string>
     <string name="music_party_playlist_link">Lien de la playlist</string>
     <string name="music_party_show_songs">Afficher mes chansons</string>
     <string name="music_party_playlist_failed">Impossible d’ouvrir cette playlist. Vérifiez qu’elle est publique, puis copiez de nouveau son lien.</string>
